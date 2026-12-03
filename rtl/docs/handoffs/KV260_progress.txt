@@ -193,3 +193,10 @@ Branch: mark/kv260-verification; draft review: github.com/Markvsid/EAT_FPGA/pull
 Review CI results before merging. The selected local archive is a passed
 checkpoint; a running hosted matrix is not claimed as an all-green result.
 Do not rerun the old fix_*.py rewrite helpers blindly on the migrated sources.
+
+Dedicated Windows next-steps handoff | December 3, 2026 (Central)
+Start the next session with KV260_WINDOWS_NEXT_STEPS_2026-12-03.md in this folder.
+It consolidates the verified baseline, PowerShell commands, evidence transfer,
+focused mapping/timing diagnostics, regressions, guarded integrated synthesis
+and routing, board prerequisites, acceptance criteria and return deliverables.
+It preserves the controlling Word plan and the historical evidence above.

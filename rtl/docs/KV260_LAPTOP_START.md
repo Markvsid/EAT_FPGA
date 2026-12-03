@@ -1,5 +1,9 @@
 # Mason's KV260 bring-up: laptop first
 
+For continuation after the RAM migration and Mac verification, use the
+[December 3 Windows next-steps handoff](handoffs/KV260_WINDOWS_NEXT_STEPS_2026-12-03.md).
+The historical starting procedure below supplies additional setup context.
+
 The laptop has Vivado 2025.2 and 32 GB RAM; the desktop has 24 GB RAM. Start on
 the laptop. Available RAM makes it a reasonable first build machine, but actual
 peak memory and runtime must be observed. The KV260 has not yet been unboxed.

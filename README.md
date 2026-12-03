@@ -19,6 +19,11 @@ explicit writing tasks; this is not a submission-ready paper.
 
 ## Start here for the project handoff
 
+For the next Windows/Vivado session, start with the
+[December 3 Windows next-steps handoff](rtl/docs/handoffs/KV260_WINDOWS_NEXT_STEPS_2026-12-03.md).
+It gives the verified branch, PowerShell commands, physical-design priorities,
+acceptance criteria, and evidence to return.
+
 Read the [implementation handoff](paper/EAT_FPGA_Lite_KV260_Handoff.md) for the
 completed work, remaining tasks, commands, known CI setup failures, and acceptance
 criteria. The same handoff is available as an editable

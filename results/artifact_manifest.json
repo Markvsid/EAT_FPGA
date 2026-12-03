@@ -1,6 +1,6 @@
 {
   "status": "software_and_functional_rtl_package_target_hardware_gates_incomplete",
-  "parent_git_commit_at_capture": "3d81c12b621110e3d7fcf5c0d1aaf6b366419ea0",
+  "parent_git_commit_at_capture": "e66cc7651999d15d68a05db5fff00d80eb7098d7",
   "completed_training_runs": 49,
   "completed_independent_integer_comparisons": 18,
   "completed_shared_family_integer_comparisons": 9,
@@ -46,8 +46,8 @@
       "sha256": "9d1b3c0001728dce6aa7b83b4d5d6ab4ecd192e507c440a3de2d9a1a35b48453"
     },
     "README.md": {
-      "bytes": 13786,
-      "sha256": "fa2bfeba3a822d936cb4ec5fe345a7be0a19f012429ceeaefd640de1105b7292"
+      "bytes": 14062,
+      "sha256": "525b8d089282c0dbdb016d83b082ef999bc33f485becd12aa82081f9508c2227"
     },
     "Report_Template/FPGA_Energy_Efficient_Transformer_Research_Plan_2-Month_Extended.docx": {
       "bytes": 535637,
@@ -8666,8 +8666,8 @@
       "sha256": "23d26cae5767dea4953866d915727602a077300ec04159eea9bfd26c95e06391"
     },
     "paper/lab_notebook.md": {
-      "bytes": 33779,
-      "sha256": "7a06d52b9237f0626c489b50127b803a84c0d16a2bc2c1812b3027f8f9c26497"
+      "bytes": 34630,
+      "sha256": "4e598807c91c857e9e7809c8cf2b7bd039fd66e9ee860240df9777ffd972441d"
     },
     "paper/latex/CONTRIBUTING.md": {
       "bytes": 4206,
@@ -13486,8 +13486,8 @@
       "sha256": "c0d262ed76ec0b9c2d9588206fc22b7539781d4669e6e3325af55afa8b7e336c"
     },
     "rtl/docs/KV260_LAPTOP_START.md": {
-      "bytes": 8217,
-      "sha256": "b74131c3e7d37e15dc26ea0cfa116b2928f8131c6b776b055a70bfe485ad6970"
+      "bytes": 8454,
+      "sha256": "8ec95cb3485b96e237a9c6fcd2d704a94fe5e376e2b7fc3c477550a94c7a78ad"
     },
     "rtl/docs/TARGET_VALIDATION.md": {
       "bytes": 5034,
@@ -13497,13 +13497,17 @@
       "bytes": 8875,
       "sha256": "96a70a64219da41ff84cdc89054df6ccdbba3f37dbe3e13abcf1908e81feeda4"
     },
+    "rtl/docs/handoffs/KV260_WINDOWS_NEXT_STEPS_2026-12-03.md": {
+      "bytes": 15372,
+      "sha256": "939264d2d49cf225e0d81d402b37f9e078ae366a9715f7b27737bea6d963f5c9"
+    },
     "rtl/docs/handoffs/KV260_encoder_results.json": {
       "bytes": 4499,
       "sha256": "1a15d3a3a8adf1b8f1989df8f7906da443aa5579a62a6132b9269da61a9d6a26"
     },
     "rtl/docs/handoffs/KV260_progress.txt": {
-      "bytes": 21193,
-      "sha256": "d3d3f04e7420f6b8adac0828f4f9b39d5d8bc1d608c0473c790d05bc0ffa8aa2"
+      "bytes": 21653,
+      "sha256": "e12ffdd062c08ca522169a61c92735fc0349f4d219ade14c5478368a79fb1a99"
     },
     "rtl/docs/handoffs/KV260_resource_budget.txt": {
       "bytes": 15028,

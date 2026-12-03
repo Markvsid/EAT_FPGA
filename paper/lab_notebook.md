@@ -537,3 +537,17 @@ table is not relabeled as current evidence. Integrated memory demand, resident/
 vector timing, physical fit/route, board integration and paper measurement gates
 remain for the Windows/Vivado/board team. Duplicate queued CI runs were cancelled;
 the review branch retains hosted checks, whose current state is shown on PR #1.
+
+
+## 2026-12-03 — Dedicated Windows continuation handoff
+
+Created `rtl/docs/handoffs/KV260_WINDOWS_NEXT_STEPS_2026-12-03.md` at the user's
+request, with the e66cc76 verified baseline, current evidence and prioritized
+Windows/Vivado tasks. It includes PowerShell checkout/environment/preflight
+commands, focused timing/mapping diagnostics, exact regressions, guarded wrapper
+synthesis and checkpoint routing, board prerequisites and return deliverables.
+The original ignored Vivado evidence must be transferred separately. Preserved
+the memory guard, source/identity caveats, failed experiments and the controlling
+Word plan's clock/fallback and measurement requirements. Added navigation from
+the root README, laptop guide and progress text. No implementation or numerical
+results changed; command options and repository links were checked locally.
