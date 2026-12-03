@@ -48,7 +48,7 @@ def check():
         if any(d not in modules for d in m['dependencies']):
             raise ValueError('Unknown dependency: ' + m['name'])
     declared = set(expected)
-    actual = {str(p.relative_to(ROOT)) for p in (ROOT / 'rtl').rglob('*.vhd') if 'build' not in p.parts and 'tb' not in p.parts}
+    actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'rtl').rglob('*.vhd') if 'build' not in p.parts and 'tb' not in p.parts}
     if actual != declared:
         raise ValueError('Unlisted/missing VHDL: ' + str(actual ^ declared))
     print(f'Inventory valid: {len(modules)} entities, {len(inventory["packages"])} packages; ABI2 implementation inventory')

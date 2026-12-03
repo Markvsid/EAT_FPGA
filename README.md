@@ -30,6 +30,8 @@ and CI status before starting new work. The confirmed target is **AMD SK-KV260-G
 with Vivado part `xck26-sfvc784-2LV-c`; see the
 [board configuration](rtl/config/target_board.json) and
 [physical implementation instructions](rtl/docs/TARGET_VALIDATION.md).
+For the first laptop synthesis run and the separate board bring-up stages, use
+[the KV260 laptop guide](rtl/docs/KV260_LAPTOP_START.md).
 The [paper directory guide](paper/README.md) locates the evidence, manuscript,
 completion checklist, and research history.
 

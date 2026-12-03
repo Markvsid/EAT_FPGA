@@ -453,3 +453,27 @@ ZIP import, and reviewed round trips. No live Overleaf project, account linkage,
 or collaborator invitations have been created. The project owner must import
 and share the prepared ZIP. Generated PDFs, ZIPs, and compiler files are ignored
 in Git; editable sources and small evidence snapshots are versioned.
+
+
+## 2026-11-23 — Linux toolchain and laptop synthesis preparation
+
+Inspected remote main 4f3e151 and retained the original numerical RTL and exports.
+Prepared checksum-pinned GHDL 6 distributions and real compiler smoke checks in
+CI, replacing guessed backend wrappers. Linux LLVM compilation/simulation works
+with matching LLVM18 and GNAT13 runtimes. Hosted Actions has not been rerun.
+
+All 39 Python tests pass after preparing HAR and rebuilding the local native CPU
+reference. Structural checks analyze/elaborate 48 entities and five packages.
+Two complete core stress inferences match all 41 integer logits and the archived
+cycle/saturation counts: HAR Energy-Saver minimum and Speech Energy-Saver
+checkerboard. Remaining functional/synthesis and complete archived-inference
+coverage are explicitly pending in rtl/validation/linux_bringup_2026_11_23/.
+Historical implementation_v2 reports are preserved.
+
+The user has Vivado 2025.2 and 32 GB RAM on the laptop; the desktop has 24 GB.
+The KV260 remains boxed. Added a laptop guide and isolated Vivado launcher with
+source provenance and 5 ns / separate 6.667 ns candidate experiments. Launcher
+arguments/clock plumbing were checked with mocked Tcl commands, not Vivado.
+No real target synthesis, routing, bitstream, PS/DMA driver, board run or power
+measurement is claimed. The next required user input is the installed K26 part
+and board query output; the first target synthesis must run on the laptop.

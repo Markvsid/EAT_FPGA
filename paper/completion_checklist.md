@@ -92,3 +92,13 @@ regenerates the catalog, tables, figures and audit. See `software_release_result
 and `software_release_notes.md`. All test/subset reuse is disclosed. This closes
 the declared software coverage, not hardware feasibility or the remaining paper
 requirements.
+
+
+## 2026-11-23 reproducibility snapshot
+
+See `rtl/validation/linux_bringup_2026_11_23/` for 39 passing software tests,
+48-entity Linux structural checks, compiler smoke and two exact core stress
+inferences (41 logits). This partial snapshot preserves implementation_v2 and
+does not close the complete-inference, hosted CI, timing, board or paper gates.
+The laptop's Vivado 2025.2/K26 installation and first synthesis are the next
+external step; see `rtl/docs/KV260_LAPTOP_START.md`.

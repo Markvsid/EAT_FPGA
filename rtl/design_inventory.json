@@ -1216,6 +1216,59 @@
       ]
     },
     {
+      "name": "eat_attention_result_bank",
+      "path": "rtl/memory/eat_attention_result_bank.vhd",
+      "group": "memory",
+      "role": "Eight independently masked attention-result lanes with a synchronous scalar projection read.",
+      "status": "implemented",
+      "stage": 2,
+      "generics": [],
+      "ports": [
+        {"name": "clk_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "rst_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "write_enable_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "write_beat_i", "direction": "in", "type": "state_beat_t", "idle": "C_STATE_BEAT_IDLE"},
+        {"name": "read_enable_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "read_address_i", "direction": "in", "type": "natural range 0 to C_MAX_TOKENS*C_WIDTH-1", "idle": "0"},
+        {"name": "read_data_o", "direction": "out", "type": "state_t", "idle": "(others => '0')"}
+      ],
+      "dependencies": [],
+      "verification": "Lane and address bounds, masks, reset retention, port stalls, and read-before-write collision.",
+      "functional_tests": [
+        "rtl/tb/tb_attention_result_bank.vhd"
+      ]
+    },
+    {
+      "name": "eat_encoder_lane_bank",
+      "path": "rtl/memory/eat_encoder_lane_bank.vhd",
+      "group": "memory",
+      "role": "Retained lane RAM with one masked write and one synchronous scalar or wide read per edge.",
+      "status": "implemented",
+      "stage": 2,
+      "generics": [
+        {"name": "G_WORDS", "type": "positive", "default": "512"},
+        {"name": "G_WIDE_READ", "type": "boolean", "default": "false"}
+      ],
+      "ports": [
+        {"name": "clk_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "rst_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "write_enable_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "write_word_i", "direction": "in", "type": "natural range 0 to G_WORDS-1", "idle": "0"},
+        {"name": "write_keep_i", "direction": "in", "type": "std_logic_vector(C_LANES-1 downto 0)", "idle": "(others => '0')"},
+        {"name": "write_data_i", "direction": "in", "type": "state_vec_t(0 to C_LANES-1)", "idle": "(others => (others => '0'))"},
+        {"name": "read_enable_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "read_address_i", "direction": "in", "type": "natural range 0 to G_WORDS*C_LANES-1", "idle": "0"},
+        {"name": "read_wide_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "scalar_data_o", "direction": "out", "type": "state_t", "idle": "(others => '0')"},
+        {"name": "wide_data_o", "direction": "out", "type": "state_vec_t(0 to C_LANES-1)", "idle": "(others => (others => '0'))"}
+      ],
+      "dependencies": [],
+      "verification": "Production-sized bank boundaries, masks, stalls, reset retention, and old-data collisions.",
+      "functional_tests": [
+        "rtl/tb/tb_encoder_lane_bank.vhd"
+      ]
+    },
+    {
       "name": "eat_weight_buffer_banked",
       "path": "rtl/memory/eat_weight_buffer_banked.vhd",
       "group": "memory",
@@ -5177,6 +5230,8 @@
         }
       ],
       "dependencies": [
+        "eat_attention_result_bank",
+        "eat_encoder_lane_bank",
         "eat_encoder_sequencer",
         "eat_group_scorer",
         "eat_group_selector",

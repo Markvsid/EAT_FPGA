@@ -1,6 +1,7 @@
 name: VHDL checks
 
 on:
+  workflow_dispatch:
   push:
     paths: &rtl_paths
       - 'rtl/**/*.vhd'
@@ -30,11 +31,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install VHDL analyzer and array reader
+      - name: Install pinned analyzer and verify compiler
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ghdl
           python -m pip install numpy==2.5.4
+          python rtl/scripts/install_ci_ghdl.py --backend mcode
       - name: Check inventory, ports, widths, analysis, elaboration and stub guards
         run: python rtl/scripts/check_vhdl.py
       - name: Confirm complete top hierarchy is implemented
@@ -64,11 +64,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install simulator and integer array reader
+      - name: Install pinned simulator and verify compiler
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ghdl
           python -m pip install numpy==2.5.4
+          python rtl/scripts/install_ci_ghdl.py --backend mcode
       - name: Exact primitive and subsystem regressions
         run: python rtl/scripts/test_rtl.py
       - name: Synthesis front-end checks for primitives and complete hierarchy
@@ -111,6 +110,15 @@ jobs:
           - name: core-saturation
             backend: mcode
             command: python rtl/scripts/test_core.py --case har_energy_saver_seed17 --input-pattern checkerboard
+          - name: core-maximum
+            backend: mcode
+            command: python rtl/scripts/test_core.py --case har_energy_saver_seed17 --input-pattern maximum
+          - name: core-minimum
+            backend: mcode
+            command: python rtl/scripts/test_core.py --case har_energy_saver_seed17 --input-pattern minimum
+          - name: core-speech-stress
+            backend: mcode
+            command: python rtl/scripts/test_core.py --case speech_energy_saver_seed17 --input-pattern checkerboard
           - name: platform-repeat
             backend: llvm
             command: python rtl/scripts/test_system.py --case har_energy_saver_seed17 --repeat 2
@@ -127,15 +135,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install simulator and reference dependencies
+      - name: Install matching LLVM runtime
+        if: matrix.backend == 'llvm'
         run: |
           sudo apt-get update
-          sudo apt-get install -y ghdl ghdl-llvm
+          sudo apt-get install -y libllvm18 libgnat-13 zlib1g gcc
+      - name: Install pinned simulator and verify compiler
+        run: |
           python -m pip install numpy==2.5.4
-          mkdir -p "$RUNNER_TEMP/eat-ghdl"
-          printf '%s\n' '#!/bin/sh' 'exec /usr/bin/ghdl-${{ matrix.backend }} "$@"' > "$RUNNER_TEMP/eat-ghdl/ghdl"
-          chmod +x "$RUNNER_TEMP/eat-ghdl/ghdl"
-          echo "$RUNNER_TEMP/eat-ghdl" >> "$GITHUB_PATH"
+          python rtl/scripts/install_ci_ghdl.py --backend ${{ matrix.backend }}
       - name: Record selected backend
         run: ghdl --version
       - name: Exact full inference regression

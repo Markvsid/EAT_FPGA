@@ -16,6 +16,8 @@ rtl/vector/eat_vector_engine.vhd
 rtl/arithmetic/eat_pwl_silu.vhd
 rtl/memory/eat_memory_arbiter.vhd
 rtl/memory/eat_input_buffer.vhd
+rtl/memory/eat_attention_result_bank.vhd
+rtl/memory/eat_encoder_lane_bank.vhd
 rtl/memory/eat_weight_buffer_banked.vhd
 rtl/memory/eat_activation_buffer_pingpong.vhd
 rtl/memory/eat_attention_state_buffer.vhd

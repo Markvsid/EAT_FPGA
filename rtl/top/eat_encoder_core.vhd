@@ -49,11 +49,25 @@ architecture rtl of eat_encoder_core is
   signal profile_index : natural range 0 to C_IMAGE_PROFILE_WORDS-1 := 0;
   signal raw_word : natural range 0 to 319 := 0;
   type banked_t is array(natural range <>,natural range <>) of state_t;
-  signal raw_mem : banked_t(0 to C_LANES-1,0 to 319);
-  signal x_mem,n_mem,y_mem,att_mem : banked_t(0 to C_LANES-1,0 to 511);
-  signal f_mem : banked_t(0 to C_LANES-1,0 to 1023);
-  signal qkv_mem : banked_t(0 to C_LANES-1,0 to 1535);
   signal pool_mem : banked_t(0 to C_LANES-1,0 to 15);
+  type activation_bank_t is (BANK_X,BANK_Y,BANK_N,BANK_F);
+  type activation_write_t is record
+    enable : std_logic;
+    beat : state_beat_t;
+  end record;
+  type activation_writes_t is array(activation_bank_t) of activation_write_t;
+  type activation_scalars_t is array(activation_bank_t) of state_t;
+  type activation_rows_t is array(activation_bank_t) of state_vec_t(0 to C_LANES-1);
+  type activation_widths_t is array(activation_bank_t) of positive;
+  constant ACTIVATION_WIDTHS : activation_widths_t :=
+    (BANK_X=>C_WIDTH,BANK_Y=>C_WIDTH,BANK_N=>C_WIDTH,BANK_F=>C_FFN_WIDTH);
+  signal activation_writes : activation_writes_t;
+  signal activation_scalars : activation_scalars_t;
+  signal activation_rows : activation_rows_t;
+  signal reader_start,reader_a_load,reader_b_load : std_logic;
+  signal reader_a_bank,reader_a_selected : activation_bank_t := BANK_X;
+  signal tensor_read_bank,tensor_selected : activation_bank_t := BANK_N;
+  signal tensor_bank_read,tensor_bank_selected : std_logic := '0';
   signal score_values,score_scratch : state_vec_t(0 to C_MAX_TOKENS-1);
   signal logit_values : state_vec_t(0 to C_MAX_CLASSES-1);
   signal unit_rst,seq_start_ready,seq_mvalid,seq_mready,seq_vvalid,seq_vready,seq_avalid,seq_aready,seq_gvalid,seq_gready : std_logic;
@@ -74,6 +88,7 @@ architecture rtl of eat_encoder_core is
   signal read_a_feature,read_b_feature : natural range 0 to C_MAX_MATRIX_COLS-1 := 0;
   signal read_features : natural range 0 to C_MAX_MATRIX_COLS;
   signal reader_a,reader_b,scorer_input : state_beat_t;
+  signal reader_a_meta,reader_b_meta : state_beat_t := C_STATE_BEAT_IDLE;
   signal reader_a_ready,reader_b_ready : std_logic;
   signal gate_start,group_valid,group_ready,group_last,decision_valid,decision_ready : std_logic;
   signal group_score : group_score_t;
@@ -90,14 +105,13 @@ architecture rtl of eat_encoder_core is
   begin return s=ST_NORM1 or s=ST_NORM2 or s=ST_FINAL_NORM;end;
   function residual_stage(s:encoder_stage_t) return boolean is
   begin return s=ST_RESIDUAL1 or s=ST_RESIDUAL2;end;
-  function read_beat(memory:banked_t;token,base,features,count:natural;context_value:context_t) return state_beat_t is
-    variable beat:state_beat_t;variable address:natural;
+  function reader_beat(token,base,features,count:natural;context_value:context_t) return state_beat_t is
+    variable beat:state_beat_t;
   begin
     beat:=C_STATE_BEAT_IDLE;beat.token:=token;beat.feature_base:=base;beat.ctx:=context_value;
     beat.last:=flag(token+1=count and base+C_LANES>=features);
-    address:=token*(features/C_LANES)+base/C_LANES;
     for i in 0 to C_LANES-1 loop
-      if base+i<features then beat.keep(i):='1';beat.data(i):=memory(i,address);end if;
+      if base+i<features then beat.keep(i):='1';end if;
     end loop;
     return beat;
   end;
@@ -143,7 +157,20 @@ architecture rtl of eat_encoder_core is
   signal f_pq : param_req_t;
   signal t_qv,t_qr,t_rv,t_rr : std_logic := '0';
   signal t_q : mem_req_t;
-  signal t_rsp : mem_rsp_t := C_MEM_RSP_IDLE;
+  signal t_rsp : mem_rsp_t;
+  signal t_rsp_control : mem_rsp_t := C_MEM_RSP_IDLE;
+  signal t_read_legal,att_read_enable,att_write_enable : std_logic;
+  signal att_response_selected : std_logic := '0';
+  signal att_read_data : state_t;
+  signal att_read_address : natural range 0 to C_MAX_TOKENS*C_WIDTH-1;
+  signal raw_write_enable,raw_read_enable,raw_response_selected : std_logic := '0';
+  signal raw_write_data : state_vec_t(0 to C_LANES-1);
+  signal raw_read_address : natural range 0 to 320*C_LANES-1;
+  signal raw_read_data : state_t;
+  signal qkv_write_enable,qkv_read_enable,qkv_read_legal : std_logic;
+  signal qkv_write_word : natural range 0 to C_MAX_TOKENS*3*C_WIDTH/C_LANES-1;
+  signal qkv_read_address : natural range 0 to C_MAX_TOKENS*3*C_WIDTH-1;
+  signal qkv_request_address,qkv_request_plane,qkv_request_token,qkv_request_feature : natural;
   signal a_qv,a_qr,a_rv,a_rr : std_logic := '0';
   signal a_q : mem_req_t;
   signal a_rsp : mem_rsp_t := C_MEM_RSP_IDLE;
@@ -489,13 +516,135 @@ begin
     end if;
   end process;
   t_qr<=(not t_rv or t_rr) and flag(phase=RUN) and flag(matrix_stage(stage)) and not rst_i;
+  t_read_legal<=flag(t_q.write_enable/='1' and to_integer(t_q.address)<matrix_cmd.rows*matrix_cmd.reduction);
+  att_write_enable<=a_mv and flag(phase=RUN and stage=ST_ATTENTION);
+  att_read_enable<=t_qv and t_qr and t_read_legal and flag(stage=ST_PROJECTION);
+  att_read_address<=to_integer(t_q.address) when att_read_enable='1' else 0;
+  attention_results:entity work.eat_attention_result_bank(rtl) port map(
+    clk_i=>clk_i,rst_i=>rst_i,write_enable_i=>att_write_enable,write_beat_i=>a_data,
+    read_enable_i=>att_read_enable,read_address_i=>att_read_address,
+    read_data_o=>att_read_data);
+  raw_write_enable<=mem_rsp_valid_i and flag(
+    phase=RAW_RSP and mem_rsp_i.error/='1' and mem_rsp_i.tag=raw_word);
+  raw_lanes:for lane in 0 to C_LANES-1 generate
+    raw_write_data(lane)<=shift_left(resize(signed(mem_rsp_i.data(8*lane+7 downto 8*lane)),C_STATE_BITS),number(profile_data,14))
+      when raw_write_enable='1' else (others=>'0');
+  end generate;
+  raw_read_enable<=t_qv and t_qr and t_read_legal and flag(stage=ST_EMBED);
+  raw_read_address<=to_integer(t_q.address) when raw_read_enable='1' else 0;
+  raw_storage:entity work.eat_encoder_lane_bank(rtl) generic map(G_WORDS=>320) port map(
+    clk_i=>clk_i,rst_i=>rst_i,write_enable_i=>raw_write_enable,write_word_i=>raw_word,
+    write_keep_i=>(others=>'1'),write_data_i=>raw_write_data,read_enable_i=>raw_read_enable,
+    read_address_i=>raw_read_address,read_wide_i=>'0',scalar_data_o=>raw_read_data,wide_data_o=>open);
+
+  qkv_write_enable<=t_mv and flag(phase=RUN and stage=ST_QKV);
+  qkv_write_word<=t_data.token*(3*C_WIDTH/C_LANES)+t_data.feature_base/C_LANES
+    when qkv_write_enable='1' else 0;
+  qkv_request_address<=to_integer(a_q.address);
+  qkv_request_plane<=qkv_request_address/(C_MAX_TOKENS*C_WIDTH);
+  qkv_request_token<=(qkv_request_address mod (C_MAX_TOKENS*C_WIDTH))/C_WIDTH;
+  qkv_request_feature<=qkv_request_address mod C_WIDTH;
+  qkv_read_legal<=flag(qkv_request_plane<=2 and qkv_request_token<tokens and a_q.write_enable/='1');
+  qkv_read_enable<=a_qv and a_qr and qkv_read_legal;
+  qkv_read_address<=qkv_request_token*(3*C_WIDTH)+qkv_request_plane*C_WIDTH+qkv_request_feature
+    when qkv_read_enable='1' else 0;
+  qkv_storage:entity work.eat_encoder_lane_bank(rtl) generic map(G_WORDS=>C_MAX_TOKENS*3*C_WIDTH/C_LANES) port map(
+    clk_i=>clk_i,rst_i=>rst_i,write_enable_i=>qkv_write_enable,write_word_i=>qkv_write_word,
+    write_keep_i=>t_data.keep,write_data_i=>t_data.data,read_enable_i=>qkv_read_enable,
+    read_address_i=>qkv_read_address,read_wide_i=>'0',scalar_data_o=>qkv_read_data,wide_data_o=>open);
+
+  -- Residual A and B can advance independently on the same edge. The
+  -- scalar and wide consumers of any one bank are phase-separated.
+  reader_start<=(seq_vvalid and seq_vready) or gate_start;
+  reader_a_load<=not rst_i and flag(phase=RUN) and not reader_start and
+                 feed_a and (not reader_a_valid or reader_a_ready);
+  reader_b_load<=not rst_i and flag(phase=RUN) and not reader_start and
+                 feed_b and (not reader_b_valid or reader_b_ready);
+  reader_a_bank<=BANK_F when stage=ST_PWL else BANK_N when stage=ST_POOL else BANK_X;
+  tensor_read_bank<=BANK_F when stage=ST_FFN2 else BANK_X when stage=ST_SCORER else BANK_N;
+  tensor_bank_read<=t_qv and t_qr and t_read_legal and
+    flag(stage/=ST_EMBED and stage/=ST_PROJECTION and stage/=ST_CLASSIFIER);
+
+  process(all)
+  begin
+    activation_writes<=(others=>('0',C_STATE_BEAT_IDLE));
+    if phase=RUN then
+      case stage is
+        when ST_EMBED => activation_writes(BANK_X)<=(t_mv,t_data);
+        when ST_POSITION => activation_writes(BANK_X)<=(p_mv,p_data);
+        when ST_RESIDUAL1 | ST_RESIDUAL2 => activation_writes(BANK_X)<=(r_mv,r_data);
+        when ST_GATE => activation_writes(BANK_X)<=(c_mv,c_data);
+        when ST_PROJECTION | ST_FFN2 => activation_writes(BANK_Y)<=(t_mv,t_data);
+        when ST_NORM1 | ST_NORM2 | ST_FINAL_NORM => activation_writes(BANK_N)<=(n_mv,n_data);
+        when ST_FFN1 => activation_writes(BANK_F)<=(t_mv,t_data);
+        when ST_PWL => activation_writes(BANK_F)<=(f_mv,f_data);
+        when others => null;
+      end case;
+    end if;
+  end process;
+
+  activation_banks:for storage in activation_bank_t generate
+    constant WIDTH : positive := ACTIVATION_WIDTHS(storage);
+    constant WORDS : positive := C_MAX_TOKENS*WIDTH/C_LANES;
+    signal write_word : natural range 0 to WORDS-1;
+    signal read_address : natural range 0 to WORDS*C_LANES-1;
+    signal load_a,load_b,load_scalar : std_logic;
+  begin
+    write_word<=activation_writes(storage).beat.token*(WIDTH/C_LANES)+
+                activation_writes(storage).beat.feature_base/C_LANES
+      when activation_writes(storage).enable='1' else 0;
+    load_a<=reader_a_load and flag(reader_a_bank=storage);
+    load_b<=reader_b_load and flag(storage=BANK_Y);
+    load_scalar<=tensor_bank_read and flag(tensor_read_bank=storage);
+    read_address<=read_a_token*WIDTH+read_a_feature when load_a='1' else
+                  read_b_token*WIDTH+read_b_feature when load_b='1' else
+                  to_integer(t_q.address) when load_scalar='1' else 0;
+    bank_memory:entity work.eat_encoder_lane_bank(rtl) generic map(G_WORDS=>WORDS,G_WIDE_READ=>true) port map(
+      clk_i=>clk_i,rst_i=>rst_i,write_enable_i=>activation_writes(storage).enable,
+      write_word_i=>write_word,write_keep_i=>activation_writes(storage).beat.keep,
+      write_data_i=>activation_writes(storage).beat.data,read_enable_i=>load_a or load_b or load_scalar,
+      read_address_i=>read_address,read_wide_i=>load_a or load_b,
+      scalar_data_o=>activation_scalars(storage),wide_data_o=>activation_rows(storage));
+
+    -- These phase overlaps would violate the one-read-per-bank contract
+    -- or overwrite a response whose consumer is stalled.
+    process(clk_i)
+    begin
+      if rising_edge(clk_i) then
+        assert not (load_scalar='1' and (load_a='1' or load_b='1'))
+          report "Concurrent scalar and wide activation reads on one bank" severity failure;
+        assert not (load_scalar='1' and reader_a_valid='1' and reader_a_ready='0' and reader_a_selected=storage)
+          report "Scalar activation read would overwrite a held wide beat" severity failure;
+        assert not ((load_a='1' or load_b='1') and t_rv='1' and t_rr='0' and
+                    tensor_bank_selected='1' and tensor_selected=storage)
+          report "Wide activation read would overwrite a held scalar response" severity failure;
+      end if;
+    end process;
+  end generate;
+
+  process(all)
+    variable a_beat,b_beat : state_beat_t;
+  begin
+    a_beat:=reader_a_meta;b_beat:=reader_b_meta;
+    for lane in 0 to C_LANES-1 loop
+      if a_beat.keep(lane)='1' then a_beat.data(lane):=activation_rows(reader_a_selected)(lane);end if;
+      if b_beat.keep(lane)='1' then b_beat.data(lane):=activation_rows(BANK_Y)(lane);end if;
+    end loop;
+    reader_a<=a_beat;reader_b<=b_beat;
+  end process;
+  -- BRAM data and response metadata register on the same accepted request edge.
+  t_rsp<=(std_logic_vector(resize(att_read_data,64)),t_rsp_control.tag,t_rsp_control.error)
+    when att_response_selected='1' else
+    (std_logic_vector(resize(raw_read_data,64)),t_rsp_control.tag,t_rsp_control.error)
+    when raw_response_selected='1' else
+    (std_logic_vector(resize(activation_scalars(tensor_selected),64)),t_rsp_control.tag,t_rsp_control.error)
+    when tensor_bank_selected='1' else t_rsp_control;
   a_qr<=not qkv_read_pending and (not a_rv or a_rr) and flag(phase=RUN and stage=ST_ATTENTION) and not rst_i;
   s_qr<=(not s_rv or s_rr) and flag(phase=RUN and stage=ST_GATE) and not rst_i;
   c_qr<=(not c_rv or c_rr) and flag(phase=RUN and stage=ST_GATE) and not rst_i;
   process(clk_i)
-    variable address,bank,word_address,plane,token,feature,shift_amount:natural;
+    variable address,bank,word_address:natural;
     variable value:wide_t;
-    variable data_value:state_t;
   begin
     if rising_edge(clk_i) then
       qkv_sat<=(others=>'0');
@@ -506,16 +655,14 @@ begin
         if s_rv='1' and s_rr='1' then s_rv<='0';end if;
         if c_rv='1' and c_rr='1' then c_rv<='0';end if;
         if t_qv='1' and t_qr='1' then
-          t_rv<='1';t_rsp<=((others=>'0'),t_q.tag,'0');address:=to_integer(t_q.address);bank:=address mod C_LANES;word_address:=address/C_LANES;
-          if t_q.write_enable='1' or address>=matrix_cmd.rows*matrix_cmd.reduction then t_rsp.error<='1';
-          else
-            if stage=ST_EMBED then data_value:=raw_mem(bank,word_address);
-            elsif stage=ST_PROJECTION then data_value:=att_mem(bank,word_address);
-            elsif stage=ST_FFN2 then data_value:=f_mem(bank,word_address);
-            elsif stage=ST_SCORER then data_value:=x_mem(bank,word_address);
-            elsif stage=ST_CLASSIFIER then data_value:=pool_mem(bank,word_address);
-            else data_value:=n_mem(bank,word_address);end if;
-            t_rsp.data<=std_logic_vector(resize(data_value,64));
+          t_rv<='1';t_rsp_control<=((others=>'0'),t_q.tag,'0');address:=to_integer(t_q.address);bank:=address mod C_LANES;word_address:=address/C_LANES;
+          att_response_selected<=att_read_enable;
+          raw_response_selected<=raw_read_enable;
+          tensor_bank_selected<=tensor_bank_read;
+          tensor_selected<=tensor_read_bank;
+          if t_read_legal='0' then t_rsp_control.error<='1';
+          elsif stage=ST_CLASSIFIER then
+            t_rsp_control.data<=std_logic_vector(resize(pool_mem(bank,word_address),64));
           end if;
         end if;
         if qkv_read_pending='1' then
@@ -524,11 +671,9 @@ begin
           if not fits(value,C_ACT_BITS) then qkv_sat<=to_unsigned(1,16);end if;
         end if;
         if a_qv='1' and a_qr='1' then
-          address:=to_integer(a_q.address);plane:=address/(C_MAX_TOKENS*C_WIDTH);token:=(address mod (C_MAX_TOKENS*C_WIDTH))/C_WIDTH;feature:=address mod C_WIDTH;
-          if plane>2 or token>=tokens or a_q.write_enable='1' then a_rsp<=((others=>'0'),a_q.tag,'1');a_rv<='1';
+          if qkv_read_legal='0' then a_rsp<=((others=>'0'),a_q.tag,'1');a_rv<='1';
           else
-            qkv_read_data<=qkv_mem(feature mod C_LANES,token*(3*C_WIDTH/C_LANES)+(plane*C_WIDTH+feature)/C_LANES);
-            qkv_read_shift<=to_signed(number(profile_data,40+3*layer+plane),8);qkv_read_tag<=a_q.tag;qkv_read_pending<='1';
+            qkv_read_shift<=to_signed(number(profile_data,40+3*layer+qkv_request_plane),8);qkv_read_tag<=a_q.tag;qkv_read_pending<='1';
           end if;
         end if;
         if s_qv='1' and s_qr='1' then
@@ -573,23 +718,22 @@ begin
           sat_next:=resize(saturation_count,33)+resize(tensor_sat,33)+resize(attention_sat,33)+resize(norm_sat,33)+resize(position_sat,33)+resize(pwl_sat,33)+resize(qkv_sat,33);
           if r_mv='1' then sat_next:=sat_next+resize(residual_sat,33);end if;
           counter_error:=counter_error or mac_next(32)='1' or sat_next(32)='1';mac_count<=mac_next(31 downto 0);saturation_count<=sat_next(31 downto 0);
-          if (seq_vvalid='1' and seq_vready='1') or gate_start='1' then
+          if reader_start='1' then
             feed_a<='1';read_a_token<=0;read_a_feature<=0;feed_b<=flag(residual_stage(stage));read_b_token<=0;read_b_feature<=0;reader_a_valid<='0';reader_b_valid<='0';
             if gate_start='1' then feed_scores<='1';score_token<=0;end if;
           else
             if reader_a_valid='1' and reader_a_ready='1' then reader_a_valid<='0';end if;
             if reader_b_valid='1' and reader_b_ready='1' then reader_b_valid<='0';end if;
-            if feed_a='1' and (reader_a_valid='0' or reader_a_ready='1') then
-              if stage=ST_PWL then reader_a<=read_beat(f_mem,read_a_token,read_a_feature,256,tokens,ctx);
-              elsif stage=ST_POOL then reader_a<=read_beat(n_mem,read_a_token,read_a_feature,128,tokens,ctx);
-              else reader_a<=read_beat(x_mem,read_a_token,read_a_feature,128,tokens,ctx);end if;
+            if reader_a_load='1' then
+              reader_a_meta<=reader_beat(read_a_token,read_a_feature,read_features,tokens,ctx);
+              reader_a_selected<=reader_a_bank;
               reader_a_valid<='1';
               if read_a_feature+C_LANES>=read_features then
                 if read_a_token+1=tokens then feed_a<='0';else read_a_token<=read_a_token+1;read_a_feature<=0;end if;
               else read_a_feature<=read_a_feature+C_LANES;end if;
             end if;
-            if feed_b='1' and (reader_b_valid='0' or reader_b_ready='1') then
-              reader_b<=read_beat(y_mem,read_b_token,read_b_feature,128,tokens,ctx);reader_b_valid<='1';
+            if reader_b_load='1' then
+              reader_b_meta<=reader_beat(read_b_token,read_b_feature,C_WIDTH,tokens,ctx);reader_b_valid<='1';
               if read_b_feature+C_LANES>=C_WIDTH then
                 if read_b_token+1=tokens then feed_b<='0';else read_b_token<=read_b_token+1;read_b_feature<=0;end if;
               else read_b_feature<=read_b_feature+C_LANES;end if;
@@ -599,34 +743,18 @@ begin
             if score_token+1=tokens then feed_scores<='0';else score_token<=score_token+1;end if;
           end if;
           case stage is
-            when ST_EMBED | ST_QKV | ST_PROJECTION | ST_FFN1 | ST_FFN2 | ST_SCORER | ST_CLASSIFIER =>
+            when ST_SCORER | ST_CLASSIFIER =>
           if t_mv='1' then
             for lane in 0 to C_LANES-1 loop
               if t_data.keep(lane)='1' then
-                if stage=ST_EMBED then x_mem(lane,t_data.token*(C_WIDTH/C_LANES)+t_data.feature_base/C_LANES)<=t_data.data(lane);
-                elsif stage=ST_QKV then qkv_mem(lane,t_data.token*(3*C_WIDTH/C_LANES)+t_data.feature_base/C_LANES)<=t_data.data(lane);
-                elsif stage=ST_PROJECTION or stage=ST_FFN2 then y_mem(lane,t_data.token*(C_WIDTH/C_LANES)+t_data.feature_base/C_LANES)<=t_data.data(lane);
-                elsif stage=ST_FFN1 then f_mem(lane,t_data.token*(C_FFN_WIDTH/C_LANES)+t_data.feature_base/C_LANES)<=t_data.data(lane);
-                elsif stage=ST_SCORER then score_values(t_data.token)<=t_data.data(lane);
+                if stage=ST_SCORER then score_values(t_data.token)<=t_data.data(lane);
                 elsif stage=ST_CLASSIFIER then logit_values(t_data.feature_base+lane)<=t_data.data(lane);end if;
               end if;
             end loop;
           end if;
 
-            when ST_ATTENTION =>
-          if a_mv='1' then for lane in 0 to C_LANES-1 loop if a_data.keep(lane)='1' then att_mem(lane,a_data.token*(C_WIDTH/C_LANES)+a_data.feature_base/C_LANES)<=a_data.data(lane);end if;end loop;end if;
-            when ST_NORM1 | ST_NORM2 | ST_FINAL_NORM =>
-          if n_mv='1' then for lane in 0 to C_LANES-1 loop if n_data.keep(lane)='1' then n_mem(lane,n_data.token*(C_WIDTH/C_LANES)+n_data.feature_base/C_LANES)<=n_data.data(lane);end if;end loop;end if;
-            when ST_POSITION =>
-          if p_mv='1' then for lane in 0 to C_LANES-1 loop if p_data.keep(lane)='1' then x_mem(lane,p_data.token*(C_WIDTH/C_LANES)+p_data.feature_base/C_LANES)<=p_data.data(lane);end if;end loop;end if;
-            when ST_PWL =>
-          if f_mv='1' then for lane in 0 to C_LANES-1 loop if f_data.keep(lane)='1' then f_mem(lane,f_data.token*(C_FFN_WIDTH/C_LANES)+f_data.feature_base/C_LANES)<=f_data.data(lane);end if;end loop;end if;
-            when ST_RESIDUAL1 | ST_RESIDUAL2 =>
-          if r_mv='1' then for lane in 0 to C_LANES-1 loop if r_data.keep(lane)='1' then x_mem(lane,r_data.token*(C_WIDTH/C_LANES)+r_data.feature_base/C_LANES)<=r_data.data(lane);end if;end loop;end if;
             when ST_POOL =>
           if m_mv='1' then for lane in 0 to C_LANES-1 loop if m_data.keep(lane)='1' then pool_mem(lane,m_data.feature_base/C_LANES)<=m_data.data(lane);end if;end loop;end if;
-            when ST_GATE =>
-          if c_mv='1' then for lane in 0 to C_LANES-1 loop if c_data.keep(lane)='1' then x_mem(lane,c_data.token*(C_WIDTH/C_LANES)+c_data.feature_base/C_LANES)<=c_data.data(lane);end if;end loop;end if;
             when others => null;
           end case;
         end if;
@@ -652,7 +780,6 @@ begin
           when RAW_RSP => if mem_rsp_valid_i='1' then
             if mem_rsp_i.error='1' or mem_rsp_i.tag/=raw_word then status_o<=('0','1','1',ERR_PROTOCOL,ctx);phase<=IDLE;
             else
-              for lane in 0 to C_LANES-1 loop raw_mem(lane,raw_word)<=shift_left(resize(signed(mem_rsp_i.data(8*lane+7 downto 8*lane)),C_STATE_BITS),number(profile_data,14));end loop;
               raw_words:=144;if ctx.workload=WORKLOAD_SPEECH then raw_words:=320;end if;
               if raw_word+1=raw_words then phase<=START_SEQ;else raw_word<=raw_word+1;phase<=RAW_REQ;end if;
             end if;

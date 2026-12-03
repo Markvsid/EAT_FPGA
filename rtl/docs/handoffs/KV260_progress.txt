@@ -1,0 +1,74 @@
+﻿KV260 implementation handoff | November 30, 2026 (Central)
+
+Isolated routed results, Vivado 2025.2, xck26-sfvc784-2LV-c
+Block      WNS / TNS (ns)  WHS / THS (ns)  Setup / hold failing endpoints  Routed nets
+Attention  +0.264 / 0.000  +0.036 / 0.000  0 / 0                           12,811 / 12,811
+Compactor  +0.799 / 0.000  +0.022 / 0.000  0 / 0                            6,671 / 6,671
+Both passed the isolated 5 ns constraint, with zero routing errors and zero DRC errors. Routed LUT / LUTRAM / FF / DSP usage: attention 8,170 / 2,048 / 3,834 / 41, compactor 5,249 / 2,288 / 1,334 / 16. Both used zero BRAM/URAM.
+Each checkpoint uses only core_clk at 5.000 ns on clk_i. OOC automatic I/O buffers were disabled. No board pins, I/O delays, board clock topology, or timing exceptions were added. The timing reports list 299 input and 354 output ports without delays for attention, and 446 input and 301 output ports for the compactor. DRC/methodology warnings include DSP pipelining, wide multipliers, a net with no routable loads in each block, and missing I/O delays. Full-platform synthesis, integration, and routed setup/hold validation remain open.
+
+Evidence under rtl/build/vivado_isolated_route
+- Attention final: 20261130T061145368085Z_eat_streaming_attention_engine. Setup limiter is q_shift to score-product DSP input. 11m 26s, minimum sampled physical memory available 14,048 MiB.
+- Compactor final: 20261130T062311371232Z_eat_token_compactor. Setup limiter is command token count to status register enable. 7m 42s, minimum sampled physical memory available 14,293 MiB.
+- Each final folder has routed.dcp, timing.rpt, setup_paths.rpt, route_status.rpt, utilization.rpt, drc.rpt, methodology.rpt, effective checkpoint constraints, logs, provenance and memory samples.
+- Attention baseline route: 20261130T050344543200Z_eat_streaming_attention_engine. Route completed. WNS -0.532 ns, TNS -129.521 ns, 456 setup endpoints. The 20-minute attempt timed out during DRC and lacks a routed DCP and final DRC/methodology. The earlier attempt 20261130T045958633431Z_eat_streaming_attention_engine stopped at a checkpoint design-name guard that was corrected to verify embedded metadata.
+- After exponential-address staging: 20261130T053948385619Z_eat_streaming_attention_engine. Route completed. WNS -0.278 ns, TNS -3.299 ns, 23 setup endpoints. Limiter moved from exponential lookup address arithmetic to Q/K RAM through multiplication and dot accumulation.
+- Final attention synthesis checkpoint: rtl/build/vivado_diagnostics/20261130T060613443864Z_eat_streaming_attention_engine. Compactor reused 20261130T013539525917Z_eat_token_compactor. Only the unrelated attention source had changed in the compactor's synthesis manifest, and its entity was absent from the compactor checkpoint netlist.
+
+Attention RTL and functional checks
+- The registered lookup distance, rounding, and dispatch add two cycles per exponential entry. The Q/K product register adds one drain cycle per score while preserving product order, one MAC per product cycle, and the existing RAM architecture.
+- All 11 attention cases passed after each edit. HAR Quality block 0 cycles: 775,697 -> 786,970 -> 791,490. Final report: rtl/build/timing_attention_dot_route/attention_results.json.
+- Final combined encoder cases passed exact logits, MAC counts, and saturation counts. Cycle changes against the pre-route revision (cycles before -> after / exact logits / MACs / saturations):
+  HAR Quality: 12,482,336 -> 12,535,588 (+53,252) / 6 / 17,974,016 / 0
+  HAR Energy-Saver: 5,250,667 -> 5,269,240 (+18,573) / 6 / 7,332,608 / 0
+  Speech Energy-Saver checkerboard: 5,353,376 -> 5,371,915 (+18,539) / 35 / 7,516,544 / 320
+  See rtl/build/timing_combined_routed_revision/core_results.json. Current files match all final simulation, synthesis and route provenance hashes.
+
+Recovery and continuation
+- Pre-route snapshot: rtl/build/worktree_snapshots/20261130T045852748Z/RESTORE.txt. Saved base commit, status, staged/unstaged binary patches, 27 untracked files, the prior handoff, and two line-ending overlays. Other ignored generated evidence remains in place.
+- Run route_vivado_block.py with the recorded Python 3.12 executable and -E, the Vivado 2025.2 launcher, --synthesis-dir, and --timeout-minutes 35. It checks checkpoint provenance, samples memory every 15 seconds, and saves the routed DCP before reports. Run one Vivado job at a time.
+- No jobs active at handoff. The original full-wrapper build was left unlaunched. No pull, reset, push, timing exception changes, bitstream generation, or FPGA programming.
+
+Integrated-wrapper synthesis | November 30, 2026 (Central)
+
+The one bounded eat_platform_wrapper run stopped after 15m 16s when successive 15-second physical-memory samples were 3,561 and 3,244 MiB, both below the requested 4 GiB threshold. The monitor terminated only its Vivado process tree. No Vivado job remained active. The 60-minute limit was not reached. No synthesized checkpoint or completed utilization, mapped RAM or timing report was produced. Resource fit and timing remain unknown, so integrated implementation was not started.
+
+Evidence: rtl/build/vivado_wrapper/20261130T171117856538Z_synth. Includes provenance.json, memory.jsonl, console.log, vivado.log/.jou, tool metadata, and the effective XDC. Confirmed Vivado 2025.2, xck26-sfvc784-2LV-c, one 5.000 ns OOC core_clk on clk_i. No pins or I/O delays were added and existing timing exceptions stayed unchanged. Wrapper monitoring is implemented by synth_vivado_wrapper.py and the shared monitor in route_vivado_block.py.
+
+Scope: the wrapper synchronizes reset and instantiates eat_fpga_top, including AXI-Lite registers, AXI streams, descriptor/control, loader, encoder/datapath, counters, and resident model/input memory. The Zynq PS, DDR/MIO, AXI DMA IP, board clocking, and board I/O constraints remain external.
+
+Memory findings: the original 18h 58m run reported 82,750.719 MB peak and was cancelled. Its Q/K/V and token-array expansion warnings did not recur in the bounded run. The current log still shows three vector specializations each expanding a 9,216-bit values array and invalid RAM-write warnings around encoder score/logit capture. The encoder's larger lane-banked activation and QKV arrays and the resident 3 x 90,112 x 64 model store have no completed mapping report. The model elaboration message is not a mapping result. These are investigation targets rather than a confirmed attribution of the full host-memory spike.
+
+Next milestone: obtain auditable RAM mappings for the vector, activation/QKV, and resident model stores through focused synthesis diagnostics before another wrapper attempt. Audit port scheduling and preserve bank capacities, payloads, ready/valid, and numerical behavior. If RTL changes, rerun affected suites and all three combined encoder cases before generating implementation evidence. Full-platform synthesis, fit, routed timing, and PS/DMA integration remain open.
+
+Final functional hashes matched at entry. All 53 wrapper synthesis manifest hashes matched after the stop. No RTL was changed and no passing simulations were rerun. The byte-verified pre-wrapper recovery snapshot is rtl/build/worktree_snapshots/20261130T170926467Z/RESTORE.txt. No pull, reset, push, bitstream generation, or FPGA programming.
+
+Focused memory audit and mapping
+- See rtl/build/kv260_memory_audit.txt for source locations, ports, lifetimes, device limits, mapping reports, tests, and hashes.
+- Resident default store still holds 3 x 90,112 x 64 bits. Mixed mapping replaced 528 RAMB36 with 60 URAM and 48 RAMB36, fitting in isolation. Ingress mapped to one RAMB36. Three revised vector specializations each mapped to 1,568 LUTRAM LUTs. No latency change.
+- Four resident-image cases, 90 bank transactions across two sizes, 30 vector cases, and all three combined encoder cases passed. Combined logits, MACs, saturations and cycle counts stayed exact. Attention and compactor RTL and routed results were preserved.
+- Both core diagnostics stopped at the physical-memory cutoff without final maps. Activation/QKV inference and score/logit capture warnings remain open. Resident and vector OOC synthesis also miss 5 ns setup. Do not retry the wrapper on these results alone. The next milestone is a port-faithful core bank map and scoped changes supported by that evidence.
+- No active Vivado or GHDL jobs. No wrapper rerun, timing-exception changes, bitstream generation, or FPGA programming.
+
+Core bank maps and stronger watchdog | December 1, 2026 (Central)
+- See rtl/build/kv260_core_budget.txt for the updated resource budget, port/collision audit, and complete report locations. Shared monitor samples once per second and stops its own tree at the first sample below 6 GiB. Three mocked watchdog cases passed.
+- Five complete eight-lane slices (raw, y, normalization, attention output, pool) mapped to FFs. Full-width x/FFN/QKV timed out, but one full-depth lane of each completed and also mapped to FFs. The five full slices plus the earlier block subtotal total 171,735 LUTs and 366,927 FFs in isolated measurements. This exposes the need for RAM-oriented core-bank extraction before an integrated attempt.
+- Saved final vector netlist attribution in rtl/build/kv260_vector_ram_primitives.json: 224 input and 1,344 result LUTRAM LUTs per specialization. The result store is replicated for eight reads. Captures were classified separately and left unchanged.
+- Production RTL hashes still match the functional evidence. No new full-core/wrapper synthesis, repeated functional tests, timing-exception changes, bitstream, or board action. Resident/vector 5 ns timing and connected resident-to-encoder tests remain open. No Vivado run is active.
+
+Production attention-result BRAM pilot | December 1, 2026 (Central)
+- One production storage slice was extracted and integrated. Compile manifest and inventory were updated and validated. The bank bench passed masks, lane/address boundaries, read stalls, reset retention and read-before-write collisions. Full encoder passed all three exact cases with unchanged cycle counts.
+- The completed 5 ns OOC synthesis checkpoint maps eight complete 512 x 24 lanes to eight common-clock READ_FIRST RAMB18E2, 58 LUTs and 3 FFs. The previous slice used 32,724 LUTs and 98,328 FFs with no BRAM. The new standalone timing report has no constrained setup/hold endpoints. Integrated timing remains open.
+- See rtl/build/kv260_core_budget.txt for before/after resources, reuse/port requirements, checkpoint and regression references, and rollback location. The updated isolated subtotal remains above device limits. No other storage was migrated. Resident/vector timing and connected resident-to-encoder testing remain open.
+- No full-core/wrapper synthesis, timing exception changes, route, bitstream or board actions. The 6 GiB watchdog and timeout were retained.
+
+Core storage migration batches | December 1, 2026 (Central)
+- Raw and QKV moved to production scalar lane BRAM, followed by X/Y/N/FFN with scalar/wide read selection, PE masks and independent residual reads. The shallow pool and unrelated captures use the existing logic.
+- Four production-depth diagnostics completed with checkpoints and verified logical bit retention, common clocks and READ_FIRST active write ports. The no-double-counting planning budget is 30,771 LUTs, 10,016 FFs, 148 DSPs, 89 RAMB36 equivalents and 60 URAMs. See rtl/build/kv260_core_budget.txt for the individual geometry reports and recovery copies.
+- Focused tests passed at 320/1536 scalar and 512/1024 wide depths. All three combined encoder cases passed after each batch with the same cycles as the pilot: 12,535,588 HAR Quality, 5,269,240 HAR Energy-Saver, and 5,371,915 Speech Energy-Saver checkerboard. Logits, MACs and saturation counts match exactly. Reports: rtl/build/encoder_scalar_bank_core/core_results.json and rtl/build/encoder_wide_bank_core/core_results.json.
+- One integrated 5 ns synthesis launched at rtl/build/vivado_wrapper/20261201T230817799491Z_synth with the 60-minute timeout, one-second memory sampling and immediate job-tree stop below 6 GiB. Its final outcome follows below. Resident/vector timing and connected resident-to-encoder testing remain open.
+
+Integrated trial outcome | December 1, 2026 (Central)
+The single post-migration wrapper synthesis stopped at 50m 12s on the first below-threshold physical-memory sample, 6,079 MiB. The prior sample was 6,208 MiB. The watchdog terminated only that job's process tree, and no Vivado process remained active. The 60-minute timeout stayed in force. All 55 RTL manifest hashes matched post-run. The log reached Technology Mapping after initial ROM/RAM/DSP reporting and shows intermediate inference of migrated banks. There is no synthesized DCP, final utilization, mapped RAM report or timing report. Integrated fit and timing are unknown, and implementation/routing were not started.
+
+Evidence: rtl/build/vivado_wrapper/20261201T230817799491Z_synth. Vivado 2025.2, xck26-sfvc784-2LV-c, 5.0 ns core_clk OOC, no board/PS/DMA. Retained logs, memory.jsonl, provenance and the effective XDC. See the verified isolated mapping budget in rtl/build/kv260_core_budget.txt. The next milestone is to isolate or reduce integrated Technology Mapping memory demand while keeping the 6 GiB guard. The migration eliminated the identified activation FF stores in the isolated reports, but does not prove integrated fit. No second wrapper run, route, bitstream, timing exceptions, or board action.
