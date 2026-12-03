@@ -1,5 +1,5 @@
 """Full inference through the connected VHDL encoder, compared with integer data."""
-import argparse,hashlib,json,re,resource,shutil,subprocess,sys
+import argparse,hashlib,json,re,shutil,subprocess,sys
 from pathlib import Path
 import numpy as np
 from export_image import build,write_words
@@ -17,7 +17,9 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--case',action='append');parser.add_argument('--build-name',default='core');parser.add_argument('--input-pattern',choices=['golden','maximum','minimum','checkerboard'],default='golden');args=parser.parse_args();
  if not re.fullmatch(r'[A-Za-z0-9_-]+',args.build_name):raise ValueError('Invalid isolated build name')
  BUILD=ROOT/'rtl/build'/args.build_name;BUILD.mkdir(parents=True,exist_ok=True)
- soft,hard=resource.getrlimit(resource.RLIMIT_STACK);target=64*1024*1024 if hard==resource.RLIM_INFINITY else min(hard,64*1024*1024);resource.setrlimit(resource.RLIMIT_STACK,(max(soft,target),hard))
+ if sys.platform!='win32':
+  import resource
+  soft,hard=resource.getrlimit(resource.RLIMIT_STACK);target=64*1024*1024 if hard==resource.RLIM_INFINITY else min(hard,64*1024*1024);resource.setrlimit(resource.RLIMIT_STACK,(max(soft,target),hard))
  ghdl=shutil.which('ghdl') or str(ROOT/'.tools/ghdl/ghdl-llvm-6.0.0-macos14-aarch64/bin/ghdl')
  def run(arguments,name):
   path=BUILD/(name+'.log')

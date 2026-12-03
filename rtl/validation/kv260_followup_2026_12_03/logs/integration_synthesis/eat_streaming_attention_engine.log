@@ -1,0 +1,60 @@
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:68:13:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+  attribute ram_style of q_memory,k_memory : signal is "distributed";
+            ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:68:13:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+  attribute ram_style of q_memory,k_memory : signal is "distributed";
+            ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:63:10:note: found RAM "q_memory", width: 8 bits, depth: 4096
+  signal q_memory,k_memory : qk_memory_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:63:19:note: found RAM "k_memory", width: 8 bits, depth: 4096
+  signal q_memory,k_memory : qk_memory_t;
+                  ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n1.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n2.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n3.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n4.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n5.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n6.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n7.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n8.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^

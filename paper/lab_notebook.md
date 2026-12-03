@@ -453,3 +453,101 @@ ZIP import, and reviewed round trips. No live Overleaf project, account linkage,
 or collaborator invitations have been created. The project owner must import
 and share the prepared ZIP. Generated PDFs, ZIPs, and compiler files are ignored
 in Git; editable sources and small evidence snapshots are versioned.
+
+
+## 2026-11-23 — Linux toolchain and laptop synthesis preparation
+
+Inspected remote main 4f3e151 and retained the original numerical RTL and exports.
+Prepared checksum-pinned GHDL 6 distributions and real compiler smoke checks in
+CI, replacing guessed backend wrappers. Linux LLVM compilation/simulation works
+with matching LLVM18 and GNAT13 runtimes. Hosted Actions has not been rerun.
+
+All 39 Python tests pass after preparing HAR and rebuilding the local native CPU
+reference. Structural checks analyze/elaborate 48 entities and five packages.
+Two complete core stress inferences match all 41 integer logits and the archived
+cycle/saturation counts: HAR Energy-Saver minimum and Speech Energy-Saver
+checkerboard. Remaining functional/synthesis and complete archived-inference
+coverage are explicitly pending in rtl/validation/linux_bringup_2026_11_23/.
+Historical implementation_v2 reports are preserved.
+
+The user has Vivado 2025.2 and 32 GB RAM on the laptop; the desktop has 24 GB.
+The KV260 remains boxed. Added a laptop guide and isolated Vivado launcher with
+source provenance and 5 ns / separate 6.667 ns candidate experiments. Launcher
+arguments/clock plumbing were checked with mocked Tcl commands, not Vivado.
+No real target synthesis, routing, bitstream, PS/DMA driver, board run or power
+measurement is claimed. The next required user input is the installed K26 part
+and board query output; the first target synthesis must run on the laptop.
+
+
+## 2026-12-03 — Local follow-up paused by user
+
+Fetched and fast-forwarded local main to partner branch
+`origin/mason/kv260-bringup` at fa9bf43; remote main is unchanged. Read the
+December 1 handoff and controlling Word plan. No Vivado is available on this Mac.
+Detailed partner checkpoints/logs referenced under ignored rtl/build were not
+transferred by Git; tracked handoff summaries are available.
+
+Found Windows-only process creation breaking two watchdog tests locally. Added
+platform-specific process launch and Linux physical-memory sampling while
+retaining the 6 GiB threshold and timeout. All 42 Python tests then passed.
+Added the existing production RAM benches to the default functional suite through
+a new runner: all five bank geometries passed (attention, scalar 320/1536, wide
+512/1024). These are behavioral simulations, not physical RAM mapping proof.
+Extended the loaded-platform runner with bank/input-pattern selection and input
+hashes; those new paths are not yet verified. Connected HAR Energy-Saver repeat
+and HAR Quality runs and the broader functional suite were stopped at the user's
+request before completion; no new full-inference pass is claimed. No RTL changed.
+Changes are local, uncommitted and unpushed. Do not treat them as a released
+checkpoint. Remaining work includes finishing connected regressions, auditing
+Windows/Linux monitor behavior, and physical synthesis/timing on a supported
+Vivado machine with the original evidence archive available.
+
+
+## 2026-12-03 — Follow-up resumed and completed locally
+
+The user authorized continuing Mac-side work before a Windows/Vivado handoff.
+Worked on mark/kv260-verification and opened draft PR #1, including partner
+fa9bf43 without overwriting main. No RTL arithmetic, scheduling, ports, ABI,
+trained weights or frozen exports changed. The previously interrupted connected
+simulations were rerun to completion in isolated build directories.
+
+All 14 functional suites pass, including newly automated RAM-bank benches.
+Structural checks pass for 50 entities/five packages and GHDL synthesis passes
+13 primitives/eight integration tops. All 46 Python tests and two launch
+subtests pass. Core HAR Quality/Energy and speech checkerboard match 47 logits;
+loaded Quality/Balanced/repeated Energy/speech stress match 59 more. Full logs,
+identities, counters and source fingerprints are retained in the separate
+kv260_followup_2026_12_03 archive, with an evidence index. Historical evidence is
+unchanged. The new schedule comparison preserves the original failed model.
+
+The handoff's encoder source hashes have 4 exact and 17 CRLF-only matches;
+the wrapper record has 4 exact and 51 CRLF-only matches. All three partner
+image identities were reproduced by temporary CRLF manifest copies. Constants
+and frozen manifests were untouched. Added a repeatable audit and Git attributes
+for stable source bytes, byte-preserved manifests and archived evidence.
+Exact-byte checkpoint reuse guards remain strict.
+
+Fixed Windows-only monitor process creation, added Linux memory sampling,
+guarded Unix stack-limit imports, and used the OS null device. The watchdog
+retains its 6 GiB/one-second/timeout policy. Windows launch settings and Linux
+parsing are mocked here; a real Vivado run was unavailable. Updated the laptop
+guide, implementation inventory view, completion checklist and progress handoff.
+The manuscript source checks and compilation still pass; its historical result
+table is not relabeled as current evidence. Integrated memory demand, resident/
+vector timing, physical fit/route, board integration and paper measurement gates
+remain for the Windows/Vivado/board team. Duplicate queued CI runs were cancelled;
+the review branch retains hosted checks, whose current state is shown on PR #1.
+
+
+## 2026-12-03 — Dedicated Windows continuation handoff
+
+Created `rtl/docs/handoffs/KV260_WINDOWS_NEXT_STEPS_2026-12-03.md` at the user's
+request, with the e66cc76 verified baseline, current evidence and prioritized
+Windows/Vivado tasks. It includes PowerShell checkout/environment/preflight
+commands, focused timing/mapping diagnostics, exact regressions, guarded wrapper
+synthesis and checkpoint routing, board prerequisites and return deliverables.
+The original ignored Vivado evidence must be transferred separately. Preserved
+the memory guard, source/identity caveats, failed experiments and the controlling
+Word plan's clock/fallback and measurement requirements. Added navigation from
+the root README, laptop guide and progress text. No implementation or numerical
+results changed; command options and repository links were checked locally.

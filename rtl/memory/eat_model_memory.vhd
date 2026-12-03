@@ -19,22 +19,51 @@ architecture rtl of eat_model_memory is
  type banks_t is array(0 to G_BANKS-1) of lengths_t;
  signal counts:banks_t:=(others=>(others=>0));
  signal full:std_logic:='0';
- type ram_t is array(0 to G_BANKS*G_WORDS_PER_BANK-1) of std_logic_vector(63 downto 0);
+ -- Keep the compact physical address space and leave four K26 URAMs free.
+ -- Allocate complete 4K-word UltraRAM rows and put the remaining words in BRAM.
+ function ultra_capacity(words : positive) return natural is
+ begin
+  if words/4096>60 then return 60*4096;end if;
+  return (words/4096)*4096;
+ end function;
+ function allocated_depth(words : natural) return positive is
+ begin
+  if words=0 then return 1;end if;
+  return words;
+ end function;
+ constant TOTAL_WORDS : positive := G_BANKS*G_WORDS_PER_BANK;
+ constant ULTRA_WORDS : natural := ultra_capacity(TOTAL_WORDS);
+ constant BLOCK_WORDS : natural := TOTAL_WORDS-ULTRA_WORDS;
+ type ram_t is array(natural range <>) of std_logic_vector(63 downto 0);
+ signal ultra_ram : ram_t(0 to allocated_depth(ULTRA_WORDS)-1);
+ signal block_ram : ram_t(0 to allocated_depth(BLOCK_WORDS)-1);
+ attribute ram_style : string;
+ attribute ram_style of ultra_ram : signal is "ultra";
+ attribute ram_style of block_ram : signal is "block";
+ type read_selection_t is (NO_READ,ULTRA_READ,BLOCK_READ);
+ signal read_selection : read_selection_t;
+ signal ultra_data,block_data : std_logic_vector(63 downto 0);
 begin
  assert G_BANKS<=C_MODEL_BANKS and G_WORDS_PER_BANK>=C_IMAGE_PROFILE_WORDS report "Invalid model RAM capacity" severity failure;
  req_ready_o<=(not full or rsp_ready_i) and not rst_i;rsp_valid_o<=full and not rst_i;
+ with read_selection select rsp_o.data<=
+  ultra_data when ULTRA_READ,
+  block_data when BLOCK_READ,
+  (others=>'0') when others;
  process(clk_i)
-  variable ram:ram_t;
   variable bank,offset,physical,relative,kind_index,prefix,total,new_length:natural;
   variable kind:constant_kind_t;
   variable found,bad,write_word:boolean;
  begin
   if rising_edge(clk_i) then
-   if rst_i='1' then full<='0';counts<=(others=>(others=>0));rsp_o<=C_MEM_RSP_IDLE;
+   if rst_i='1' then
+    full<='0';counts<=(others=>(others=>0));read_selection<=NO_READ;
+    rsp_o.tag<=C_MEM_RSP_IDLE.tag;rsp_o.error<=C_MEM_RSP_IDLE.error;
    elsif req_ready_o='1' then
     full<=req_valid_i;
     if req_valid_i='1' then
-     rsp_o<=((others=>'0'),req_i.tag,'0');bank:=to_integer(req_i.address)/C_IMAGE_BANK_WORDS;offset:=to_integer(req_i.address) mod C_IMAGE_BANK_WORDS;
+     read_selection<=NO_READ;rsp_o.tag<=req_i.tag;rsp_o.error<='0';
+     bank:=to_integer(req_i.address)/C_IMAGE_BANK_WORDS;offset:=to_integer(req_i.address) mod C_IMAGE_BANK_WORDS;
      physical:=0;found:=false;bad:=bank>=G_BANKS;kind:=CONST_PROFILE;relative:=0;kind_index:=0;
      if not bad then
       for candidate in constant_kind_t loop
@@ -67,9 +96,24 @@ begin
       elsif not valid_constant(kind,signed(req_i.write_data)) then bad:=true;end if;
      end if;
      if bad then rsp_o.error<='1';
-     elsif req_i.write_enable='1' then
-      for byte in 0 to 7 loop if req_i.write_strobe(byte)='1' then ram(physical)(byte*8+7 downto byte*8):=req_i.write_data(byte*8+7 downto byte*8);end if;end loop;
-     else rsp_o.data<=ram(physical);end if;
+     elsif physical<ULTRA_WORDS then
+      if req_i.write_enable='1' then
+       for byte in 0 to 7 loop
+        if req_i.write_strobe(byte)='1' then
+         ultra_ram(physical)(byte*8+7 downto byte*8)<=req_i.write_data(byte*8+7 downto byte*8);
+        end if;
+       end loop;
+      else ultra_data<=ultra_ram(physical);read_selection<=ULTRA_READ;end if;
+     else
+      physical:=physical-ULTRA_WORDS;
+      if req_i.write_enable='1' then
+       for byte in 0 to 7 loop
+        if req_i.write_strobe(byte)='1' then
+         block_ram(physical)(byte*8+7 downto byte*8)<=req_i.write_data(byte*8+7 downto byte*8);
+        end if;
+       end loop;
+      else block_data<=block_ram(physical);read_selection<=BLOCK_READ;end if;
+     end if;
     end if;
    end if;
   end if;

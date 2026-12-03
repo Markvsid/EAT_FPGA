@@ -19,6 +19,7 @@ REPORTS = {
     'images/image_audit.json': 'image_audit.json',
     'loader/loader_results.json': 'loader_results.json',
     'resident_images/resident_image_results.json': 'resident_image_results.json',
+    'encoder_banks/encoder_bank_results.json': 'encoder_bank_results.json',
     'registers/register_results.json': 'register_results.json',
     'streams/stream_results.json': 'stream_results.json',
     'synthesis_frontend/synthesis_frontend_results.json': 'primitive_synthesis_results.json',
@@ -62,6 +63,8 @@ def main():
             assert digest(ROOT / 'rtl/scripts/export_image.py') == report['exporter_sha256']
         loaded[target] = path
     output = ROOT / 'rtl/validation' / args.output
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError("Preserve previous evidence; choose a new --output directory: " + str(output))
     output.mkdir(parents=True, exist_ok=True)
     for target, source in loaded.items():
         shutil.copyfile(source, output / target)

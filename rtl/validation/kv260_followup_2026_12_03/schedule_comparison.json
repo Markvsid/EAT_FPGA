@@ -1,0 +1,73 @@
+{
+  "status": "uncalibrated_model_fails_template_tolerance",
+  "comparisons": [
+    {
+      "case": "har_balanced_seed17",
+      "boundary": "loaded_PL_kernel_excluding_loading",
+      "bank": 1,
+      "run": 0,
+      "analytical_cycles": 619003,
+      "rtl_cycles": 21007779,
+      "rtl_to_estimate_ratio": 33.93808915304126,
+      "absolute_error_percent_of_rtl": 97.05345814995484
+    },
+    {
+      "case": "har_quality_seed17",
+      "boundary": "loaded_PL_kernel_excluding_loading",
+      "bank": 0,
+      "run": 0,
+      "analytical_cycles": 666439,
+      "rtl_cycles": 22441272,
+      "rtl_to_estimate_ratio": 33.673407468650545,
+      "absolute_error_percent_of_rtl": 97.03029756958519
+    },
+    {
+      "case": "har_energy_saver_seed17",
+      "boundary": "loaded_PL_kernel_excluding_loading",
+      "bank": 2,
+      "run": 0,
+      "analytical_cycles": 291739,
+      "rtl_cycles": 9630219,
+      "rtl_to_estimate_ratio": 33.00970730687361,
+      "absolute_error_percent_of_rtl": 96.97058810396732
+    },
+    {
+      "case": "har_energy_saver_seed17",
+      "boundary": "loaded_PL_kernel_excluding_loading",
+      "bank": 2,
+      "run": 1,
+      "analytical_cycles": 291739,
+      "rtl_cycles": 9630218,
+      "rtl_to_estimate_ratio": 33.009703879152255,
+      "absolute_error_percent_of_rtl": 96.97058778939376
+    },
+    {
+      "case": "har_quality_seed17",
+      "boundary": "core_bench_with_simulated_services",
+      "bank": null,
+      "run": 0,
+      "analytical_cycles": 666439,
+      "rtl_cycles": 12535588,
+      "rtl_to_estimate_ratio": 18.809805548594845,
+      "absolute_error_percent_of_rtl": 94.68362393531122
+    },
+    {
+      "case": "har_energy_saver_seed17",
+      "boundary": "core_bench_with_simulated_services",
+      "bank": null,
+      "run": 0,
+      "analytical_cycles": 291739,
+      "rtl_cycles": 5269240,
+      "rtl_to_estimate_ratio": 18.061486465642236,
+      "absolute_error_percent_of_rtl": 94.46335714448384
+    }
+  ],
+  "analytical_source_sha256": "0f9d63c8e8ed54840f8ad0fb9def7ac76cfd3f041cac41636b2fdd3f2b183411",
+  "report_sha256": {
+    "connected_balanced_dec03_results.json": "a99e03bfa14f368ccc56b60f83fea0fa84c7b585fab09b7f33239cbb50f6de51",
+    "connected_quality_dec03_results.json": "6ce88a274ad34fb68e6fc032a9f8b7eb7a3e7d8eb5115c95e864e5423fafd459",
+    "connected_resident_dec03_results.json": "ba3d9992c56302c6df05b158ce72d4c6df9a752b30d6d7428d548fe4d2a5796a",
+    "current_core_dec03_results.json": "7185170aedccbb1f6e1bf99ebdb172a9d5ad966468db011a90323de433742386"
+  },
+  "limits": "Original estimates unchanged. No calibrated model, held-out validation, achieved clock, milliseconds or energy. Repeated inferences are not independent measurement windows. Stall counters overlap."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "backend": "llvm",
+  "url": "https://github.com/ghdl/ghdl/releases/download/v6.0.0/ghdl-llvm-6.0.0-ubuntu24.04-x86_64.tar.gz",
+  "sha256": "e0064cd3d1569e7fca27b186b0d71e80c087de90db4e466ed77dc669a574d8bc",
+  "executable": "/workspace/scratch/62d5ecade028/EAT_FPGA/.tools/ghdl/ghdl-llvm-6.0.0-ubuntu24.04-x86_64/bin/ghdl",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "version": "GHDL 6.0.0 (6.0.0.r0.ge589c698c) [Dunoon edition]\n Compiled with GNAT Version: 13.3.0\n llvm 18.1.3 code generator\nWritten by Tristan Gingold.\n\nCopyright (C) 2003 - 2026 Tristan Gingold.\nGHDL is free software, covered by the GNU General Public License.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n"
+}

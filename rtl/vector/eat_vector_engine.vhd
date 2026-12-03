@@ -41,7 +41,10 @@ architecture rtl of eat_vector_engine is
   type phase_t is (IDLE,COLLECT,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,KNOT_REQ,KNOT_RSP,EMIT,DONE);
   signal phase : phase_t := IDLE;
   signal command : vector_cmd_t := C_VECTOR_CMD_IDLE;
-  signal values,results : state_vec_t(0 to C_MAX_MATRIX_COLS-1);
+  signal results : state_vec_t(0 to C_MAX_MATRIX_COLS-1);
+  signal input_values : state_vec_t(0 to C_LANES-1);
+  signal feature_value : state_t;
+  attribute ram_style : string;
   signal row : natural range 0 to C_MAX_TOKENS-1 := 0;
   signal input_base,feature,output_base : natural range 0 to C_MAX_MATRIX_COLS-1 := 0;
   signal sum_squares,coefficient : signed(63 downto 0) := (others=>'0');
@@ -54,6 +57,23 @@ architecture rtl of eat_vector_engine is
   signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
   signal divide_result : wide_t;
 begin
+  -- Collection writes one word per lane, while calculation reads one feature.
+  -- Keeping the read asynchronous preserves the existing row schedule.
+  input_banks:for lane in 0 to C_LANES-1 generate
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+    attribute ram_style of memory : signal is "distributed";
+  begin
+    process(clk_i)
+    begin
+      if rising_edge(clk_i) then
+        if rst_i='0' and phase=COLLECT and s_valid_i='1' and input_base+lane<command.features then
+          memory(input_base/C_LANES)<=s_data_i.data(lane);
+        end if;
+      end if;
+    end process;
+    input_values(lane)<=memory(feature/C_LANES);
+  end generate;
+  feature_value<=input_values(feature mod C_LANES);
   norm_divider:if G_OPERATION="rmsnorm" generate
     divider:entity work.eat_round_divide(rtl) port map(clk_i=>clk_i,rst_i=>rst_i,
       s_valid_i=>flag(phase=VAR_DIV_START),s_ready_o=>divide_ready,numerator_i=>sum_squares,denominator_i=>to_unsigned(command.features,64),
@@ -106,7 +126,6 @@ begin
             for lane in 0 to C_LANES-1 loop
               if input_base+lane<command.features then
                 if s_data_i.keep(lane)/='1' then bad:=true;end if;
-                values(input_base+lane)<=s_data_i.data(lane);
                 term:=resize(s_data_i.data(lane)*s_data_i.data(lane),64);total:=total+term;
               elsif s_data_i.keep(lane)/='0' then bad:=true;end if;
             end loop;
@@ -150,10 +169,10 @@ begin
             elsif G_OPERATION="position" then
               request_reg.kind<=CONST_POSITION;request_reg.address<=command.gamma_addr+row*command.features+feature;phase<=VALUE_REQ;
             else
-              if values(feature)<-4*2**C_STATE_FRAC then results(feature)<=(others=>'0');finished_value:=true;
-              elsif values(feature)>4*2**C_STATE_FRAC then results(feature)<=values(feature);finished_value:=true;
+              if feature_value<-4*2**C_STATE_FRAC then results(feature)<=(others=>'0');finished_value:=true;
+              elsif feature_value>4*2**C_STATE_FRAC then results(feature)<=feature_value;finished_value:=true;
               else
-                index_value:=to_integer(shift_right(values(feature),C_STATE_FRAC))+4;
+                index_value:=to_integer(shift_right(feature_value,C_STATE_FRAC))+4;
                 if index_value<0 then index_value:=0;elsif index_value>7 then index_value:=7;end if;
                 knot_index<=index_value;request_reg.kind<=CONST_PWL;request_reg.address<=to_unsigned(index_value,C_MEM_ADDR_BITS);phase<=VALUE_REQ;
               end if;
@@ -163,14 +182,14 @@ begin
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or not fits(signed(param_rsp_i.data),C_STATE_BITS) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             elsif G_OPERATION="rmsnorm" then
-              long_product:=resize(values(feature),64)*coefficient;
+              long_product:=resize(feature_value,64)*coefficient;
               product:=resize(long_product,64);normalized:=rshift_even(product,30);
               long_product:=normalized*signed(param_rsp_i.data);
               result_value:=resize(rshift_even(long_product,C_GAMMA_FRAC),64);
               if not fits(product,63) or not fits(long_product,63) then status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
               else results(feature)<=sat(result_value,C_STATE_BITS);finished_value:=true;saturation_occurred:=not fits(result_value,C_STATE_BITS);end if;
             elsif G_OPERATION="position" then
-              result_value:=resize(values(feature),64)+signed(param_rsp_i.data);
+              result_value:=resize(feature_value,64)+signed(param_rsp_i.data);
               results(feature)<=sat(result_value,C_STATE_BITS);finished_value:=true;saturation_occurred:=not fits(result_value,C_STATE_BITS);
             else first_knot<=resize(signed(param_rsp_i.data),C_STATE_BITS);request_reg.address<=request_reg.address+1;phase<=KNOT_REQ;end if;
           end if;
@@ -179,7 +198,7 @@ begin
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or not fits(signed(param_rsp_i.data),C_STATE_BITS) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             else
-              frac:=to_integer(values(feature))-(knot_index-4)*2**C_STATE_FRAC;
+              frac:=to_integer(feature_value)-(knot_index-4)*2**C_STATE_FRAC;
               term:=signed(param_rsp_i.data)-resize(first_knot,64);
               long_product:=term*to_signed(frac,64);
               result_value:=resize(first_knot,64)+resize(rshift_even(long_product,C_STATE_FRAC),64);

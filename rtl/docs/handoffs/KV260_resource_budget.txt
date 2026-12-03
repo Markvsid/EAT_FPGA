@@ -1,0 +1,114 @@
+﻿KV260 integrated resource budget and core-bank audit
+
+Current isolated subtotal, counted once per instantiated top
+Store/block         LUTs     LUTRAM   FFs    DSP  RAMB36-equivalent  URAM
+Resident model      1,629         0   513      3       48            60
+Ingress                12         0    18      0        1             0
+RMSNorm             6,855     1,568   620     48        0             0
+Position            3,867     1,568   288     20        0             0
+PWL                 3,562     1,568   292     20        0             0
+Attention           8,170     2,048 3,834     41        0             0
+Token compactor     5,249     2,288 1,334     16        0             0
+Subtotal           29,344     9,040 6,899    148       49            60
+Device            117,120    57,600 234,240 1,248     144            64
+Arithmetic balance 87,776    48,560 227,341 1,100      95             4
+
+LUTRAM is part of LUT use. Source reports mix isolated synthesis and isolated routing. The balance excludes the tensor engine, other control and datapath logic, core banks, and PS/DMA infrastructure. Integration can change inference, duplication, packing, clocking and routing. This is a planning subtotal and cannot establish integrated fit.
+
+Production core memory access patterns
+- raw: eight 320x24 lanes, write all lanes during checked RAW_RSP, scalar registered tensor read in embedding. No scheduled same-cycle R/W.
+- x/y residual group: eight 512x24 lanes each. x has four phase-selected beat writers and scalar scorer or vector-A reads. y has one tensor beat writer and vector-B reads. Residual can read x and y in parallel and write an earlier x beat. Same-edge read/write in RTL returns old data if addresses coincide. Preserve that ordering or prove collision freedom before choosing a different RAM mode.
+- n: eight 512x24 lanes, masked RMSNorm beat writes, scalar tensor read or registered pool vector read. Scalar and vector readers are phase-separated.
+- attention result: eight 512x24 lanes, masked attention beat writes, followed by scalar registered projection reads.
+- FFN: eight 1,024x24 lanes, phase-selected FFN1/PWL masked writes, scalar FFN2 or vector PWL reads. PWL vector read can overlap earlier beat writeback. Same-edge RTL collision returns old data.
+- QKV: eight 1,536x24 lanes, masked tensor writes then registered scalar reads. Read address contains plane and token offsets before lane selection; the separate response stage requantizes.
+- pool: eight 16x24 lanes, masked beat writes then scalar classifier reads.
+- All memory arrays retain their contents across reset. Reset disables writes and clears scheduler valid state. There is no bulk initialization.
+- Score capture (32x24), score scratch (32x24), and logit capture (35x24) total 2,376 bits. Score capture uses one logical scorer value with syntactic lane-loop writers. Logits have up to eight parallel reads/writes. Score scratch has independently acknowledged scalar write and registered read. Registers can be appropriate for these small port structures. No completed evidence ties their warnings to host memory pressure.
+
+Vector final checkpoint attribution
+All three specializations have the same counts. Input: 24 RAM64M8 + 8 RAM64M = 224 LUTRAM LUTs. Results: 144 RAM64M8 + 48 RAM64M = 1,344 LUTRAM LUTs. This reconciles to 1,568 LUTRAM LUTs per specialization and is counted once in the subtotal. The result primitive counts match six depth chunks replicated for eight parallel reads. The input fix did not remove that replication. See kv260_vector_ram_primitives.json beside this report.
+
+Capture semantics
+ST_SCORER requests a one-column tensor result, so the legal keep mask selects lane 0. The current loop implicitly gives the highest enabled lane priority if an illegal multi-lane beat reaches it. ST_CLASSIFIER takes up to eight masked consecutive logits at feature_base+lane, with distinct addresses. These semantics must be preserved or checked before changing the writers. No capture RTL was changed.
+
+Timing and integration open items
+- Resident memory remains at -4.612 ns OOC synthesis WNS. The saved path runs from a profile count register into the UltraRAM cascade enable, through address/decode arithmetic.
+- RMSNorm and position remain at -10.881 and -4.202 ns. Both worst paths start at a feature register and end at a result LUTRAM input. PWL is at -3.956 ns, from input_base to feature reset/phase control.
+- Connected resident-to-encoder testing remains open. Existing resident tests cover the loader and real model memory, and existing combined encoder cases use a simulated parameter source.
+
+Completed memory-only mapping evidence | December 1, 2026 (Central)
+Vivado 2025.2, xck26-sfvc784-2LV-c, 5 ns OOC. No full core or wrapper elaboration.
+
+Store              Measured scope  Data bits in scope  LUTs    FFs     LUTRAM / BRAM / URAM  Diagnostic folder
+Attention result   All eight          98,304           32,724   98,328  0 / 0 / 0             20261201T043526445487Z_attention
+Pool               All eight           3,072            1,029    3,096  0 / 0 / 0             20261201T053528062887Z_pool
+Raw                All eight          61,440           19,390   61,464  0 / 0 / 0             20261201T053950830056Z_raw
+Y                  All eight          98,304           30,769   98,558  0 / 0 / 0             20261201T061738130605Z_y
+Normalization      All eight          98,304           58,479   98,582  0 / 0 / 0             20261201T062741318381Z_norm
+X                  Lane 0 only        12,288           45,270   12,336  0 / 0 / 0             20261201T074145199237Z_x_lane0
+FFN                Lane 0 only        24,576           34,392   24,624  0 / 0 / 0             20261201T075645491925Z_ffn_lane0
+QKV                Lane 0 only        36,864           43,498   36,888  0 / 0 / 0             20261201T081052515873Z_qkv_lane0
+
+All completed folders are under rtl/build/vivado_core_storage and contain the generated RTL, source/Tcl/XDC hashes, Vivado log and journal, memory.jsonl, final utilization, mapped RAM and timing reports, and a synthesized checkpoint. The QKV slice also used one DSP for its address-side logic. The x/y paired slice and the full-width x, FFN, and QKV attempts timed out. The completed x, FFN, and QKV runs preserve one lane's full depth, bit width, addressing, write enables, and observable reads. Other lanes are intentionally outside those measurements. Do not extrapolate LUT overhead by multiplying by eight or count the failed paired slice again.
+
+Evidence-based planning subtotal
+- Five full groups add 142,391 LUTs and 360,028 FFs to the previously mapped block subtotal. This yields 171,735 LUTs and 366,927 FFs, 54,615 LUTs and 132,687 FFs beyond the part, before the full x/FFN/QKV groups, captures, tensor and other logic. It retains the earlier 9,040 LUTRAM LUTs, 148 DSPs, 49 RAMB36 equivalents and 60 URAMs. These are isolated arithmetic totals. Shared logic and inference can differ after integration.
+- The three lane-0 maps are separate evidence and are excluded from that subtotal. None of the measured current activation stores inferred RAM. The next milestone is a production lane-bank design and guarded mapping proof for one store at a time, preserving write priority, concurrent residual reads, and read-before-write overlap semantics. Integrated synthesis remains unwarranted.
+
+Watchdog
+The shared monitored flow checks physical memory at launch and once per second thereafter. It prevents launch when already below 6,144 MiB and terminates only the owned process tree on the first below-threshold sample. Timeout protection remains enabled. Three mocked tests verified startup rejection, boundary behavior, tree selection, and timeout without creating memory pressure. The superseded raw run was explicitly stopped before recovering its map under the new guard.
+
+No production RTL or latency changed. Existing combined report still matches current RTL source hashes. No repeat functional regressions were needed. Resident/vector timing and connected resident-to-encoder testing remain open. No new full-core or wrapper synthesis, bitstream, timing exception, or board action.
+
+Production attention-result RAM pilot | December 1, 2026 (Central)
+
+The encoder now instantiates eat_attention_result_bank with eight masked 512 x 24 banks. The old write enable was RUN + ST_ATTENTION + a_mv + lane keep, with the attention sink ready during RUN. The old projection read registered a scalar from the same 24-bit word on accepted, legal t_q. The pilot retains those conditions and addresses. The BRAM sample, lane selector and tensor response metadata register on the same edge. No extra pipeline cycle was added. Reset suppresses both enables without clearing the array. An unaccepted read leaves the held data and selector stable. A same-edge collision reads the old word.
+
+Isolated synthesis comparison at 5 ns
+Measurement              RAMB18E2  LUTs     FFs      Setup WNS   Pulse-width slack
+Original extracted array   0       32,724    98,328   +3.018 ns  +2.225 ns
+Production pilot           8           58         3   N/A        +1.923 ns
+The pilot's lone internal clock has no constrained setup/hold endpoints without integration registers or I/O delays. The old slice had a storage-FF-to-scalar-output-register path. Neither setup result establishes integrated timing. All eight mapped primitives are common-clock with READ_FIRST on both ports. They retain all 98,304 data bits.
+
+Evidence: rtl/build/vivado_memory_diagnostics/20261201T173049317406Z_eat_attention_result_bank contains synthesized.dcp, synthesized_ram.rpt, utilization, timing, SHA-256 provenance, watchdog samples and bram_configuration.json. Vivado 2025.2, K26, 5 ns, unchanged watchdog and 20-minute limit. Minimum sampled memory was 14,976 MiB. Baseline: rtl/build/vivado_core_storage/20261201T043526445487Z_attention. Inventory check passed. Focused GHDL evidence: rtl/build/attention_result_bank_test/simulation.log.
+
+Planning-only replacement in the prior subtotal: 139,069 LUTs, 268,602 FFs, 9,040 LUTRAM LUTs, 148 DSPs, 53 RAMB36 equivalents, 60 URAMs. The one pilot replaces the prior FF slice once. This subtotal still exceeds the part before the remaining banks and logic and is not an integrated fit result.
+
+Reuse: raw and pool use the same masked row-write/scalar-read pattern with different depths and source address calculations. QKV can use the synchronous scalar primitive with its plane/token decode, keeping the separate requantization stage. Y requires parallel read of all eight lanes alongside X during residual processing. N switches between scalar and wide reads in separate stages. X and FFN require phase-selected writers and independent, same-cycle read/write in their in-place stages. Preserve old data on same-address collisions and the paired X/Y read schedule before trying to share anything.
+
+Pilot combined encoder results (cycles / exact logits / MACs / saturations)
+- HAR Quality: 12,535,588 / 6 / 17,974,016 / 0
+- HAR Energy-Saver: 5,269,240 / 6 / 7,332,608 / 0
+- Speech Energy-Saver checkerboard: 5,371,915 / 35 / 7,516,544 / 320
+All cycle counts match the pre-pilot revision. The final encoder and pilot synthesis evidence have zero current source hash mismatches. Combined report: rtl/build/attention_result_bank_core/core_results.json.
+Pre-pilot byte-verified copies of the changed files: rtl/build/worktree_snapshots/20261201T172836809Z_attention_bank_pilot. Earlier snapshots and evidence were retained. No Vivado or GHDL process active at handoff.
+
+Core storage migration budget | December 1, 2026 (Central)
+The following table replaces the retired FF slices. Counts are isolated evidence and include each production instance once. LUTRAM is already part of total LUTs.
+
+Block                         LUTs   LUTRAM     FFs    DSP   RAMB36-equiv   URAM
+Resident/ingress/vectors/
+attention engine/compactor  29,344    9,040   6,899    148             49     60
+Attention-result BRAM           58        0       3      0              4      0
+Raw, 8 x 320 x 24              54        0       3      0              4      0
+QKV, 8 x 1536 x 24             54        0       3      0             12      0
+X/Y/N, 3 x 8 x 512 x 24       174        0       9      0             12      0
+FFN, 8 x 1024 x 24             58        0       3      0              8      0
+Pool, 8 x 16 x 24            1,029        0   3,096      0              0      0
+Subtotal                    30,771    9,040  10,016    148             89     60
+Arithmetic balance          86,349   48,560 224,224  1,100             55      4
+
+Pool remains the shallow 3,072-bit register implementation. Score/logit capture and score scratch were left alone. Unmeasured tensor, scheduler, address and response mux logic, PL wrapper and implementation effects remain outside this subtotal. This gives headroom for a guarded integrated synthesis trial and cannot prove integrated fit. X/Y/N use the same measured 512-word production geometry. Its live scalar and wide outputs cover all configurations, including Y's wide-only consumer in the core.
+
+Mapping folders under rtl/build/vivado_memory_diagnostics
+- Raw: 20261201T192626044805Z_eat_encoder_lane_bank_320_scalar. Eight RAMB18E2. 61,440 bits.
+- QKV: 20261201T192959225829Z_eat_encoder_lane_bank_1536_scalar. Eight RAMB36E2 and eight RAMB18E2. 294,912 bits.
+- X/Y/N: 20261201T205224801338Z_eat_encoder_lane_bank_512_wide. Eight RAMB18E2 per instance. 98,304 bits per instance.
+- FFN: 20261201T205634223796Z_eat_encoder_lane_bank_1024_wide. Eight RAMB36E2. 196,608 bits.
+Each retains utilization, RAM report, 5 ns XDC and timing report, source/generic provenance, DCP, memory guard log, and extracted BRAM configuration. Each keeps every allocated lane and logical bit. Physical depth padding is expected. The raw and wide banks use common-clock READ_FIRST on the active write ports. QKV's physical port A writes in READ_FIRST mode and port B only reads. See AMD UG573 Address Collision for cross-port behavior. No routing or board timing inferred from these reports.
+
+Scheduling
+- Raw retains its checked ingress write, sign extension and input shift. QKV retains the original plane/token/feature mapping, shift/tag stage and requantization. Their read data, selector and metadata latch on the original accepted edges.
+- X/Y read separate banks on independently accepted residual edges. X and FFN select write sources by stage and support simultaneous reads and masked writes; collisions read old data. N switches between a wide pooling read and scalar tensor reads. Assertions reject an overlapping read that would overwrite a held response. No new cycles are designed into either batch.
+- Pre-scalar recovery: rtl/build/worktree_snapshots/20261201T192339453Z_scalar_migration. Verified scalar-batch checkpoint before the wide edit: rtl/build/worktree_snapshots/20261201T205038482Z_wide_migration. Both are byte-verified copies of files changed in that batch, with earlier snapshots retained.
