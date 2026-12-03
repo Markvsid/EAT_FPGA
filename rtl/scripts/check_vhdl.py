@@ -1,5 +1,5 @@
 """Analyze and elaborate the implemented RTL; functional proof is a separate suite."""
-import argparse,copy,json,platform,resource,shutil,subprocess,sys
+import argparse,copy,json,platform,shutil,subprocess,sys
 from pathlib import Path
 from check_scaffold import check,require_implemented
 ROOT=Path(__file__).resolve().parents[2]
@@ -7,7 +7,9 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--ghdl');a=p.parse_args()
  local=ROOT/'.tools/ghdl/ghdl-llvm-6.0.0-macos14-aarch64/bin/ghdl';ghdl=a.ghdl or shutil.which('ghdl') or(str(local) if local.exists() else None)
  if not ghdl:raise SystemExit('GHDL required; no HDL checks ran')
- soft,hard=resource.getrlimit(resource.RLIMIT_STACK);target=64*1024*1024 if hard==resource.RLIM_INFINITY else min(hard,64*1024*1024);resource.setrlimit(resource.RLIMIT_STACK,(max(soft,target),hard))
+ if sys.platform!='win32':
+  import resource
+  soft,hard=resource.getrlimit(resource.RLIMIT_STACK);target=64*1024*1024 if hard==resource.RLIM_INFINITY else min(hard,64*1024*1024);resource.setrlimit(resource.RLIMIT_STACK,(max(soft,target),hard))
  build=ROOT/'rtl/build';build.mkdir(exist_ok=True)
  for script in ['emit_config.py','emit_image_pkg.py']:subprocess.run([sys.executable,str(ROOT/'rtl/scripts'/script),'--check'],check=True)
  modules=check();require_implemented(modules,'eat_platform_wrapper')

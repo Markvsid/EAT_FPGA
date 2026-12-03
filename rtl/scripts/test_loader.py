@@ -1,13 +1,14 @@
 """Typed profile/parameter loader, explicit arming, identity and bounds regression."""
-import hashlib,json,re,shutil,subprocess
+import hashlib,json,re,shutil,subprocess,sys
 from pathlib import Path
 from export_image import build,write_words
 ROOT=Path(__file__).resolve().parents[2];BUILD=ROOT/'rtl/build/loader'
 def main():
- import resource
- soft,hard=resource.getrlimit(resource.RLIMIT_STACK)
- target=64*1024*1024 if hard==resource.RLIM_INFINITY else min(64*1024*1024,hard)
- resource.setrlimit(resource.RLIMIT_STACK,(max(soft,target),hard))
+ if sys.platform!='win32':
+  import resource
+  soft,hard=resource.getrlimit(resource.RLIMIT_STACK)
+  target=64*1024*1024 if hard==resource.RLIM_INFINITY else min(64*1024*1024,hard)
+  resource.setrlimit(resource.RLIMIT_STACK,(max(soft,target),hard))
  BUILD.mkdir(parents=True,exist_ok=True);ghdl=shutil.which('ghdl') or str(ROOT/'.tools/ghdl/ghdl-llvm-6.0.0-macos14-aarch64/bin/ghdl')
  def run(args,name):
   p=subprocess.run([ghdl,*args],cwd=BUILD,text=True,capture_output=True);(BUILD/(name+'.log')).write_text(p.stdout+p.stderr)

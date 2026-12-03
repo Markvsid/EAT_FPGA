@@ -6,6 +6,8 @@ from ctypes import wintypes
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 import subprocess
 import time
@@ -30,6 +32,16 @@ class MemoryStatus(ctypes.Structure):
 
 
 def sample_memory():
+    if sys.platform.startswith("linux"):
+        fields = {}
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            name, value = line.split(":", 1)
+            fields[name] = int(value.split()[0])
+        available, total = fields["MemAvailable"], fields["MemTotal"]
+        return {"available_mib": available // 1024, "total_mib": total // 1024,
+                "physical_load_percent": round(100 * (1 - available / total))}
+    if os.name != "nt":
+        raise OSError("Vivado memory monitoring requires Windows or Linux")
     status = MemoryStatus()
     status.length = ctypes.sizeof(status)
     if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
@@ -168,6 +180,7 @@ def run_monitored(command, output, record, verify_sources, env=None):
     record.update(low_memory_stop_mib=threshold, consecutive_low_samples=1,
                   memory_sample_interval_seconds=sample_interval)
     result = 1
+    record["status"] = "prepared"
     process = None
     minimum_available = None
     try:
@@ -180,8 +193,10 @@ def run_monitored(command, output, record, verify_sources, env=None):
             if minimum_available < threshold:
                 record["status"] = "insufficient_memory_to_start"
                 return result
-            process = subprocess.Popen(command, cwd=output, env=env, stdout=console, stderr=subprocess.STDOUT,
-                                       creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
+            settings = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt"
+                        else {"start_new_session": True})
+            process = subprocess.Popen(command, cwd=output, env=env, stdout=console,
+                                       stderr=subprocess.STDOUT, **settings)
             record.update(status="running", launcher_pid=process.pid)
             provenance.write_text(json.dumps(record, indent=2) + "\n")
             while True:

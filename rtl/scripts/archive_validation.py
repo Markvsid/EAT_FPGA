@@ -19,6 +19,7 @@ REPORTS = {
     'images/image_audit.json': 'image_audit.json',
     'loader/loader_results.json': 'loader_results.json',
     'resident_images/resident_image_results.json': 'resident_image_results.json',
+    'encoder_banks/encoder_bank_results.json': 'encoder_bank_results.json',
     'registers/register_results.json': 'register_results.json',
     'streams/stream_results.json': 'stream_results.json',
     'synthesis_frontend/synthesis_frontend_results.json': 'primitive_synthesis_results.json',

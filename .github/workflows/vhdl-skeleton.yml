@@ -124,7 +124,13 @@ jobs:
             command: python rtl/scripts/test_system.py --case har_energy_saver_seed17 --repeat 2
           - name: platform-balanced
             backend: llvm
-            command: python rtl/scripts/test_system.py --case har_balanced_seed17
+            command: python rtl/scripts/test_system.py --case har_balanced_seed17 --bank 1
+          - name: platform-quality-bank0
+            backend: llvm
+            command: python rtl/scripts/test_system.py --case har_quality_seed17 --bank 0
+          - name: platform-speech-stress-bank1
+            backend: llvm
+            command: python rtl/scripts/test_system.py --case speech_energy_saver_seed17 --input-pattern checkerboard --bank 1
           - name: platform-speech
             backend: llvm
             command: python rtl/scripts/test_system.py --case speech_quality_seed17
