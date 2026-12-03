@@ -17,10 +17,10 @@ cannot replace board measurements.
 | Exact full-model integer reference | Independent and shared aligned families cover 27 settings per full partition with zero intermediate/logit/group errors; original comparisons preserved; saved-example RTL evidence is separate; full-dataset RTL/board equivalence pending |
 | Frozen scales, widths, approximation sweeps, exports, vectors | Training-calibrated scales, version-2 candidate widths, LUT/PWL sweeps, packed images and traces exist; G2 freeze pending |
 | RTL tensor engine and fixed-point streamed attention | Tensor and streaming-attention blocks pass exact functional regressions; full core integrated; ten saved/stress inferences exact; GHDL full-platform netlist generation passes; Vivado mapping pending |
-| RTL controller, compactor, RTS, nonlinear units, buffers | 48 functional entities, no stubs; core and AXI platform integrated; all nine aggregate counter events connected |
+| RTL controller, compactor, RTS, nonlinear units, buffers | 50 functional entities, no stubs; core and AXI platform integrated; all nine aggregate counter events connected |
 | Unit, layer, full-model RTL equivalence and backpressure | Exact primitive/subsystem and stall regressions pass; ten full-core and four loaded-platform inferences pass exactly; full-dataset/layer-trace RTL and board equivalence pending |
 | Calibrated cycle model within about 10–15 percent of RTL | Old HAR estimates underpredict by about 17× (core) and 32× (loaded peripheral), with about 94–97% relative error; tolerance fails; see rtl_results.md |
-| KV260 dense and adaptive bitstreams; nonnegative routed slack | AMD SK-KV260-G confirmed; Vivado environment and board access still needed |
+| KV260 dense and adaptive bitstreams; nonnegative routed slack | Partner reports Vivado 2025.2 isolated mapping/routing; integrated synthesis stopped at memory guard; integrated fit/timing and board execution remain open |
 | Accuracy over three seeds per workload and numeric stage | Original full-test study in `python_test_results.md`; validation-selected aligned study in `aligned_numerics_results.md`, with previously observed test disclosure; board stage pending |
 | LUT, FF, DSP, BRAM, URAM, routed Fmax, WNS and per-block costs | Pending implementation |
 | Board outputs versus integer reference on full test set | Pending |
@@ -102,3 +102,24 @@ inferences (41 logits). This partial snapshot preserves implementation_v2 and
 does not close the complete-inference, hosted CI, timing, board or paper gates.
 The laptop's Vivado 2025.2/K26 installation and first synthesis are the next
 external step; see `rtl/docs/KV260_LAPTOP_START.md`.
+
+
+## 2026-12-03 current-source KV260 follow-up
+
+The partner's RAM migration is incorporated on the review branch. All 50
+entities/five packages analyze and elaborate; all 14 functional suites, five
+production bank geometries, 13 primitive/eight integration GHDL synthesis-front-
+end checks and 46 Python tests plus two launch subtests pass. Three complete core
+inferences check 47 exact logits. Five loaded-platform inferences check another
+59, covering all three modes and banks, repeated inference, and speech stress.
+The real resident model memory is connected to the encoder in these simulations.
+See `rtl/validation/kv260_followup_2026_12_03/` and the latest progress handoff.
+This is selected behavioral coverage, not full-test, vendor-RAM or board proof.
+
+Historical Windows source hashes and three image identities are explained by
+CRLF variants; the originals remain preserved. Future checkouts protect source
+line endings and frozen manifest bytes. The cycle model still fails tolerance.
+Partner-reported isolated mapping/routing does not close integrated fit/timing;
+the guarded integrated synthesis stopped for low memory. Vivado timing/mapping,
+PS/DMA integration, full-test board agreement, controlled baselines/ablations,
+power and energy measurements, and remaining paper gates stay open.

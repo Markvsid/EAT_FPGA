@@ -3,7 +3,8 @@
 The laptop has Vivado 2025.2 and 32 GB RAM; the desktop has 24 GB RAM. Start on
 the laptop. Available RAM makes it a reasonable first build machine, but actual
 peak memory and runtime must be observed. The KV260 has not yet been unboxed.
-The attached handoffs describe the same November 12 snapshot. This guide follows
+The original handoff describes the November 12 baseline; the progress text
+under `rtl/docs/handoffs/` records the later RAM migration and follow-up. This guide follows
 the controlling Word plan and ABI2 contract without changing trained models,
 arithmetic, ports, or host register definitions.
 
@@ -24,22 +25,25 @@ creating a merge. Do not reset or discard groupmates' changes. The inspected
 remote `main` was `4f3e1519c12943f113e1cd76e36207861f02c040`, newer than the
 handoff's `0c97aed` baseline. Its board update is already committed.
 
-The accompanying `kv260-bringup.patch` contains this session's changes. They
-have **not been pushed to GitHub**; a normal pull does not fetch them. Extract
-the delivery ZIP beside the repository and apply the patch on a new branch:
+The partner's implementation is now published as `origin/mason/kv260-bringup`
+(commit `fa9bf43`). Follow-up verification and portability fixes are on
+`origin/mark/kv260-verification`. Fetch and review that branch rather than
+reapplying the historical delivery patch:
 
 ```powershell
-git switch -c mason/kv260-bringup
-git apply --check ..\EAT_FPGA_KV260_Bringup\kv260-bringup.patch
-git apply ..\EAT_FPGA_KV260_Bringup\kv260-bringup.patch
+git fetch origin
+git switch --track origin/mark/kv260-verification
 git status --short
+git rev-parse HEAD
 ```
 
-Adjust the patch path to its actual extracted location. If `--check` fails,
-stop and retain its output; the remote may have changed. Applying the patch is
-local and does not upload anything. After review, a repository collaborator can
-commit/push this branch and open a pull request. Until then, keep the delivery
-ZIP because its changes are not available through `git pull`.
+If the local branch already exists, switch to it and use `git pull --ff-only`.
+Preserve any local work before switching. The follow-up branch includes the
+partner commit; remote `main` is not assumed to contain either branch yet.
+See `rtl/docs/handoffs/KV260_progress.txt` for the latest verification outcome.
+Detailed Vivado checkpoints and logs under ignored `rtl/build/` do not transfer
+through Git. Copy the original evidence archive separately before attempting to
+reuse a synthesis checkpoint; the route launcher verifies source fingerprints.
 
 ## 2. Check the installed K26 support
 

@@ -9,3 +9,6 @@ rtl/**/*.json text eol=lf
 rtl/sources.f text eol=lf
 # Image identities hash these frozen manifest bytes; never apply autocrlf.
 results/**/exports/**/manifest.json -text
+# Archived logs/reports have their own byte hashes; preserve the captured bytes.
+rtl/validation/** -text
+exports/**/manifest.json -text

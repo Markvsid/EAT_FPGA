@@ -1,0 +1,696 @@
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/top/eat_encoder_core.vhd:71:23:note: found RAM "score_scratch", width: 24 bits, depth: 32
+  signal score_values,score_scratch : state_vec_t(0 to C_MAX_TOKENS-1);
+                      ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:42:12:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+ attribute ram_style of block_ram : signal is "block";
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:41:12:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+ attribute ram_style of ultra_ram : signal is "ultra";
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:38:9:note: found RAM "ultra_ram", width: 64 bits, depth: 245760
+ signal ultra_ram : ram_t(0 to allocated_depth(ULTRA_WORDS)-1);
+        ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:39:9:note: found RAM "block_ram", width: 64 bits, depth: 24576
+ signal block_ram : ram_t(0 to allocated_depth(BLOCK_WORDS)-1);
+        ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_input_buffer.vhd:29:10:note: found RAM "ram", width: 64 bits, depth: 320
+  signal ram : ram_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:128:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:68:13:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+  attribute ram_style of q_memory,k_memory : signal is "distributed";
+            ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:68:13:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+  attribute ram_style of q_memory,k_memory : signal is "distributed";
+            ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:63:10:note: found RAM "q_memory", width: 8 bits, depth: 4096
+  signal q_memory,k_memory : qk_memory_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:63:19:note: found RAM "k_memory", width: 8 bits, depth: 4096
+  signal q_memory,k_memory : qk_memory_t;
+                  ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n1.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n2.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n3.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n4.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n5.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n6.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n7.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:127:12:note: found RAM "v_banks.n8.memory", width: 8 bits, depth: 512
+    signal memory : v_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:85:17:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+      attribute ram_style of memory : signal is "distributed";
+                ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n1.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n2.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n3.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n4.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n5.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n6.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n7.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n1.feature_banks.n8.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n1.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n2.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n3.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n4.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n5.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n6.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n7.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n2.feature_banks.n8.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n1.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n2.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n3.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n4.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n5.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n6.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n7.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n3.feature_banks.n8.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n1.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n2.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n3.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n4.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n5.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n6.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n7.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:84:14:note: found RAM "token_banks.n4.feature_banks.n8.memory", width: 24 bits, depth: 128
+      signal memory : token_memory_t;
+             ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:45:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n1.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n2.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n3.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n4.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n5.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n6.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n7.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_attention_result_bank.vhd:44:12:note: found RAM "banks.n8.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n1.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n2.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n3.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n4.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n5.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n6.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n7.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n8.memory", width: 24 bits, depth: 320
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n1.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n2.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n3.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n4.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n5.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n6.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n7.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n8.memory", width: 24 bits, depth: 1536
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n1.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n2.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n3.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n4.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n5.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n6.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n7.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n8.memory", width: 24 bits, depth: 512
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:49:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "block";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n1.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n2.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n3.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n4.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n5.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n6.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n7.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_encoder_lane_bank.vhd:48:12:note: found RAM "banks.n8.memory", width: 24 bits, depth: 1024
+    signal memory : lane_memory_t;
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54:10:warning: signal "knot_index" is never assigned [-Wnowrite]
+  signal knot_index : natural range 0 to 7 := 0;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:55:10:warning: signal "first_knot" is never assigned and has no default value [-Wnowrite]
+  signal first_knot : state_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n1.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n2.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n3.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n4.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n5.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n6.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n7.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n8.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54:10:warning: signal "knot_index" is never assigned [-Wnowrite]
+  signal knot_index : natural range 0 to 7 := 0;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:55:10:warning: signal "first_knot" is never assigned and has no default value [-Wnowrite]
+  signal first_knot : state_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:10:warning: signal "divide_ready" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:23:warning: signal "divide_valid" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+                      ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:36:warning: signal "divide_zero" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+                                   ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:48:warning: signal "divide_overflow" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+                                               ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:58:10:warning: signal "divide_result" is never assigned and has no default value [-Wnowrite]
+  signal divide_result : wide_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n1.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n2.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n3.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n4.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n5.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n6.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n7.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n8.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:10:warning: signal "divide_ready" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:23:warning: signal "divide_valid" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+                      ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:36:warning: signal "divide_zero" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+                                   ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:57:48:warning: signal "divide_overflow" is never assigned and has no default value [-Wnowrite]
+  signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
+                                               ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:58:10:warning: signal "divide_result" is never assigned and has no default value [-Wnowrite]
+  signal divide_result : wide_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n1.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n2.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n3.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n4.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n5.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n6.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n7.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n8.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^

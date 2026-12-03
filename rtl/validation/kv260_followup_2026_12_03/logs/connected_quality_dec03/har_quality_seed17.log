@@ -1,0 +1,37 @@
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:1793:7:@0ms:(assertion warning): NUMERIC_STD."=": metavalue detected, returning FALSE
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:2042:7:@0ms:(assertion warning): NUMERIC_STD."/=": metavalue detected, returning TRUE
+../../src/ieee2008/numeric_std-body.vhdl:1890:7:@0ms:(assertion warning): NUMERIC_STD."=": metavalue detected, returning FALSE
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:29:32:@5ns:(report note): PLATFORM_PROGRESS cycle=0
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@10266ns:(report note): TOP_LOADED const_profile words=164
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@19596ns:(report note): TOP_LOADED const_profile words=164
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@3335316ns:(report note): TOP_LOADED const_weight words=66304
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@3522036ns:(report note): TOP_LOADED const_bias words=3724
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@3708756ns:(report note): TOP_LOADED const_multiplier words=3724
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@3766876ns:(report note): TOP_LOADED const_gamma words=1152
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@3972196ns:(report note): TOP_LOADED const_position words=4096
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@3974366ns:(report note): TOP_LOADED const_shift words=33
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@4179736ns:(report note): TOP_LOADED const_exp words=4097
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@4231456ns:(report note): TOP_LOADED const_rsqrt words=1024
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:98:22:@4232426ns:(report note): TOP_LOADED const_pwl words=9
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:122:4:@4239886ns:(report note): TOP_INFERENCE_START run=0
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:29:32:@50000005ns:(report note): PLATFORM_PROGRESS cycle=5000000
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:29:32:@100000005ns:(report note): PLATFORM_PROGRESS cycle=10000000
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:29:32:@150000005ns:(report note): PLATFORM_PROGRESS cycle=15000000
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:29:32:@200000005ns:(report note): PLATFORM_PROGRESS cycle=20000000
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:128:5:@228652896ns:(report note): TOP_COUNTER event=3 count=18371758
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:128:5:@228652926ns:(report note): TOP_COUNTER event=4 count=9915460
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:128:5:@228652956ns:(report note): TOP_COUNTER event=5 count=3754632
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:132:4:@228653076ns:(report note): TOP_INFERENCE_PASS run=0 cycles=22441272
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/tb/tb_platform_system.vhd:136:3:@228653446ns:(report note): PLATFORM_SYSTEM_PASS inferences=1 logits_per_inference=6
+simulation stopped @228653446ns

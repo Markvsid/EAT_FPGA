@@ -31,7 +31,9 @@ with Vivado part `xck26-sfvc784-2LV-c`; see the
 [board configuration](rtl/config/target_board.json) and
 [physical implementation instructions](rtl/docs/TARGET_VALIDATION.md).
 For the first laptop synthesis run and the separate board bring-up stages, use
-[the KV260 laptop guide](rtl/docs/KV260_LAPTOP_START.md).
+[the KV260 laptop guide](rtl/docs/KV260_LAPTOP_START.md). Read the
+[latest progress handoff](rtl/docs/handoffs/KV260_progress.txt) for the current
+RAM migration, local verification, and remaining physical implementation work.
 The [paper directory guide](paper/README.md) locates the evidence, manuscript,
 completion checklist, and research history.
 
@@ -242,7 +244,7 @@ were previously observed. This software freeze does not approve hardware G2.
 
 ## VHDL implementation
 
-The [VHDL design](rtl/RTL_OUTLINE.md) contains 48 functional entities and five
+The [VHDL design](rtl/RTL_OUTLINE.md) contains 50 functional entities and five
 packages, with no remaining stubs. The connected encoder supports both workloads
 and all three modes; the PL peripheral implements ABI2 loading, bank arming,
 AXI-Lite control, framed input/output and completed-inference counter snapshots.

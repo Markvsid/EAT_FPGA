@@ -1,0 +1,91 @@
+Running functional RTL suite: primitives
+{"status": "passed", "cases": 2622, "modules": 13}
+Running functional RTL suite: services
+{"status": "passed", "cases": 966, "modules": 13}
+Running functional RTL suite: arbiter
+Memory arbiter passed
+Running functional RTL suite: tensor
+synthetic_9_13_36_w4 passed
+synthetic_26_35_80_w8 passed
+synthetic_20_6_128_w4 passed
+synthetic_1_9_256_w8 passed
+har_quality_seed17 passed
+har_balanced_seed17 passed
+har_energy_saver_seed17 passed
+speech_quality_seed17 passed
+Running functional RTL suite: vectors
+har_quality_seed17_position_position_added passed
+har_quality_seed17_rmsnorm_blocks_0_norm1 passed
+har_quality_seed17_pwl_blocks_0_activation passed
+har_quality_seed17_residual_blocks_0_residual1 passed
+har_quality_seed17_pool_pooled passed
+har_quality_seed17_rmsnorm_norm passed
+har_balanced_seed17_position_position_added passed
+har_balanced_seed17_rmsnorm_blocks_0_norm1 passed
+har_balanced_seed17_pwl_blocks_0_activation passed
+har_balanced_seed17_residual_blocks_0_residual1 passed
+har_balanced_seed17_pool_pooled passed
+har_balanced_seed17_rmsnorm_norm passed
+har_energy_saver_seed17_position_position_added passed
+har_energy_saver_seed17_rmsnorm_blocks_0_norm1 passed
+har_energy_saver_seed17_pwl_blocks_0_activation passed
+har_energy_saver_seed17_residual_blocks_0_residual1 passed
+har_energy_saver_seed17_pool_pooled passed
+har_energy_saver_seed17_rmsnorm_norm passed
+speech_quality_seed17_position_position_added passed
+speech_quality_seed17_rmsnorm_blocks_0_norm1 passed
+speech_quality_seed17_pwl_blocks_0_activation passed
+speech_quality_seed17_residual_blocks_0_residual1 passed
+speech_quality_seed17_pool_pooled passed
+speech_quality_seed17_rmsnorm_norm passed
+synthetic_norm_128_1 passed
+synthetic_norm_13_0 passed
+synthetic_pwl_knots_tails passed
+synthetic_position_saturation_tail passed
+synthetic_residual_saturation_tail passed
+synthetic_pool_26_13 passed
+Running functional RTL suite: attention
+synthetic_1 passed
+synthetic_17 passed
+synthetic_20 passed
+synthetic_26 passed
+synthetic_32 passed
+har_quality_seed17_0 passed
+har_balanced_seed17_0 passed
+har_energy_saver_seed17_0 passed
+speech_quality_seed17_0 passed
+har_balanced_seed17_1 passed
+har_energy_saver_seed17_1 passed
+Running functional RTL suite: gate
+har_balanced_seed17 passed
+har_energy_saver_seed17 passed
+speech_balanced_seed17 passed
+speech_energy_saver_seed17 passed
+synthetic_keep6_rts1 passed
+synthetic_keep4_rts1 passed
+synthetic_keep8_rts0 passed
+synthetic_keep6_rts0 passed
+Running functional RTL suite: qkv
+har_quality_seed17 passed
+har_balanced_seed17 passed
+har_energy_saver_seed17 passed
+speech_quality_seed17 passed
+Running functional RTL suite: images
+Image audit passed for 27 frozen exports
+Running functional RTL suite: loader
+har_quality_seed17 loader passed
+har_balanced_seed17 loader passed
+har_energy_saver_seed17 loader passed
+speech_quality_seed17 loader passed
+Running functional RTL suite: model_memory
+har_quality_seed17 compact resident image passed
+har_balanced_seed17 compact resident image passed
+har_energy_saver_seed17 compact resident image passed
+speech_quality_seed17 compact resident image passed
+Running functional RTL suite: encoder_banks
+{"status": "passed", "bank_geometries": 5}
+Running functional RTL suite: registers
+AXI-Lite register regression passed 83 transactions
+Running functional RTL suite: streams
+Stream/DMA regression passed 32 frames
+{"status": "selected_functional_suites_passed", "suites": ["primitives", "services", "arbiter", "tensor", "vectors", "attention", "gate", "qkv", "images", "loader", "model_memory", "encoder_banks", "registers", "streams"], "scope": "Only the selected suites are claimed; use --suite core and --suite system for full inference."}

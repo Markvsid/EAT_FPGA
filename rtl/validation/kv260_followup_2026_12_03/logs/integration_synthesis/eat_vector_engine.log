@@ -1,0 +1,54 @@
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:64:15:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+    attribute ram_style of memory : signal is "distributed";
+              ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54:10:warning: signal "knot_index" is never assigned [-Wnowrite]
+  signal knot_index : natural range 0 to 7 := 0;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:55:10:warning: signal "first_knot" is never assigned and has no default value [-Wnowrite]
+  signal first_knot : state_t;
+         ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n1.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n2.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n3.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n4.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n5.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n6.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n7.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:63:12:note: found RAM "input_banks.n8.memory", width: 24 bits, depth: 48
+    signal memory : state_vec_t(0 to (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES-1);
+           ^

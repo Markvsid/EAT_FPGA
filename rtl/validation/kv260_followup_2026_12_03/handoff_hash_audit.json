@@ -1,0 +1,122 @@
+{
+  "image_identity_audit": [
+    {
+      "model": "har_quality_seed17",
+      "current_identity": "580ff31c284a15cce2b7e8be604b36019ed362c13637b0b2cf96aa4ae0f359bf",
+      "partner_identity": "e9209304ddf85124820ebf888fe4a8b170d1f27d559d1c853ca18e554ef243c4",
+      "crlf_manifest_reproduces_partner_identity": true
+    },
+    {
+      "model": "har_energy_saver_seed17",
+      "current_identity": "c014e35defeba0111225baea264aceb7e9a1e3f4b053bd9a0c68f42ea75fc604",
+      "partner_identity": "6eda178339b5efcb48791bca13a8f944c1f6e8417d2d7235bf15ea147d1dd884",
+      "crlf_manifest_reproduces_partner_identity": true
+    },
+    {
+      "model": "speech_energy_saver_seed17",
+      "current_identity": "10dfa3f1e600cda5d5b56f41dac1fb66ffc0741a3e992f87bb3aa1dec2d8d180",
+      "partner_identity": "9916cc08fbc64c46e055ff1951a8a6b1476745bccebaaf8f725b0e3466abc844",
+      "crlf_manifest_reproduces_partner_identity": true
+    }
+  ],
+  "status": "explained",
+  "reports": [
+    {
+      "report": "rtl/docs/handoffs/KV260_encoder_results.json",
+      "matches": {
+        "exact_bytes": [
+          "rtl/memory/eat_attention_result_bank.vhd",
+          "rtl/memory/eat_encoder_lane_bank.vhd",
+          "rtl/attention/eat_streaming_attention_engine.vhd",
+          "rtl/tokens/eat_token_compactor.vhd"
+        ],
+        "crlf_variant_only": [
+          "rtl/top/eat_encoder_core.vhd",
+          "rtl/control/eat_encoder_sequencer.vhd",
+          "rtl/tokens/eat_group_scorer.vhd",
+          "rtl/tokens/eat_group_selector.vhd",
+          "rtl/tensor/eat_mac_array.vhd",
+          "rtl/vector/eat_mean_pool.vhd",
+          "rtl/vector/eat_position_add.vhd",
+          "rtl/arithmetic/eat_pwl_silu.vhd",
+          "rtl/vector/eat_residual_add.vhd",
+          "rtl/vector/eat_rmsnorm.vhd",
+          "rtl/arithmetic/eat_round_divide.vhd",
+          "rtl/tensor/eat_tensor_engine.vhd",
+          "rtl/vector/eat_vector_engine.vhd",
+          "rtl/pkg/eat_config_pkg.vhd",
+          "rtl/pkg/eat_types_pkg.vhd",
+          "rtl/pkg/eat_math_pkg.vhd",
+          "rtl/pkg/eat_image_pkg.vhd"
+        ],
+        "unexplained": []
+      }
+    },
+    {
+      "report": "rtl/docs/handoffs/KV260_wrapper_attempt.json",
+      "matches": {
+        "exact_bytes": [
+          "rtl/memory/eat_attention_result_bank.vhd",
+          "rtl/memory/eat_encoder_lane_bank.vhd",
+          "rtl/attention/eat_streaming_attention_engine.vhd",
+          "rtl/tokens/eat_token_compactor.vhd"
+        ],
+        "crlf_variant_only": [
+          "rtl/pkg/eat_config_pkg.vhd",
+          "rtl/pkg/eat_types_pkg.vhd",
+          "rtl/pkg/eat_registers_pkg.vhd",
+          "rtl/pkg/eat_math_pkg.vhd",
+          "rtl/pkg/eat_image_pkg.vhd",
+          "rtl/common/eat_reset_sync.vhd",
+          "rtl/common/eat_rv_fifo.vhd",
+          "rtl/common/eat_stream_register.vhd",
+          "rtl/arithmetic/eat_round_shift.vhd",
+          "rtl/arithmetic/eat_round_divide.vhd",
+          "rtl/arithmetic/eat_reduction_tree.vhd",
+          "rtl/arithmetic/eat_leading_one.vhd",
+          "rtl/arithmetic/eat_exp_lut.vhd",
+          "rtl/arithmetic/eat_rsqrt_lut.vhd",
+          "rtl/vector/eat_vector_engine.vhd",
+          "rtl/arithmetic/eat_pwl_silu.vhd",
+          "rtl/memory/eat_memory_arbiter.vhd",
+          "rtl/memory/eat_input_buffer.vhd",
+          "rtl/memory/eat_weight_buffer_banked.vhd",
+          "rtl/memory/eat_activation_buffer_pingpong.vhd",
+          "rtl/memory/eat_attention_state_buffer.vhd",
+          "rtl/memory/eat_token_index_buffer.vhd",
+          "rtl/memory/eat_model_memory.vhd",
+          "rtl/memory/eat_parameter_store.vhd",
+          "rtl/memory/eat_constant_loader.vhd",
+          "rtl/tensor/eat_activation_quantizer.vhd",
+          "rtl/tensor/eat_weight_unpack.vhd",
+          "rtl/tensor/eat_mac_lane.vhd",
+          "rtl/tensor/eat_mac_array.vhd",
+          "rtl/tensor/eat_requantizer.vhd",
+          "rtl/tensor/eat_tensor_engine.vhd",
+          "rtl/vector/eat_position_add.vhd",
+          "rtl/vector/eat_residual_add.vhd",
+          "rtl/vector/eat_mean_pool.vhd",
+          "rtl/vector/eat_rmsnorm.vhd",
+          "rtl/attention/eat_qkv_quantizer.vhd",
+          "rtl/attention/eat_score_scale.vhd",
+          "rtl/attention/eat_running_normalizer.vhd",
+          "rtl/attention/eat_attention_finalize.vhd",
+          "rtl/tokens/eat_group_scorer.vhd",
+          "rtl/tokens/eat_group_selector.vhd",
+          "rtl/control/eat_mode_controller.vhd",
+          "rtl/control/eat_encoder_sequencer.vhd",
+          "rtl/control/eat_performance_counters.vhd",
+          "rtl/host/eat_axi_ctrl_regs.vhd",
+          "rtl/host/eat_dma_descriptor_engine.vhd",
+          "rtl/host/eat_axi_stream_input.vhd",
+          "rtl/host/eat_axi_stream_output.vhd",
+          "rtl/top/eat_encoder_core.vhd",
+          "rtl/top/eat_fpga_top.vhd",
+          "rtl/platform/eat_platform_wrapper.vhd"
+        ],
+        "unexplained": []
+      }
+    }
+  ],
+  "limits": "Line-ending classification only. Original byte hashes are unchanged. Existing synthesis/route guards still require exact bytes and do not accept this audit as checkpoint certification."
+}

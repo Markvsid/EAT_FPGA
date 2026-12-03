@@ -477,3 +477,63 @@ arguments/clock plumbing were checked with mocked Tcl commands, not Vivado.
 No real target synthesis, routing, bitstream, PS/DMA driver, board run or power
 measurement is claimed. The next required user input is the installed K26 part
 and board query output; the first target synthesis must run on the laptop.
+
+
+## 2026-12-03 — Local follow-up paused by user
+
+Fetched and fast-forwarded local main to partner branch
+`origin/mason/kv260-bringup` at fa9bf43; remote main is unchanged. Read the
+December 1 handoff and controlling Word plan. No Vivado is available on this Mac.
+Detailed partner checkpoints/logs referenced under ignored rtl/build were not
+transferred by Git; tracked handoff summaries are available.
+
+Found Windows-only process creation breaking two watchdog tests locally. Added
+platform-specific process launch and Linux physical-memory sampling while
+retaining the 6 GiB threshold and timeout. All 42 Python tests then passed.
+Added the existing production RAM benches to the default functional suite through
+a new runner: all five bank geometries passed (attention, scalar 320/1536, wide
+512/1024). These are behavioral simulations, not physical RAM mapping proof.
+Extended the loaded-platform runner with bank/input-pattern selection and input
+hashes; those new paths are not yet verified. Connected HAR Energy-Saver repeat
+and HAR Quality runs and the broader functional suite were stopped at the user's
+request before completion; no new full-inference pass is claimed. No RTL changed.
+Changes are local, uncommitted and unpushed. Do not treat them as a released
+checkpoint. Remaining work includes finishing connected regressions, auditing
+Windows/Linux monitor behavior, and physical synthesis/timing on a supported
+Vivado machine with the original evidence archive available.
+
+
+## 2026-12-03 — Follow-up resumed and completed locally
+
+The user authorized continuing Mac-side work before a Windows/Vivado handoff.
+Worked on mark/kv260-verification and opened draft PR #1, including partner
+fa9bf43 without overwriting main. No RTL arithmetic, scheduling, ports, ABI,
+trained weights or frozen exports changed. The previously interrupted connected
+simulations were rerun to completion in isolated build directories.
+
+All 14 functional suites pass, including newly automated RAM-bank benches.
+Structural checks pass for 50 entities/five packages and GHDL synthesis passes
+13 primitives/eight integration tops. All 46 Python tests and two launch
+subtests pass. Core HAR Quality/Energy and speech checkerboard match 47 logits;
+loaded Quality/Balanced/repeated Energy/speech stress match 59 more. Full logs,
+identities, counters and source fingerprints are retained in the separate
+kv260_followup_2026_12_03 archive, with an evidence index. Historical evidence is
+unchanged. The new schedule comparison preserves the original failed model.
+
+The handoff's encoder source hashes have 4 exact and 17 CRLF-only matches;
+the wrapper record has 4 exact and 51 CRLF-only matches. All three partner
+image identities were reproduced by temporary CRLF manifest copies. Constants
+and frozen manifests were untouched. Added a repeatable audit and Git attributes
+for stable source bytes, byte-preserved manifests and archived evidence.
+Exact-byte checkpoint reuse guards remain strict.
+
+Fixed Windows-only monitor process creation, added Linux memory sampling,
+guarded Unix stack-limit imports, and used the OS null device. The watchdog
+retains its 6 GiB/one-second/timeout policy. Windows launch settings and Linux
+parsing are mocked here; a real Vivado run was unavailable. Updated the laptop
+guide, implementation inventory view, completion checklist and progress handoff.
+The manuscript source checks and compilation still pass; its historical result
+table is not relabeled as current evidence. Integrated memory demand, resident/
+vector timing, physical fit/route, board integration and paper measurement gates
+remain for the Windows/Vivado/board team. Duplicate queued CI runs were cancelled;
+the review branch retains hosted checks, whose current state is shown on PR #1.
