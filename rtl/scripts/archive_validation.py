@@ -63,6 +63,8 @@ def main():
             assert digest(ROOT / 'rtl/scripts/export_image.py') == report['exporter_sha256']
         loaded[target] = path
     output = ROOT / 'rtl/validation' / args.output
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError("Preserve previous evidence; choose a new --output directory: " + str(output))
     output.mkdir(parents=True, exist_ok=True)
     for target, source in loaded.items():
         shutil.copyfile(source, output / target)
