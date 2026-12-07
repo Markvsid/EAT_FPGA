@@ -1,12 +1,14 @@
 library ieee;use ieee.std_logic_1164.all;use ieee.numeric_std.all;use std.env.all;
 use work.eat_config_pkg.all;use work.eat_types_pkg.all;use work.eat_image_pkg.all;
-entity tb_model_banks is end;
+entity tb_model_banks is
+ generic(G_WORDS:positive:=256);
+end;
 architecture test of tb_model_banks is
  signal clk:std_logic:='0';signal rst:std_logic:='1';
  signal qv,qr,rv,rr:std_logic:='0';signal q:mem_req_t:=C_MEM_REQ_IDLE;signal r:mem_rsp_t;
 begin
  clk<=not clk after 5 ns;
- dut:entity work.eat_model_memory(rtl) generic map(G_BANKS=>3,G_WORDS_PER_BANK=>256)
+ dut:entity work.eat_model_memory(rtl) generic map(G_BANKS=>3,G_WORDS_PER_BANK=>G_WORDS)
  port map(clk_i=>clk,rst_i=>rst,req_valid_i=>qv,req_ready_o=>qr,req_i=>q,rsp_valid_o=>rv,rsp_ready_i=>rr,rsp_o=>r);
  process
   variable transactions:natural:=0;
@@ -45,7 +47,18 @@ begin
   access_word(0,CONST_WEIGHT,2,false,x"0000000000000000",bad=>true);
   access_word(3,CONST_PROFILE,0,false,x"0000000000000000",bad=>true);
   access_word(0,CONST_PROFILE,164,false,x"0000000000000000",bad=>true);
-  access_word(0,CONST_PROFILE,18,true,x"0000000000000064",bad=>true);
+  if G_WORDS=256 then
+   access_word(0,CONST_PROFILE,18,true,x"0000000000000064",bad=>true);
+  elsif G_WORDS=90112 then
+   -- Adjacent payload words on opposite sides of the production memory split.
+   access_word(2,CONST_PROFILE,16,true,std_logic_vector(to_unsigned(65536-C_IMAGE_PROFILE_WORDS+1,64)));
+   access_word(2,CONST_WEIGHT,65536-C_IMAGE_PROFILE_WORDS-1,true,x"1122334455667788");
+   access_word(2,CONST_WEIGHT,65536-C_IMAGE_PROFILE_WORDS,true,x"99aabbccddeeff00");
+   access_word(2,CONST_WEIGHT,65536-C_IMAGE_PROFILE_WORDS-1,true,x"aa00000000000000",x"80");
+   access_word(2,CONST_WEIGHT,65536-C_IMAGE_PROFILE_WORDS,true,x"00000000000000bb",x"01");
+   access_word(2,CONST_WEIGHT,65536-C_IMAGE_PROFILE_WORDS-1,false,x"aa22334455667788");
+   access_word(2,CONST_WEIGHT,65536-C_IMAGE_PROFILE_WORDS,false,x"99aabbccddeeffbb");
+  end if;
   access_word(0,CONST_PROFILE,16,true,x"000000000001ffff",bad=>true);
   access_word(0,CONST_PROFILE,16,true,x"0000000000000002",x"01",true);
   access_word(0,CONST_BIAS,0,true,x"0000000000000001",x"01",true);

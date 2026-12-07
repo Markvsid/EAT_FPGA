@@ -1,2 +1,14 @@
 # Raw Git diffs preserve space-only context lines as research provenance.
 results/runs/**/tracked_changes.patch -whitespace
+# Stable RTL/tool source bytes across Windows, macOS and Linux checkouts.
+rtl/**/*.vhd text eol=lf
+rtl/**/*.py text eol=lf
+rtl/**/*.tcl text eol=lf
+rtl/**/*.xdc text eol=lf
+rtl/**/*.json text eol=lf
+rtl/sources.f text eol=lf
+# Image identities hash these frozen manifest bytes; never apply autocrlf.
+results/**/exports/**/manifest.json -text
+# Archived logs/reports have their own byte hashes; preserve the captured bytes.
+rtl/validation/** -text
+exports/**/manifest.json -text

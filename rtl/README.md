@@ -1,6 +1,6 @@
 # EAT FPGA Lite VHDL implementation
 
-There are 48 functional VHDL-2008 entities and five packages, with no remaining
+There are 50 functional VHDL-2008 entities and five packages, with no remaining
 stubs. Final local verification passes ten full-core and four loaded-platform inferences,
 checking 229 integer logits exactly. See [results and limits](../paper/rtl_results.md).
 The design connects a shared 8×8 tensor engine, row-vector operations,
@@ -91,3 +91,7 @@ banked activation RAM/DSP inference. GHDL netlist generation passes for the full
 platform, but does not validate the intended target RAM mapping. Place and route,
 calibrate the analytical schedule, connect the vendor PS/DMA design and validate
 board outputs, latency and power. No board or energy result is claimed.
+
+Current-source KV260 follow-up and Windows continuation instructions are in
+[the progress handoff](docs/handoffs/KV260_progress.txt). The December 3 local
+validation archive is separate from the historical implementation_v2 results.

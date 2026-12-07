@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-FAST_SUITES=['primitives','services','arbiter','tensor','vectors','attention','gate','qkv','images','loader','model_memory','registers','streams']
+FAST_SUITES=['primitives','services','arbiter','tensor','vectors','attention','gate','qkv','images','loader','model_memory','encoder_banks','registers','streams']
 SUITES=FAST_SUITES+['core','system']
 def main():
  p=argparse.ArgumentParser();p.add_argument('--suite',choices=SUITES,action='append');args=p.parse_args()

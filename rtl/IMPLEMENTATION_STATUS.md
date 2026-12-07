@@ -1,8 +1,8 @@
 # RTL implementation status
 
-48 of 48 entities have functional implementations and named regression suites. 0 remain explicit skeletons.
+50 of 50 entities have functional implementations and named regression suites. 0 remain explicit skeletons.
 
-A module implementation is not evidence of complete accelerator integration, physical resource fit or timing. Full encoder and AXI platform simulations are recorded separately from unit regressions. Ten complete encoder and four loaded-platform inferences pass for the archived cases. User agreement covers integration contract v2; broader hardware G1/G2 remain open.
+A module implementation is not evidence of complete accelerator integration, physical resource fit or timing. Full encoder and AXI platform simulations are recorded separately from unit regressions. User agreement covers integration contract v2; broader hardware G1/G2 remain open.
 
 | Entity | Status | Functional regression |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ A module implementation is not evidence of complete accelerator integration, phy
 | [eat_pwl_silu](arithmetic/eat_pwl_silu.vhd) | implemented | test_vectors.py |
 | [eat_memory_arbiter](memory/eat_memory_arbiter.vhd) | implemented | test_arbiter.py |
 | [eat_input_buffer](memory/eat_input_buffer.vhd) | implemented | test_services.py |
+| [eat_attention_result_bank](memory/eat_attention_result_bank.vhd) | implemented | tb_attention_result_bank.vhd |
+| [eat_encoder_lane_bank](memory/eat_encoder_lane_bank.vhd) | implemented | tb_encoder_lane_bank.vhd |
 | [eat_weight_buffer_banked](memory/eat_weight_buffer_banked.vhd) | implemented | test_services.py |
 | [eat_activation_buffer_pingpong](memory/eat_activation_buffer_pingpong.vhd) | implemented | test_services.py |
 | [eat_attention_state_buffer](memory/eat_attention_state_buffer.vhd) | implemented | test_services.py |
@@ -55,4 +57,4 @@ A module implementation is not evidence of complete accelerator integration, phy
 | [eat_fpga_top](top/eat_fpga_top.vhd) | implemented | test_system.py |
 | [eat_platform_wrapper](platform/eat_platform_wrapper.vhd) | implemented | test_system.py |
 
-Reproduce functional checks with `make -C rtl functional`. Current evidence is archived in `rtl/validation/implementation_v2/`; earlier checkpoints remain in `phase1/` and `integration_v1/`. Run full inference with `python rtl/scripts/test_rtl.py --suite core --suite system`. Full-model RTL simulation is distinct from Vivado implementation and FPGA inference, which remain unverified.
+Reproduce functional checks with `make -C rtl functional`. Historical evidence is archived in `rtl/validation/implementation_v2/`; current-source follow-up evidence is in `rtl/validation/kv260_followup_2026_12_03/`. Earlier checkpoints remain in `phase1/` and `integration_v1/`. Run full inference with `python rtl/scripts/test_rtl.py --suite core --suite system`. Full-model RTL simulation is distinct from integrated Vivado fit/timing and FPGA inference, which remain unverified. Partner-reported isolated mapping/routing is summarized in `docs/handoffs/KV260_progress.txt`.

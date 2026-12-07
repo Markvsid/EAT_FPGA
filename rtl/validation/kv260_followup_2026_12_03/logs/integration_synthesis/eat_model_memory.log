@@ -1,0 +1,12 @@
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:42:12:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+ attribute ram_style of block_ram : signal is "block";
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:41:12:warning: unhandled attribute "ram_style" [-Wunhandled-attribute]
+ attribute ram_style of ultra_ram : signal is "ultra";
+           ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:38:9:note: found RAM "ultra_ram", width: 64 bits, depth: 245760
+ signal ultra_ram : ram_t(0 to allocated_depth(ULTRA_WORDS)-1);
+        ^
+/Users/marksidorov/Documents/ECE4250/Research/EAT_FPGA/rtl/memory/eat_model_memory.vhd:39:9:note: found RAM "block_ram", width: 64 bits, depth: 24576
+ signal block_ram : ram_t(0 to allocated_depth(BLOCK_WORDS)-1);
+        ^

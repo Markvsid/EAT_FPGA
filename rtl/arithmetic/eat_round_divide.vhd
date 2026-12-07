@@ -27,11 +27,12 @@ entity eat_round_divide is
 end entity;
 
 architecture rtl of eat_round_divide is
-  type phase_t is (IDLE,DIVIDING,OUTPUT_RESULT);
+  type phase_t is (IDLE,DIVIDING,ROUND_COMPARE,ROUND_INCREMENT,RESTORE_SIGN,OUTPUT_RESULT);
   signal phase : phase_t := IDLE;
   signal dividend,quotient,den : unsigned(63 downto 0);
   signal remainder_reg : unsigned(64 downto 0);
   signal negative : std_logic;
+  signal round_up : boolean;
   signal bit_index : natural range 0 to 63;
 
 begin
@@ -66,10 +67,22 @@ begin
             if r>=resize(den,65) then r:=r-resize(den,65);q(bit_index):='1';end if;
             quotient<=q;remainder_reg<=r;
             if bit_index=0 then
-              if r>resize(den,65)-r or (r=resize(den,65)-r and q(0)='1') then q:=q+1;end if;
-              answer:=signed('0'&q); if negative='1' then answer:=-answer;end if;
-              quotient_o<=resize(answer,64);phase<=OUTPUT_RESULT;
+              phase<=ROUND_COMPARE;
             else bit_index<=bit_index-1;end if;
+          -- The remainder is less than the 64-bit denominator after the last
+          -- divide step, so its double fits in 65 bits. This is the same
+          -- nearest-even decision as comparing r with den-r.
+          when ROUND_COMPARE =>
+            r:=shift_left(remainder_reg,1);
+            round_up<=r>resize(den,65) or (r=resize(den,65) and quotient(0)='1');
+            phase<=ROUND_INCREMENT;
+          when ROUND_INCREMENT =>
+            if round_up then quotient<=quotient+1;end if;
+            phase<=RESTORE_SIGN;
+          when RESTORE_SIGN =>
+            answer:=signed('0'&quotient);
+            if negative='1' then answer:=-answer;end if;
+            quotient_o<=resize(answer,64);phase<=OUTPUT_RESULT;
           when OUTPUT_RESULT => if m_ready_i='1' then phase<=IDLE;end if;
         end case;
       end if;

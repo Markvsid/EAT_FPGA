@@ -11,6 +11,7 @@ def main():
         paths.extend(p for p in Path(folder).rglob("*") if p.is_file())
     paths.extend(Path(p) for p in ["README.md", "requirements.txt", "requirements.lock", ".gitignore", ".gitattributes",
                                 "Report_Template/FPGA_Energy_Efficient_Transformer_Research_Plan_2-Month_Extended.docx"])
+    paths.extend(Path(".").glob("*.py"))  # Include the guarded Vivado launchers and their tests.
     files = {}
     for path in sorted(paths):
         if path.parts[:2] == ('rtl', 'build'):

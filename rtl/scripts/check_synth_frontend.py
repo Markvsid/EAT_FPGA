@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -48,7 +49,7 @@ def main():
     for top in tops:
         subprocess.run([sys.executable, str(ROOT / 'rtl/scripts/check_scaffold.py'),
                         '--require-implemented', top], cwd=ROOT, check=True, capture_output=True)
-        netlist = Path('/dev/null') if args.integration else build / (top + '.netlist.vhd')
+        netlist = Path(os.devnull) if args.integration else build / (top + '.netlist.vhd')
         with netlist.open('w') as output:
             result = subprocess.run([ghdl, '--synth', '--std=08', top], cwd=build, text=True,
                                     stdout=output, stderr=subprocess.PIPE, timeout=240)

@@ -9,6 +9,13 @@ The target is recorded in `rtl/config/target_board.json`. Vivado version, instal
 board-file revision, execution environment and board access remain to be established.
 No Vivado execution is claimed in the current environment.
 
+The [laptop bring-up guide](KV260_LAPTOP_START.md) provides Windows commands and
+the next hardware handoff. `rtl/scripts/run_vivado.py` adds installed-device
+preflight, isolated run directories and source provenance around the candidate
+Tcl script. It starts at 5 ns when requested for synthesis; the original direct
+Tcl invocation below retains its 6.667 ns default. Neither is achieved timing.
+The launcher and Tcl changes still need their first real Vivado execution.
+
 ## Target synthesis and routing
 
 From the repository root, using Vivado with K26 device support and the project Python environment:

@@ -40,11 +40,20 @@ entity eat_token_compactor is
 end entity;
 
 architecture rtl of eat_token_compactor is
-  type phase_t is (IDLE,DECISION,COLLECT,SCORE_REQ,SCORE_RSP,SELECT_GROUP,SUMMARIZE,SUM_DIV_START,SUM_DIV_WAIT,EMIT,DONE);
+  type phase_t is (IDLE,DECISION,COLLECT,SCORE_REQ,SCORE_RSP,SELECT_GROUP,
+    SUMMARY_READ,SUMMARY_MAGNITUDE,SUMMARY_IMPORTANCE,SUMMARY_MULTIPLY,
+    SUMMARY_ACCUMULATE,SUMMARY_COMMIT,SUM_DIV_START,SUM_DIV_WAIT,EMIT,DONE);
   signal phase : phase_t := IDLE;
-  type tokens_t is array(0 to C_MAX_TOKENS-1) of state_vec_t(0 to C_WIDTH-1);
+  -- One write/read port per token-within-group and feature lane. This supports
+  -- both eight-lane retained emission and four-token summary reads unchanged.
+  constant FEATURE_WORDS : positive := C_WIDTH/C_LANES;
+  type token_memory_t is array(0 to (C_MAX_TOKENS/C_GROUP_SIZE)*FEATURE_WORDS-1)
+    of std_logic_vector(C_STATE_BITS-1 downto 0);
+  type token_reads_t is array(0 to C_GROUP_SIZE-1) of state_vec_t(0 to C_LANES-1);
   type scores_t is array(0 to C_MAX_TOKENS-1) of state_t;
-  signal tokens : tokens_t;
+  signal token_reads : token_reads_t;
+  signal collect_accept : std_logic;
+  attribute ram_style : string;
   signal scores : scores_t;
   signal summary : state_vec_t(0 to C_WIDTH-1);
   signal command : gate_cmd_t := C_GATE_CMD_IDLE;
@@ -54,12 +63,42 @@ architecture rtl of eat_token_compactor is
   signal group_index : natural range 0 to C_MAX_TOKENS/C_GROUP_SIZE-1 := 0;
   signal retained_token : natural range 0 to C_GROUP_SIZE-1 := 0;
   signal summary_mode : std_logic := '0';
+  type summary_words_t is array(0 to C_GROUP_SIZE-1) of signed(63 downto 0);
+  signal summary_samples, summary_scores : state_vec_t(0 to C_GROUP_SIZE-1);
+  signal summary_weights, summary_products : summary_words_t;
+  signal summary_numerator, summary_denominator : signed(63 downto 0);
+  signal summary_lane : natural range 0 to C_GROUP_SIZE-1;
 
   signal divide_numerator:wide_t;
   signal divide_denominator:unsigned(63 downto 0);
   signal divide_ready,divide_valid,divide_zero,divide_overflow:std_logic;
   signal divide_result:wide_t;
 begin
+  assert C_WIDTH mod C_LANES=0 and C_MAX_TOKENS mod C_GROUP_SIZE=0
+    report "Token storage requires complete feature words and token groups" severity failure;
+  collect_accept<=flag(rst_i='0' and phase=COLLECT and s_valid_i='1' and
+    s_data_i.ctx=command.ctx and s_data_i.token=input_token and s_data_i.feature_base=feature and
+    s_data_i.keep=x"ff" and s_data_i.last=flag(input_token+1=command.tokens and feature+C_LANES=C_WIDTH));
+  token_banks:for token_bank in 0 to C_GROUP_SIZE-1 generate
+    feature_banks:for lane in 0 to C_LANES-1 generate
+      signal memory : token_memory_t;
+      attribute ram_style of memory : signal is "distributed";
+    begin
+      process(clk_i)
+      begin
+        if rising_edge(clk_i) then
+          if collect_accept='1' and input_token mod C_GROUP_SIZE=token_bank then
+            memory((input_token/C_GROUP_SIZE)*FEATURE_WORDS+feature/C_LANES)<=std_logic_vector(s_data_i.data(lane));
+          end if;
+        end if;
+      end process;
+      token_reads(token_bank)(lane)<=signed(memory(group_index*FEATURE_WORDS+feature/C_LANES));
+    end generate;
+  end generate;
+  assert phase/=COLLECT or feature mod C_LANES=0
+    report "Token collection requires a lane-aligned feature base" severity failure;
+  assert phase/=EMIT or feature mod C_LANES=0
+    report "Token emission requires a lane-aligned feature base" severity failure;
   divider:entity work.eat_round_divide(rtl) port map(clk_i=>clk_i,rst_i=>rst_i,s_valid_i=>flag(phase=SUM_DIV_START),s_ready_o=>divide_ready,
     numerator_i=>divide_numerator,denominator_i=>divide_denominator,m_valid_o=>divide_valid,m_ready_i=>flag(phase=SUM_DIV_WAIT),
     quotient_o=>divide_result,divide_by_zero_o=>divide_zero,overflow_o=>divide_overflow);
@@ -76,7 +115,7 @@ begin
     for i in 0 to C_LANES-1 loop
       if feature+i<C_WIDTH then
         if summary_mode='1' then beat.data(i):=summary(feature+i);
-        else beat.data(i):=tokens(group_index*C_GROUP_SIZE+retained_token)(feature+i);end if;
+        else beat.data(i):=token_reads(retained_token)(i);end if;
       end if;
     end loop;
     m_data_o<=beat;
@@ -84,9 +123,7 @@ begin
   process(clk_i)
     variable count,expected_count : natural;
     variable bad : boolean;
-    variable numerator,denominator,importance : signed(63 downto 0);
     variable product : signed(127 downto 0);
-    variable value : signed(63 downto 0);
   begin
     if rising_edge(clk_i) then
       if rst_i='1' then phase<=IDLE;status_o<=C_STATUS_IDLE;
@@ -115,7 +152,7 @@ begin
                s_data_i.last/=flag(input_token+1=command.tokens and feature+C_LANES=C_WIDTH) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             else
-              for i in 0 to C_LANES-1 loop tokens(input_token)(feature+i)<=s_data_i.data(i);end loop;
+              -- All feature banks accept this same validated transfer edge.
               if feature+C_LANES=C_WIDTH then
                 feature<=0;
                 if input_token+1=command.tokens then
@@ -137,24 +174,51 @@ begin
           when SELECT_GROUP =>
             feature<=0;retained_token<=0;
             if decision_reg.retained(group_index)='1' then summary_mode<='0';phase<=EMIT;
-            elsif command.use_rts='1' then summary_mode<='1';phase<=SUMMARIZE;
+            elsif command.use_rts='1' then summary_mode<='1';phase<=SUMMARY_READ;
             elsif group_index+1=command.tokens/C_GROUP_SIZE then status_o<=('0','1','0',ERR_NONE,command.ctx);phase<=DONE;
             else group_index<=group_index+1;end if;
-          when SUMMARIZE =>
-            numerator:=(others=>'0');denominator:=(others=>'0');
+          -- Separate RAM reads, importance, multiplication and ordered sums.
+          -- The divider starts C_GROUP_SIZE+4 cycles later per summary feature.
+          when SUMMARY_READ =>
             for i in 0 to C_GROUP_SIZE-1 loop
-              importance:=resize(scores(group_index*C_GROUP_SIZE+i),64);if importance<0 then importance:=-importance;end if;
-              importance:=importance+2**C_STATE_FRAC;denominator:=denominator+importance;
-              product:=resize(tokens(group_index*C_GROUP_SIZE+i)(feature),64)*importance;numerator:=numerator+resize(product,64);
+              summary_scores(i)<=scores(group_index*C_GROUP_SIZE+i);
+              summary_samples(i)<=token_reads(i)(feature mod C_LANES);
             end loop;
-            if not fits(numerator,C_SUMMARY_NUM_BITS) or denominator<=0 then status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
-            else divide_numerator<=numerator;divide_denominator<=unsigned(denominator);phase<=SUM_DIV_START;end if;
+            phase<=SUMMARY_MAGNITUDE;
+          when SUMMARY_MAGNITUDE =>
+            for i in 0 to C_GROUP_SIZE-1 loop
+              summary_weights(i)<=abs(resize(summary_scores(i),64));
+            end loop;
+            phase<=SUMMARY_IMPORTANCE;
+          when SUMMARY_IMPORTANCE =>
+            for i in 0 to C_GROUP_SIZE-1 loop
+              summary_weights(i)<=summary_weights(i)+2**C_STATE_FRAC;
+            end loop;
+            phase<=SUMMARY_MULTIPLY;
+          when SUMMARY_MULTIPLY =>
+            for i in 0 to C_GROUP_SIZE-1 loop
+              product:=resize(summary_samples(i),64)*summary_weights(i);
+              summary_products(i)<=resize(product,64);
+            end loop;
+            summary_numerator<=(others=>'0');summary_denominator<=(others=>'0');
+            summary_lane<=0;phase<=SUMMARY_ACCUMULATE;
+          when SUMMARY_ACCUMULATE =>
+            summary_numerator<=summary_numerator+summary_products(summary_lane);
+            summary_denominator<=summary_denominator+summary_weights(summary_lane);
+            if summary_lane+1=C_GROUP_SIZE then phase<=SUMMARY_COMMIT;
+            else summary_lane<=summary_lane+1;end if;
+          when SUMMARY_COMMIT =>
+            if not fits(summary_numerator,C_SUMMARY_NUM_BITS) or summary_denominator<=0 then
+              status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
+            else
+              divide_numerator<=summary_numerator;divide_denominator<=unsigned(summary_denominator);phase<=SUM_DIV_START;
+            end if;
           when SUM_DIV_START => if divide_ready='1' then phase<=SUM_DIV_WAIT;end if;
           when SUM_DIV_WAIT => if divide_valid='1' then
             if divide_zero='1' or divide_overflow='1' or not fits(divide_result,C_STATE_BITS) then status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
             else
               summary(feature)<=resize(divide_result,C_STATE_BITS);
-              if feature+1=C_WIDTH then feature<=0;phase<=EMIT;else feature<=feature+1;phase<=SUMMARIZE;end if;
+              if feature+1=C_WIDTH then feature<=0;phase<=EMIT;else feature<=feature+1;phase<=SUMMARY_READ;end if;
             end if;
           end if;
           when EMIT => if m_ready_i='1' then
