@@ -7,11 +7,11 @@ during Technology Mapping and the resident-memory/vector critical paths.
 
 The [December 8 progress handoff](KV260_PROGRESS_HANDOFF_2026-12-08.txt) records
 the latest local simulation and synthesis evidence and what remains open.
-For a takeover from a fresh checkout, the December 8 run directories under
-`rtl/build/` are local artifacts. The RMSNorm pipeline, report-recovery script,
-and `RuntimeOptimized` launcher changes were local worktree changes at handoff.
-Transfer those sources and the named evidence directories before continuing from
-that revision. The checked-in baseline evidence is under
+The takeover branch includes the RMSNorm pipeline, report-recovery script,
+and `RuntimeOptimized` launcher changes. The [December 8 evidence archive](../../validation/kv260_followup_2026_12_08/README.md)
+contains the vector regression results and RMSNorm synthesis reports.
+Checkpoints and full run directories under `rtl/build/` remain local. The
+checked-in combined encoder and connected baseline evidence is under
 `rtl/validation/kv260_followup_2026_12_03/`.
 
 The [controlling Word plan](../../../Report_Template/FPGA_Energy_Efficient_Transformer_Research_Plan_2-Month_Extended.docx),
@@ -158,7 +158,7 @@ paths to investigate, not new routed results:
 | Position | -4.202 ns | Feature register to result LUTRAM input |
 | PWL | -3.956 ns | Input base to feature/phase control |
 
-December 8 local RMSNorm synthesis of the uncommitted pipeline candidate improved
+December 8 local RMSNorm synthesis of the pipeline candidate improved
 WNS from -10.881 ns to -4.455 ns at 5 ns. The completed reports and checkpoint live
 in `rtl/build/vivado_memory_diagnostics/20261208T214348841249Z_eat_rmsnorm`.
 The new worst setup path is from `input_base_reg[5]` through the `COLLECT`

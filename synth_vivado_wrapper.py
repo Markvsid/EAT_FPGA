@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--diagnostic-top", choices=DIAGNOSTIC_TOPS)
     parser.add_argument("--bank-words", type=int)
     parser.add_argument("--bank-wide", action="store_true")
+    parser.add_argument("--synthesis-directive", choices=("default", "RuntimeOptimized"),
+                        default="default", help="Vivado synthesis strategy; the default preserves the baseline flow")
     args = parser.parse_args()
     root = Path.cwd().resolve()
     top = args.diagnostic_top or "eat_platform_wrapper"
@@ -68,6 +70,7 @@ def main():
         "top": top,
         "part": PART,
         "requested_period_ns": 5.0,
+        "synthesis_directive": args.synthesis_directive,
         "source_sha256": hashes,
         "flow_input_sha256": flow_inputs,
         "synthesis_tcl_sha256": digest(tcl),
@@ -75,7 +78,8 @@ def main():
         "timeout_minutes": 20 if args.diagnostic_top else 60,
         "scope": "Default-generic RTL top OOC, no PS, AXI DMA IP, DDR/MIO or board constraints",
     }
-    env = dict(os.environ, EAT_VIVADO_OUTPUT_DIR=str(output), EAT_VIVADO_PERIOD_NS="5.0")
+    env = dict(os.environ, EAT_VIVADO_OUTPUT_DIR=str(output), EAT_VIVADO_PERIOD_NS="5.0",
+               EAT_VIVADO_SYNTH_DIRECTIVE=args.synthesis_directive)
     if args.bank_words:
         wide = str(args.bank_wide).lower()
         env.update(EAT_VIVADO_BANK_WORDS=str(args.bank_words), EAT_VIVADO_BANK_WIDE=wide)
