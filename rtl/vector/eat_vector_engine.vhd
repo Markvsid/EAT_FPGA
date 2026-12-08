@@ -38,7 +38,9 @@ entity eat_vector_engine is
 end entity;
 
 architecture rtl of eat_vector_engine is
-  type phase_t is (IDLE,COLLECT,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,KNOT_REQ,KNOT_RSP,EMIT,DONE);
+  type phase_t is (IDLE,COLLECT,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
+                   NORM_MULTIPLY,NORM_ROUND,NORM_GAMMA_MULTIPLY,NORM_GAMMA_ROUND,
+                   NORM_SATURATE,NORM_WRITE,KNOT_REQ,KNOT_RSP,EMIT,DONE);
   signal phase : phase_t := IDLE;
   signal command : vector_cmd_t := C_VECTOR_CMD_IDLE;
   signal results : state_vec_t(0 to C_MAX_MATRIX_COLS-1);
@@ -53,6 +55,15 @@ architecture rtl of eat_vector_engine is
   signal request_reg : param_req_t := C_PARAM_REQ_IDLE;
   signal knot_index : natural range 0 to 7 := 0;
   signal first_knot : state_t;
+
+  -- One feature remains in flight until NORM_WRITE. Reset discards it by
+  -- returning to IDLE, so these datapath registers do not need reset values.
+  signal norm_input, norm_gamma : signed(63 downto 0);
+  signal norm_product, norm_rounded : signed(63 downto 0);
+  signal norm_gamma_product : signed(127 downto 0);
+  signal norm_result : signed(63 downto 0);
+  signal norm_output : state_t;
+  signal norm_saturated : boolean;
 
   signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
   signal divide_result : wide_t;
@@ -98,7 +109,7 @@ begin
     m_data_o<=beat;
   end process;
   process(clk_i)
-    variable total,term,var_signed,coef,product,normalized,gamma_product,result_value : signed(63 downto 0);
+    variable total,term,var_signed,coef,result_value : signed(63 downto 0);
     variable long_product : signed(127 downto 0);
     variable var_unsigned : unsigned(63 downto 0);
     variable exponent,shift_amount,half_power,index_value,frac : integer;
@@ -182,17 +193,43 @@ begin
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or not fits(signed(param_rsp_i.data),C_STATE_BITS) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             elsif G_OPERATION="rmsnorm" then
-              long_product:=resize(feature_value,64)*coefficient;
-              product:=resize(long_product,64);normalized:=rshift_even(product,30);
-              long_product:=normalized*signed(param_rsp_i.data);
-              result_value:=resize(rshift_even(long_product,C_GAMMA_FRAC),64);
-              if not fits(product,63) or not fits(long_product,63) then status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
-              else results(feature)<=sat(result_value,C_STATE_BITS);finished_value:=true;saturation_occurred:=not fits(result_value,C_STATE_BITS);end if;
+              norm_input<=resize(feature_value,64);
+              norm_gamma<=signed(param_rsp_i.data);
+              phase<=NORM_MULTIPLY;
             elsif G_OPERATION="position" then
               result_value:=resize(feature_value,64)+signed(param_rsp_i.data);
               results(feature)<=sat(result_value,C_STATE_BITS);finished_value:=true;saturation_occurred:=not fits(result_value,C_STATE_BITS);
             else first_knot<=resize(signed(param_rsp_i.data),C_STATE_BITS);request_reg.address<=request_reg.address+1;phase<=KNOT_REQ;end if;
           end if;
+          when NORM_MULTIPLY =>
+            long_product:=norm_input*coefficient;
+            norm_product<=resize(long_product,64);
+            phase<=NORM_ROUND;
+          when NORM_ROUND =>
+            if not fits(norm_product,63) then
+              status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
+            else
+              norm_rounded<=rshift_even(norm_product,30);
+              phase<=NORM_GAMMA_MULTIPLY;
+            end if;
+          when NORM_GAMMA_MULTIPLY =>
+            norm_gamma_product<=norm_rounded*norm_gamma;
+            phase<=NORM_GAMMA_ROUND;
+          when NORM_GAMMA_ROUND =>
+            if not fits(norm_gamma_product,63) then
+              status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
+            else
+              norm_result<=resize(rshift_even(norm_gamma_product,C_GAMMA_FRAC),64);
+              phase<=NORM_SATURATE;
+            end if;
+          when NORM_SATURATE =>
+            norm_output<=sat(norm_result,C_STATE_BITS);
+            norm_saturated<=not fits(norm_result,C_STATE_BITS);
+            phase<=NORM_WRITE;
+          when NORM_WRITE =>
+            results(feature)<=norm_output;
+            finished_value:=true;
+            saturation_occurred:=norm_saturated;
           when KNOT_REQ => if param_req_ready_i='1' then phase<=KNOT_RSP;end if;
           when KNOT_RSP => if param_rsp_valid_i='1' then
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or not fits(signed(param_rsp_i.data),C_STATE_BITS) then
