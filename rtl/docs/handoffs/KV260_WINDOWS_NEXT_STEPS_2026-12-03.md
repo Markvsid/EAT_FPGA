@@ -5,6 +5,15 @@ The next deliverable is a completed, auditable integrated synthesis checkpoint
 with resource and timing reports. The immediate blockers are host memory demand
 during Technology Mapping and the resident-memory/vector critical paths.
 
+The [December 8 progress handoff](KV260_PROGRESS_HANDOFF_2026-12-08.txt) records
+the latest local simulation and synthesis evidence and what remains open.
+For a takeover from a fresh checkout, the December 8 run directories under
+`rtl/build/` are local artifacts. The RMSNorm pipeline, report-recovery script,
+and `RuntimeOptimized` launcher changes were local worktree changes at handoff.
+Transfer those sources and the named evidence directories before continuing from
+that revision. The checked-in baseline evidence is under
+`rtl/validation/kv260_followup_2026_12_03/`.
+
 The [controlling Word plan](../../../Report_Template/FPGA_Energy_Efficient_Transformer_Research_Plan_2-Month_Extended.docx),
 especially Sections 14.7, 14.8 and 17, takes priority. Preserve the approved
 [ABI2 integration contract](../INTEGRATION_CONTRACT_V2.md). Model retraining is
@@ -149,6 +158,15 @@ paths to investigate, not new routed results:
 | Position | -4.202 ns | Feature register to result LUTRAM input |
 | PWL | -3.956 ns | Input base to feature/phase control |
 
+December 8 local RMSNorm synthesis of the uncommitted pipeline candidate improved
+WNS from -10.881 ns to -4.455 ns at 5 ns. The completed reports and checkpoint live
+in `rtl/build/vivado_memory_diagnostics/20261208T214348841249Z_eat_rmsnorm`.
+The new worst setup path is from `input_base_reg[5]` through the `COLLECT`
+sum-of-squares chain to the status `busy` register enable. It has 16 CARRY8
+segments and 9.329 ns estimated data delay. Use this path when choosing the next
+RMSNorm change. All 30 vector cases passed for the candidate. The archived
+full-encoder and loaded-platform results predate this pipeline.
+
 Use fresh paths and memory reports to choose a scoped change. Pipelining decode,
 registering address selection, or changing storage structure are hypotheses to
 test against those reports. Preserve capacities, masks, old-data collision
@@ -209,6 +227,13 @@ has sufficient headroom. The guarded wrapper command is:
 ```powershell
 & $eatPython -E synth_vivado_wrapper.py --vivado $eatVivado
 ```
+
+For a one-variable comparison with the stopped default-strategy run, add
+`--synthesis-directive RuntimeOptimized`. The launcher records the directive in
+provenance and uses the same 5 ns period, 60-minute synthesis timeout, and 6 GiB
+physical-memory guard. Compare the Technology Mapping progress and minimum
+available memory with the prior run. Wrapper memory savings and timing under
+this directive remain unmeasured.
 
 Require `synthesized.dcp`, `synthesized_utilization.rpt`, `synthesized_ram.rpt`,
 `synthesized_timing.rpt`, `device_utilization.rpt`, `core_clock_effective.xdc`
