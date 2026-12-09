@@ -24,6 +24,7 @@ rtl/memory/eat_attention_state_buffer.vhd
 rtl/memory/eat_token_index_buffer.vhd
 rtl/memory/eat_model_memory.vhd
 rtl/memory/eat_parameter_store.vhd
+rtl/memory/eat_profile_checker.vhd
 rtl/memory/eat_constant_loader.vhd
 rtl/tensor/eat_activation_quantizer.vhd
 rtl/tensor/eat_weight_unpack.vhd

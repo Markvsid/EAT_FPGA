@@ -1,6 +1,6 @@
 # RTL implementation status
 
-50 of 50 entities have functional implementations and named regression suites. 0 remain explicit skeletons.
+51 of 51 entities have functional implementations and named regression suites. 0 remain explicit skeletons.
 
 A module implementation is not evidence of complete accelerator integration, physical resource fit or timing. Full encoder and AXI platform simulations are recorded separately from unit regressions. User agreement covers integration contract v2; broader hardware G1/G2 remain open.
 
@@ -27,6 +27,7 @@ A module implementation is not evidence of complete accelerator integration, phy
 | [eat_token_index_buffer](memory/eat_token_index_buffer.vhd) | implemented | test_services.py |
 | [eat_model_memory](memory/eat_model_memory.vhd) | implemented | test_model_memory.py |
 | [eat_parameter_store](memory/eat_parameter_store.vhd) | implemented | test_loader.py, test_model_memory.py, test_system.py |
+| [eat_profile_checker](memory/eat_profile_checker.vhd) | implemented | test_loader.py, test_core.py, test_system.py |
 | [eat_constant_loader](memory/eat_constant_loader.vhd) | implemented | test_loader.py, test_model_memory.py, test_system.py |
 | [eat_activation_quantizer](tensor/eat_activation_quantizer.vhd) | implemented | test_primitives.py |
 | [eat_weight_unpack](tensor/eat_weight_unpack.vhd) | implemented | test_primitives.py |
