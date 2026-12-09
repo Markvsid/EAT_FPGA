@@ -187,7 +187,7 @@ begin
           when PREPARE_ROW =>
             if G_OPERATION="rmsnorm" then phase<=VAR_DIV_START;else phase<=VALUE_PREPARE;end if;
           when VAR_DIV_START => if divide_ready='1' then phase<=VAR_DIV_WAIT;end if;
-          when VAR_DIV_WAIT => if divide_valid='1' then
+          when VAR_DIV_WAIT => if G_OPERATION="rmsnorm" and divide_valid='1' then
             if divide_zero='1' or divide_overflow='1' then status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
             else
               var_signed:=divide_result+C_NORM_EPSILON_Q24;
@@ -200,7 +200,7 @@ begin
             end if;
           end if;
           when RSQRT_REQ => if param_req_ready_i='1' then phase<=RSQRT_RSP;end if;
-          when RSQRT_RSP => if param_rsp_valid_i='1' then
+          when RSQRT_RSP => if G_OPERATION="rmsnorm" and param_rsp_valid_i='1' then
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or unsigned(param_rsp_i.data)>2**30 then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             else
@@ -270,7 +270,7 @@ begin
             finished_value:=true;
             saturation_occurred:=norm_saturated;
           when KNOT_REQ => if param_req_ready_i='1' then phase<=KNOT_RSP;end if;
-          when KNOT_RSP => if param_rsp_valid_i='1' then
+          when KNOT_RSP => if G_OPERATION="pwl" and param_rsp_valid_i='1' then
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or not fits(signed(param_rsp_i.data),C_STATE_BITS) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             else
