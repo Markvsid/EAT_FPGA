@@ -54,16 +54,18 @@ architecture rtl of eat_model_memory is
  signal a_data:std_logic_vector(63 downto 0);
  signal a_tag:unsigned(15 downto 0);
  signal a_address:natural range 0 to TOTAL_WORDS-1:=0;
- -- Region prefixes are registered from the counts. A count write blocks
- -- acceptance for the following cycle so the next request sees new prefixes.
- type prefix_row_t is array(0 to 8) of natural range 0 to C_IMAGE_PROFILE_WORDS+9*C_IMAGE_BANK_WORDS;
- type prefixes_t is array(0 to G_BANKS-1) of prefix_row_t;
- signal prefixes:prefixes_t;
+ -- Region tables are registered from the counts. A count write blocks
+ -- acceptance for the following cycle so the next request sees new tables.
  signal counts_settled:std_logic:='0';
  -- totals(bank) = profile words + all region counts, registered with the
- -- prefixes, for the count-write capacity check.
+ -- region tables, for the count-write capacity check.
  type totals_t is array(0 to G_BANKS-1) of natural range 0 to C_IMAGE_PROFILE_WORDS+9*C_IMAGE_BANK_WORDS;
  signal totals:totals_t;
+ -- Per-region physical base and usable length (the count, clipped to the
+ -- bank), registered from the counts so the accept decode is one add.
+ type region_row_t is array(0 to 8) of natural range 0 to G_BANKS*G_WORDS_PER_BANK;
+ type region_table_t is array(0 to G_BANKS-1) of region_row_t;
+ signal region_bases,region_limits:region_table_t;
  -- Requests are registered on entry (r_*), decoded at acceptance (a_*) and
  -- performed in the RAM-access stage, all in order.
  signal r_valid,a_accept:std_logic:='0';
@@ -87,7 +89,13 @@ begin
   if rising_edge(clk_i) then
    for bank in 0 to G_BANKS-1 loop
     sum:=C_IMAGE_PROFILE_WORDS;
-    for i in 0 to 8 loop prefixes(bank)(i)<=sum;sum:=sum+counts(bank)(i);end loop;
+    for i in 0 to 8 loop
+     region_bases(bank)(i)<=BANK_BASE(bank)+sum;
+     if sum>=G_WORDS_PER_BANK then region_limits(bank)(i)<=0;
+     elsif counts(bank)(i)<G_WORDS_PER_BANK-sum then region_limits(bank)(i)<=counts(bank)(i);
+     else region_limits(bank)(i)<=G_WORDS_PER_BANK-sum;end if;
+     sum:=sum+counts(bank)(i);
+    end loop;
     totals(bank)<=sum;
    end loop;
   end if;
@@ -97,7 +105,7 @@ begin
   block_data when BLOCK_READ,
   (others=>'0') when others;
  process(clk_i)
-  variable bank,offset,physical,relative,kind_index,prefix,total,new_length:natural;
+  variable bank,offset,physical,relative,kind_index,total,new_length:natural;
   variable kind:constant_kind_t;
   variable found,bad,write_word:boolean;
  begin
@@ -146,9 +154,9 @@ begin
       elsif kind=CONST_PROFILE then
        if relative>=C_IMAGE_PROFILE_WORDS then bad:=true;else physical:=BANK_BASE(bank)+relative;end if;
       else
-       kind_index:=constant_kind_t'pos(kind);prefix:=prefixes(bank)(kind_index);
-       if relative>=counts(bank)(kind_index) or prefix+relative>=G_WORDS_PER_BANK then bad:=true;
-       else physical:=BANK_BASE(bank)+prefix+relative;end if;
+       kind_index:=constant_kind_t'pos(kind);
+       if relative>=region_limits(bank)(kind_index) then bad:=true;
+       else physical:=region_bases(bank)(kind_index)+relative;end if;
       end if;
      end if;
      write_word:=r_req.write_enable='1' and r_req.write_strobe/=x"00";
