@@ -38,7 +38,7 @@ entity eat_vector_engine is
 end entity;
 
 architecture rtl of eat_vector_engine is
-  type phase_t is (IDLE,COLLECT,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
+  type phase_t is (IDLE,COLLECT,COLLECT_DRAIN,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
                    NORM_MULTIPLY,NORM_ROUND,NORM_GAMMA_MULTIPLY,NORM_GAMMA_ROUND,
                    NORM_SATURATE,NORM_WRITE,KNOT_REQ,KNOT_RSP,EMIT,DONE);
   signal phase : phase_t := IDLE;
@@ -65,6 +65,19 @@ architecture rtl of eat_vector_engine is
   signal norm_output : state_t;
   signal norm_saturated : boolean;
 
+  -- Sum-of-squares pipeline: masked lanes -> squares -> pair sums -> beat
+  -- sum -> row accumulator. COLLECT_DRAIN waits for it before the division.
+  -- |x| <= 2**23 gives x*x <= 2**46, so a row of C_MAX_MATRIX_COLS features
+  -- stays below 2**63 and the former per-beat 63-bit check cannot fail.
+  constant C_SQ_BITS : natural := 2*C_STATE_BITS;
+  type sq_vec_t is array(natural range <>) of signed(C_SQ_BITS-1 downto 0);
+  type pair_vec_t is array(natural range <>) of signed(C_SQ_BITS downto 0);
+  signal sq_input : state_vec_t(0 to C_LANES-1);
+  signal sq_terms : sq_vec_t(0 to C_LANES-1);
+  signal pair_sums : pair_vec_t(0 to C_LANES/2-1);
+  signal beat_sum : signed(C_SQ_BITS+2 downto 0);
+  signal sq_input_valid,sq_terms_valid,pair_valid,beat_valid : std_logic := '0';
+
   signal divide_ready,divide_valid,divide_zero,divide_overflow : std_logic;
   signal divide_result : wide_t;
 begin
@@ -90,6 +103,33 @@ begin
       s_valid_i=>flag(phase=VAR_DIV_START),s_ready_o=>divide_ready,numerator_i=>sum_squares,denominator_i=>to_unsigned(command.features,64),
       m_valid_o=>divide_valid,m_ready_i=>flag(phase=VAR_DIV_WAIT),quotient_o=>divide_result,divide_by_zero_o=>divide_zero,overflow_o=>divide_overflow);
   end generate;
+  assert C_LANES=8 report "Sum-of-squares pipeline assumes eight lanes" severity failure;
+  assert C_MAX_MATRIX_COLS<=2**(63-2*(C_STATE_BITS-1))
+    report "Row sum of squares may exceed 63 bits" severity failure;
+  sum_pipeline:process(clk_i)
+    variable quad : signed(C_SQ_BITS+1 downto 0);
+  begin
+    if rising_edge(clk_i) then
+      if rst_i='1' or (phase/=COLLECT and phase/=COLLECT_DRAIN) then
+        sq_input_valid<='0';sq_terms_valid<='0';pair_valid<='0';beat_valid<='0';
+      else
+        sq_input_valid<=flag(phase=COLLECT and s_valid_i='1');
+        sq_terms_valid<=sq_input_valid;pair_valid<=sq_terms_valid;beat_valid<=pair_valid;
+      end if;
+      for lane in 0 to C_LANES-1 loop
+        if input_base+lane<command.features then sq_input(lane)<=s_data_i.data(lane);
+        else sq_input(lane)<=(others=>'0');end if;
+        sq_terms(lane)<=sq_input(lane)*sq_input(lane);
+      end loop;
+      for pair in 0 to C_LANES/2-1 loop
+        pair_sums(pair)<=resize(sq_terms(2*pair),C_SQ_BITS+1)+resize(sq_terms(2*pair+1),C_SQ_BITS+1);
+      end loop;
+      quad:=resize(pair_sums(0),C_SQ_BITS+2)+resize(pair_sums(1),C_SQ_BITS+2);
+      beat_sum<=resize(quad,C_SQ_BITS+3)+resize(resize(pair_sums(2),C_SQ_BITS+2)+resize(pair_sums(3),C_SQ_BITS+2),C_SQ_BITS+3);
+      if rst_i='1' or phase=IDLE or phase=EMIT then sum_squares<=(others=>'0');
+      elsif beat_valid='1' then sum_squares<=sum_squares+resize(beat_sum,64);end if;
+    end if;
+  end process;
   assert G_OPERATION="rmsnorm" or G_OPERATION="position" or G_OPERATION="pwl" report "Invalid vector specialization" severity failure;
   cmd_ready_o<=flag(phase=IDLE) and not rst_i;
   done_valid_o<=flag(phase=DONE) and not rst_i;
@@ -109,7 +149,7 @@ begin
     m_data_o<=beat;
   end process;
   process(clk_i)
-    variable total,term,var_signed,coef,result_value : signed(63 downto 0);
+    variable term,var_signed,coef,result_value : signed(63 downto 0);
     variable long_product : signed(127 downto 0);
     variable var_unsigned : unsigned(63 downto 0);
     variable exponent,shift_amount,half_power,index_value,frac : integer;
@@ -122,7 +162,7 @@ begin
         finished_value:=false;saturation_occurred:=false;
         case phase is
           when IDLE => if cmd_valid_i='1' then
-            command<=cmd_i;row<=0;input_base<=0;sum_squares<=(others=>'0');
+            command<=cmd_i;row<=0;input_base<=0;
             status_o<=('1','0','0',ERR_NONE,cmd_i.ctx);
             if cmd_i.tokens=0 or cmd_i.features=0 or to_integer(cmd_i.ctx.model_bank)>=C_MODEL_BANKS or
                (G_OPERATION="position" and to_integer(cmd_i.gamma_addr)+cmd_i.tokens*cmd_i.features>2**C_MEM_ADDR_BITS) or
@@ -133,18 +173,17 @@ begin
           when COLLECT => if s_valid_i='1' then
             bad:=s_data_i.ctx/=command.ctx or s_data_i.token/=row or s_data_i.feature_base/=input_base or
               s_data_i.last/=flag(row+1=command.tokens and input_base+C_LANES>=command.features);
-            total:=sum_squares;
             for lane in 0 to C_LANES-1 loop
               if input_base+lane<command.features then
                 if s_data_i.keep(lane)/='1' then bad:=true;end if;
-                term:=resize(s_data_i.data(lane)*s_data_i.data(lane),64);total:=total+term;
               elsif s_data_i.keep(lane)/='0' then bad:=true;end if;
             end loop;
-            sum_squares<=total;
-            if bad or not fits(total,63) then status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
-            elsif input_base+C_LANES>=command.features then phase<=PREPARE_ROW;feature<=0;
+            if bad then status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
+            elsif input_base+C_LANES>=command.features then phase<=COLLECT_DRAIN;feature<=0;
             else input_base<=input_base+C_LANES;end if;
           end if;
+          when COLLECT_DRAIN =>
+            if sq_input_valid='0' and sq_terms_valid='0' and pair_valid='0' and beat_valid='0' then phase<=PREPARE_ROW;end if;
           when PREPARE_ROW =>
             if G_OPERATION="rmsnorm" then phase<=VAR_DIV_START;else phase<=VALUE_PREPARE;end if;
           when VAR_DIV_START => if divide_ready='1' then phase<=VAR_DIV_WAIT;end if;
@@ -244,7 +283,7 @@ begin
           end if;
           when EMIT => if m_ready_i='1' then
             if output_base+C_LANES<command.features then output_base<=output_base+C_LANES;
-            elsif row+1<command.tokens then row<=row+1;input_base<=0;sum_squares<=(others=>'0');phase<=COLLECT;
+            elsif row+1<command.tokens then row<=row+1;input_base<=0;phase<=COLLECT;
             else status_o<=('0','1','0',ERR_NONE,command.ctx);phase<=DONE;end if;
           end if;
           when DONE => if done_ready_i='1' then phase<=IDLE;status_o<=C_STATUS_IDLE;end if;
