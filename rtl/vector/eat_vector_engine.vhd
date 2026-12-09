@@ -39,8 +39,8 @@ end entity;
 
 architecture rtl of eat_vector_engine is
   type phase_t is (IDLE,COLLECT,COLLECT_DRAIN,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
-                   NORM_MULTIPLY,NORM_ROUND,NORM_GAMMA_MULTIPLY,NORM_GAMMA_ROUND,
-                   NORM_SATURATE,NORM_WRITE,KNOT_REQ,KNOT_RSP,EMIT,DONE);
+                   NORM_MULTIPLY,NORM_MULTIPLY_WAIT,NORM_ROUND,NORM_GAMMA_MULTIPLY,NORM_GAMMA_WAIT,NORM_GAMMA_ROUND,
+                   NORM_SATURATE,NORM_WRITE,KNOT_REQ,KNOT_RSP,KNOT_MULTIPLY,KNOT_MULTIPLY_WAIT,KNOT_ROUND,KNOT_WRITE,EMIT,DONE);
   signal phase : phase_t := IDLE;
   signal command : vector_cmd_t := C_VECTOR_CMD_IDLE;
   signal results : state_vec_t(0 to C_MAX_MATRIX_COLS-1);
@@ -58,12 +58,26 @@ architecture rtl of eat_vector_engine is
 
   -- One feature remains in flight until NORM_WRITE. Reset discards it by
   -- returning to IDLE, so these datapath registers do not need reset values.
-  signal norm_input, norm_gamma : signed(63 downto 0);
+  -- Operands are held at their proven widths: features and gamma fit state_t
+  -- (VALUE_RSP checks gamma), so each product is the same exact integer as
+  -- the former 64x64 product. The products are free-running two-register
+  -- pipelines with no reset or enable, so Vivado can place the registers in
+  -- the DSP cascade; the *_WAIT phases hold operands stable while they fill.
+  signal norm_input, norm_gamma : state_t;
   signal norm_product, norm_rounded : signed(63 downto 0);
+  signal norm_product_stage : signed(C_STATE_BITS+63 downto 0);
+  signal norm_gamma_stage : signed(C_STATE_BITS+63 downto 0);
   signal norm_gamma_product : signed(127 downto 0);
   signal norm_result : signed(63 downto 0);
   signal norm_output : state_t;
   signal norm_saturated : boolean;
+
+  -- PWL: frac is in 0..2**C_STATE_FRAC and the knot difference fits
+  -- C_STATE_BITS+1 bits, so the interpolation product needs no 64-bit multiply.
+  signal knot_term : signed(C_STATE_BITS downto 0);
+  signal knot_frac : signed(C_STATE_FRAC+1 downto 0);
+  signal knot_product_stage, knot_product : signed(C_STATE_BITS+C_STATE_FRAC+2 downto 0);
+  signal knot_value : signed(63 downto 0);
 
   -- Sum-of-squares pipeline: masked lanes -> squares -> pair sums -> beat
   -- sum -> row accumulator. COLLECT_DRAIN waits for it before the division.
@@ -130,6 +144,17 @@ begin
       elsif beat_valid='1' then sum_squares<=sum_squares+resize(beat_sum,64);end if;
     end if;
   end process;
+  product_pipeline:process(clk_i)
+  begin
+    if rising_edge(clk_i) then
+      norm_product_stage<=norm_input*coefficient;
+      norm_product<=resize(norm_product_stage,64);
+      norm_gamma_stage<=norm_rounded*norm_gamma;
+      norm_gamma_product<=resize(norm_gamma_stage,128);
+      knot_product_stage<=knot_term*knot_frac;
+      knot_product<=knot_product_stage;
+    end if;
+  end process;
   assert G_OPERATION="rmsnorm" or G_OPERATION="position" or G_OPERATION="pwl" report "Invalid vector specialization" severity failure;
   cmd_ready_o<=flag(phase=IDLE) and not rst_i;
   done_valid_o<=flag(phase=DONE) and not rst_i;
@@ -149,7 +174,7 @@ begin
     m_data_o<=beat;
   end process;
   process(clk_i)
-    variable term,var_signed,coef,result_value : signed(63 downto 0);
+    variable var_signed,coef,result_value : signed(63 downto 0);
     variable long_product : signed(127 downto 0);
     variable var_unsigned : unsigned(63 downto 0);
     variable exponent,shift_amount,half_power,index_value,frac : integer;
@@ -232,30 +257,29 @@ begin
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or not fits(signed(param_rsp_i.data),C_STATE_BITS) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             elsif G_OPERATION="rmsnorm" then
-              norm_input<=resize(feature_value,64);
-              norm_gamma<=signed(param_rsp_i.data);
+              norm_input<=feature_value;
+              norm_gamma<=resize(signed(param_rsp_i.data),C_STATE_BITS);
               phase<=NORM_MULTIPLY;
             elsif G_OPERATION="position" then
               result_value:=resize(feature_value,64)+signed(param_rsp_i.data);
               results(feature)<=sat(result_value,C_STATE_BITS);finished_value:=true;saturation_occurred:=not fits(result_value,C_STATE_BITS);
             else first_knot<=resize(signed(param_rsp_i.data),C_STATE_BITS);request_reg.address<=request_reg.address+1;phase<=KNOT_REQ;end if;
           end if;
-          when NORM_MULTIPLY =>
-            long_product:=norm_input*coefficient;
-            norm_product<=resize(long_product,64);
-            phase<=NORM_ROUND;
+          when NORM_MULTIPLY => phase<=NORM_MULTIPLY_WAIT;
+          when NORM_MULTIPLY_WAIT => phase<=NORM_ROUND;
           when NORM_ROUND =>
-            if not fits(norm_product,63) then
+            if G_OPERATION/="rmsnorm" then null;
+            elsif not fits(norm_product,63) then
               status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
             else
               norm_rounded<=rshift_even(norm_product,30);
               phase<=NORM_GAMMA_MULTIPLY;
             end if;
-          when NORM_GAMMA_MULTIPLY =>
-            norm_gamma_product<=norm_rounded*norm_gamma;
-            phase<=NORM_GAMMA_ROUND;
+          when NORM_GAMMA_MULTIPLY => phase<=NORM_GAMMA_WAIT;
+          when NORM_GAMMA_WAIT => phase<=NORM_GAMMA_ROUND;
           when NORM_GAMMA_ROUND =>
-            if not fits(norm_gamma_product,63) then
+            if G_OPERATION/="rmsnorm" then null;
+            elsif not fits(norm_gamma_product,63) then
               status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
             else
               norm_result<=resize(rshift_even(norm_gamma_product,C_GAMMA_FRAC),64);
@@ -266,21 +290,31 @@ begin
             norm_saturated<=not fits(norm_result,C_STATE_BITS);
             phase<=NORM_WRITE;
           when NORM_WRITE =>
-            results(feature)<=norm_output;
-            finished_value:=true;
-            saturation_occurred:=norm_saturated;
+            if G_OPERATION="rmsnorm" then
+              results(feature)<=norm_output;
+              finished_value:=true;
+              saturation_occurred:=norm_saturated;
+            end if;
           when KNOT_REQ => if param_req_ready_i='1' then phase<=KNOT_RSP;end if;
           when KNOT_RSP => if G_OPERATION="pwl" and param_rsp_valid_i='1' then
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or not fits(signed(param_rsp_i.data),C_STATE_BITS) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             else
               frac:=to_integer(feature_value)-(knot_index-4)*2**C_STATE_FRAC;
-              term:=signed(param_rsp_i.data)-resize(first_knot,64);
-              long_product:=term*to_signed(frac,64);
-              result_value:=resize(first_knot,64)+resize(rshift_even(long_product,C_STATE_FRAC),64);
-              results(feature)<=sat(result_value,C_STATE_BITS);finished_value:=true;saturation_occurred:=not fits(result_value,C_STATE_BITS);
+              knot_term<=resize(signed(param_rsp_i.data),C_STATE_BITS+1)-resize(first_knot,C_STATE_BITS+1);
+              knot_frac<=to_signed(frac,C_STATE_FRAC+2);
+              phase<=KNOT_MULTIPLY;
             end if;
           end if;
+          when KNOT_MULTIPLY => phase<=KNOT_MULTIPLY_WAIT;
+          when KNOT_MULTIPLY_WAIT => phase<=KNOT_ROUND;
+          when KNOT_ROUND =>
+            knot_value<=resize(first_knot,64)+resize(rshift_even(knot_product,C_STATE_FRAC),64);
+            phase<=KNOT_WRITE;
+          when KNOT_WRITE =>
+            if G_OPERATION="pwl" then
+              results(feature)<=sat(knot_value,C_STATE_BITS);finished_value:=true;saturation_occurred:=not fits(knot_value,C_STATE_BITS);
+            end if;
           when EMIT => if m_ready_i='1' then
             if output_base+C_LANES<command.features then output_base<=output_base+C_LANES;
             elsif row+1<command.tokens then row<=row+1;input_base<=0;phase<=COLLECT;
