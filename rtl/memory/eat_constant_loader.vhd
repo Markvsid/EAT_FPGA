@@ -64,7 +64,24 @@ architecture rtl of eat_constant_loader is
     if v<0 or v>2**30 then return 2**30;else return to_integer(v);end if;
   end function;
   type profile_counts_t is array(0 to 8) of natural range 0 to 2**30;
-  type slot_words_t is array(0 to 3) of signed(63 downto 0);
+  type slot_numbers_t is array(0 to 2) of natural range 0 to 2**30;
+  -- Slot rules are spread over a slot's five words: counters replace the
+  -- index division, and when the slot's fourth word arrives the range
+  -- comparisons for both legal widths (4 and 8 bits) are registered, so the
+  -- fifth word (the width) only selects a result.
+  function slot_rows(slot,classes:natural) return natural is
+  begin
+    if slot=17 then return 1;elsif slot>=18 then return classes;
+    elsif slot>=1 and (slot-1) mod 4=0 then return 384;
+    elsif slot>=1 and (slot-1) mod 4=2 then return 256;end if;
+    return 128;
+  end function;
+  function slot_columns(slot:natural;speech:boolean) return natural is
+  begin
+    if slot=0 then if speech then return 80;end if;return 36;
+    elsif slot<17 and (slot-1) mod 4=3 then return 256;end if;
+    return 128;
+  end function;
   signal check_pending,profile_ok : boolean := false;
   signal check_index : natural range 0 to C_IMAGE_PROFILE_WORDS-1 := 0;
   signal check_value : signed(63 downto 0) := (others=>'0');
@@ -72,7 +89,10 @@ architecture rtl of eat_constant_loader is
   signal profile_speech : boolean := false;
   signal profile_word11 : signed(63 downto 0) := (others=>'0');
   signal profile_counts : profile_counts_t := (others=>0);
-  signal slot_words : slot_words_t := (others=>(others=>'0'));
+  signal slot_index : natural range 0 to 19 := 0;
+  signal slot_part : natural range 0 to 4 := 0;
+  signal slot_numbers : slot_numbers_t := (others=>0);
+  signal slot_nonzero,slot_scale_ok,slot_fail4,slot_fail8 : boolean := false;
   signal command : transfer_cmd_t := C_TRANSFER_CMD_IDLE;
   signal transfer_identity : identity_t := (others=>'0');
   signal index : natural range 0 to C_IMAGE_BANK_WORDS-1 := 0;
@@ -146,31 +166,30 @@ begin
               when 40 to 51 =>
                 if i-40<profile_depth*3 then ok:=nv<=16;else ok:=v=0;end if;
               when others =>
-                slot:=(i-64)/5;part:=(i-64) mod 5;
-                if part<4 then slot_words(part)<=v;
+                slot:=slot_index;part:=slot_part;
+                if part=0 then slot_nonzero<=v/=0;else slot_nonzero<=slot_nonzero or v/=0;end if;
+                if part<3 then slot_numbers(part)<=nv;
+                elsif part=3 then
+                  slot_scale_ok<=fits(v,8) and v>=-50 and v<=50;
+                  n:=slot_rows(slot,classes);k:=slot_columns(slot,profile_speech);
+                  slot_fail4<=slot_numbers(0)>profile_counts(0) or slot_numbers(0)+(n*k*4+63)/64>profile_counts(0) or
+                              slot_numbers(1)>profile_counts(1) or slot_numbers(1)+n>profile_counts(1) or
+                              slot_numbers(2)>profile_counts(2) or slot_numbers(2)+n>profile_counts(2);
+                  slot_fail8<=slot_numbers(0)>profile_counts(0) or slot_numbers(0)+(n*k*8+63)/64>profile_counts(0) or
+                              slot_numbers(1)>profile_counts(1) or slot_numbers(1)+n>profile_counts(1) or
+                              slot_numbers(2)>profile_counts(2) or slot_numbers(2)+n>profile_counts(2);
                 else
                   bits:=nv;
                   if bits=0 then
-                    for word in 0 to 3 loop if slot_words(word)/=0 then ok:=false;end if;end loop;
-                    if v/=0 then ok:=false;end if;
+                    ok:=not slot_nonzero;
                     if slot=0 or (slot>=1 and slot<=profile_depth*4) or (slot=17 and profile_mode/=0) or
                        (slot=18 and profile_mode/=2) or (slot=19 and profile_mode=2) then ok:=false;end if;
                   elsif bits/=4 and bits/=8 then ok:=false;
-                  elsif not fits(slot_words(3),8) or slot_words(3)<-50 or slot_words(3)>50 then ok:=false;
-                  else
-                    k:=128;n:=128;
-                    if slot=0 then k:=36;if profile_speech then k:=80;end if;
-                    elsif slot=17 then n:=1;
-                    elsif slot>=18 then n:=classes;
-                    elsif (slot-1) mod 4=0 then n:=384;
-                    elsif (slot-1) mod 4=2 then n:=256;
-                    elsif (slot-1) mod 4=3 then k:=256;end if;
-                    span:=(n*k*bits+63)/64;
-                    if word_number(slot_words(0))>profile_counts(0) or word_number(slot_words(0))+span>profile_counts(0) or
-                       word_number(slot_words(1))>profile_counts(1) or word_number(slot_words(1))+n>profile_counts(1) or
-                       word_number(slot_words(2))>profile_counts(2) or word_number(slot_words(2))+n>profile_counts(2) then ok:=false;end if;
-                  end if;
+                  elsif not slot_scale_ok then ok:=false;
+                  elsif bits=4 then ok:=not slot_fail4;
+                  else ok:=not slot_fail8;end if;
                 end if;
+                if part=4 then slot_part<=0;if slot<19 then slot_index<=slot+1;end if;else slot_part<=part+1;end if;
             end case;
             profile_ok<=ok;
           end if;
@@ -187,7 +206,7 @@ begin
                 if cmd_i.constant_kind=CONST_PROFILE then
                   profile_ready(bank)<='0';expected(bank)<=(others=>0);progress(bank)<=(others=>0);identities(bank)<=identity_i;contexts(bank)<=cmd_i.ctx;
                   if offset/=0 or count/=C_IMAGE_PROFILE_WORDS then status_o<=('0','1','1',ERR_LOAD_RANGE,cmd_i.ctx);phase<=DONE;
-                  else profile_ok<=true;phase<=ACCEPT_WORD;end if;
+                  else profile_ok<=true;slot_index<=0;slot_part<=0;phase<=ACCEPT_WORD;end if;
                 elsif profile_ready(bank)='0' or identity_i/=identities(bank) or cmd_i.ctx.mode/=contexts(bank).mode or cmd_i.ctx.workload/=contexts(bank).workload then
                   status_o<=('0','1','1',ERR_IDENTITY,cmd_i.ctx);profile_ready(bank)<='0';phase<=DONE;
                 elsif offset/=progress(bank)(cmd_i.constant_kind) or offset+count>expected(bank)(cmd_i.constant_kind) then
