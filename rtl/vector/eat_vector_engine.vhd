@@ -142,16 +142,20 @@ begin
         sq_input_valid<=flag(phase=COLLECT and s_valid_i='1');
         sq_terms_valid<=sq_input_valid;pair_valid<=sq_terms_valid;beat_valid<=pair_valid;
       end if;
-      for lane in 0 to C_LANES-1 loop
-        if input_base+lane<command.features then sq_input(lane)<=s_data_i.data(lane);
-        else sq_input(lane)<=(others=>'0');end if;
-        sq_terms(lane)<=sq_input(lane)*sq_input(lane);
-      end loop;
-      for pair in 0 to C_LANES/2-1 loop
-        pair_sums(pair)<=resize(sq_terms(2*pair),C_SQ_BITS+1)+resize(sq_terms(2*pair+1),C_SQ_BITS+1);
-      end loop;
-      quad:=resize(pair_sums(0),C_SQ_BITS+2)+resize(pair_sums(1),C_SQ_BITS+2);
-      beat_sum<=resize(quad,C_SQ_BITS+3)+resize(resize(pair_sums(2),C_SQ_BITS+2)+resize(pair_sums(3),C_SQ_BITS+2),C_SQ_BITS+3);
+      -- Enabled only while collecting, so simulation does not evaluate the
+      -- multiplies every cycle; the enables become DSP/register clock enables.
+      if G_OPERATION="rmsnorm" and (phase=COLLECT or phase=COLLECT_DRAIN) then
+        for lane in 0 to C_LANES-1 loop
+          if input_base+lane<command.features then sq_input(lane)<=s_data_i.data(lane);
+          else sq_input(lane)<=(others=>'0');end if;
+          sq_terms(lane)<=sq_input(lane)*sq_input(lane);
+        end loop;
+        for pair in 0 to C_LANES/2-1 loop
+          pair_sums(pair)<=resize(sq_terms(2*pair),C_SQ_BITS+1)+resize(sq_terms(2*pair+1),C_SQ_BITS+1);
+        end loop;
+        quad:=resize(pair_sums(0),C_SQ_BITS+2)+resize(pair_sums(1),C_SQ_BITS+2);
+        beat_sum<=resize(quad,C_SQ_BITS+3)+resize(resize(pair_sums(2),C_SQ_BITS+2)+resize(pair_sums(3),C_SQ_BITS+2),C_SQ_BITS+3);
+      end if;
       if rst_i='1' or phase=IDLE or phase=EMIT then sum_squares<=(others=>'0');
       elsif beat_valid='1' then sum_squares<=sum_squares+resize(beat_sum,64);end if;
     end if;
@@ -159,13 +163,24 @@ begin
   product_pipeline:process(clk_i)
   begin
     if rising_edge(clk_i) then
-      norm_product_stage<=norm_input*coefficient;
-      norm_product<=resize(norm_product_stage,64);
-      norm_gamma_stage<=norm_rounded*norm_gamma;
-      norm_gamma_product<=resize(norm_gamma_stage,128);
-      rsqrt_odd_product<=rsqrt_raw*to_signed(759250125,31);
-      knot_product_stage<=knot_term*knot_frac;
-      knot_product<=knot_product_stage;
+      -- Each product is enabled only in the phases that consume it (the
+      -- operands are stable there), which keeps simulation from multiplying
+      -- every cycle and maps to DSP register clock enables.
+      if G_OPERATION="rmsnorm" then
+        if phase=NORM_MULTIPLY or phase=NORM_MULTIPLY_WAIT then
+          norm_product_stage<=norm_input*coefficient;
+          norm_product<=resize(norm_product_stage,64);
+        end if;
+        if phase=NORM_GAMMA_MULTIPLY or phase=NORM_GAMMA_WAIT then
+          norm_gamma_stage<=norm_rounded*norm_gamma;
+          norm_gamma_product<=resize(norm_gamma_stage,128);
+        end if;
+        if phase=RSQRT_ODD_WAIT then rsqrt_odd_product<=rsqrt_raw*to_signed(759250125,31);end if;
+      end if;
+      if G_OPERATION="pwl" and (phase=KNOT_MULTIPLY or phase=KNOT_MULTIPLY_WAIT) then
+        knot_product_stage<=knot_term*knot_frac;
+        knot_product<=knot_product_stage;
+      end if;
     end if;
   end process;
   assert G_OPERATION="rmsnorm" or G_OPERATION="position" or G_OPERATION="pwl" report "Invalid vector specialization" severity failure;
