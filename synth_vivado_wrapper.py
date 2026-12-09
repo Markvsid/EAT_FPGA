@@ -53,7 +53,7 @@ def main():
     tcl.write_text(
         f'set argv [list {tcl_string(top)} {tcl_string(PART)} {tcl_string(sys.executable)}]\n'
         'set argc [llength $argv]\n'
-        'if {[version -short] ne "2025.2"} {error "Expected Vivado 2025.2"}\n'
+        'if {[version -short] ne "2025.2" && ![string match "2025.2.*" [version -short]]} {error "Expected Vivado 2025.2 or a 2025.2.x update"}\n'
         f'source {tcl_string(flow)}\n'
         'report_utilization -file [file join $output device_utilization.rpt]\n'
         'puts "EAT_WRAPPER_SYNTHESIS_COMMAND_COMPLETE"\n',

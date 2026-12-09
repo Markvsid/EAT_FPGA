@@ -58,7 +58,7 @@ def main():
     output.mkdir(parents=True)
     tcl = output / 'reports.tcl'
     tcl.write_text(
-        'if {[version -short] ne "2025.2"} {error "Expected Vivado 2025.2"}\n'
+        'if {[version -short] ne "2025.2" && ![string match "2025.2.*" [version -short]]} {error "Expected Vivado 2025.2 or a 2025.2.x update"}\n'
         f'open_checkpoint {tcl_string(checkpoint)}\n'
         f'set output {tcl_string(output)}\n'
         f'if {{[get_property PART [current_design]] ne {tcl_string(PART)}}} {{error "Wrong part"}}\n'
