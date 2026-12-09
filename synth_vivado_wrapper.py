@@ -12,6 +12,7 @@ from route_vivado_block import digest, run_monitored, utc_now
 DIAGNOSTIC_TOPS = (
     "eat_model_memory", "eat_input_buffer", "eat_rmsnorm", "eat_position_add",
     "eat_pwl_silu", "eat_encoder_core", "eat_attention_result_bank", "eat_encoder_lane_bank",
+    "eat_mean_pool", "eat_constant_loader",
 )
 
 
