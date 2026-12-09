@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "frames_including_reset_and_errors": 32,
+  "source_sha256": {
+    "rtl/pkg/eat_config_pkg.vhd": "8df961f67f594309a39a6c5af19ff2701108043eed2e056026aabae04b8c0922",
+    "rtl/pkg/eat_types_pkg.vhd": "29860e9057d8612c3b489de35daf2677c1d33cb889dbfe5403d86aefc08cb7db",
+    "rtl/pkg/eat_math_pkg.vhd": "9fa7ae9a6a87fa330ff614fcfdeac2e70d4f785363a066c3d99cd42810d19418",
+    "rtl/host/eat_dma_descriptor_engine.vhd": "9ac1b60dc69c41b9dd7d78c26af25e2ed2f01757ede705d7be0e0d7ee1c85faa",
+    "rtl/host/eat_axi_stream_input.vhd": "b9cc3c311fa9694965258ac6cc9d29caad882f248c98181ab621322bbdd0071f"
+  },
+  "limits": "Ingress/descriptor protocol and byte ordering; PS DMA and board connections are external."
+}

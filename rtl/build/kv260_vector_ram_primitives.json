@@ -1,0 +1,35 @@
+{
+  "20261201T015038081676Z_eat_rmsnorm": {
+    "input": {
+      "RAM64M8": 24,
+      "RAM64M": 8
+    },
+    "result": {
+      "RAM64M8": 144,
+      "RAM64M": 48
+    },
+    "other": {}
+  },
+  "20261201T015613369649Z_eat_position_add": {
+    "input": {
+      "RAM64M8": 24,
+      "RAM64M": 8
+    },
+    "result": {
+      "RAM64M8": 144,
+      "RAM64M": 48
+    },
+    "other": {}
+  },
+  "20261201T020036401591Z_eat_pwl_silu": {
+    "input": {
+      "RAM64M8": 24,
+      "RAM64M": 8
+    },
+    "result": {
+      "RAM64M8": 144,
+      "RAM64M": 48
+    },
+    "other": {}
+  }
+}

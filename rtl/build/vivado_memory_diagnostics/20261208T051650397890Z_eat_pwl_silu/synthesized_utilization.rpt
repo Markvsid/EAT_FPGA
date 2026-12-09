@@ -1,0 +1,30 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Mon Dec  7 23:20:33 2026
+| Host         : DESKTOP-I7HDINI running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/Mason/EAT_FPGA/rtl/build/vivado_memory_diagnostics/20261208T051650397890Z_eat_pwl_silu/synthesized_utilization.rpt
+| Design       : eat_pwl_silu
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|     Instance     |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| eat_pwl_silu     |             (top) |       3562 |       1994 |    1568 |    0 | 292 |      0 |      0 |    0 |         20 |
+|   (eat_pwl_silu) |             (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |    0 |          0 |
+|   unit           | eat_vector_engine |       3562 |       1994 |    1568 |    0 | 292 |      0 |      0 |    0 |         20 |
++------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+
+

@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "har_quality_seed17",
+      "model": "har_quality_seed17",
+      "input_pattern": "golden",
+      "input_sha256": "78d292eaea1a51889c653b159ff77eb68b24c6da65b282bb94176b94d9774e59",
+      "status": "passed",
+      "identity": "e9209304ddf85124820ebf888fe4a8b170d1f27d559d1c853ca18e554ef243c4",
+      "exact_logits": 6,
+      "cycles_simulated": 12535588,
+      "diagnostic_counters": {
+        "bubble": 8963716,
+        "memory_wait": 9773,
+        "nonlinear_wait": 3273994
+      },
+      "active_mac_products": 17974016,
+      "boundary_saturations": 0,
+      "vectors_sha256": "f881044327fb1166eb93dfa2f9279e30735f88ed6dd43cebed278c2ad5753067"
+    },
+    {
+      "case": "har_energy_saver_seed17",
+      "model": "har_energy_saver_seed17",
+      "input_pattern": "golden",
+      "input_sha256": "78d292eaea1a51889c653b159ff77eb68b24c6da65b282bb94176b94d9774e59",
+      "status": "passed",
+      "identity": "6eda178339b5efcb48791bca13a8f944c1f6e8417d2d7235bf15ea147d1dd884",
+      "exact_logits": 6,
+      "cycles_simulated": 5269240,
+      "diagnostic_counters": {
+        "bubble": 3839235,
+        "memory_wait": 6425,
+        "nonlinear_wait": 1249263
+      },
+      "active_mac_products": 7332608,
+      "boundary_saturations": 0,
+      "vectors_sha256": "e5a035d9e0eba63eebf78a525c15924ac7090d5b3d0735589d55cb8f09e57037"
+    },
+    {
+      "case": "speech_energy_saver_seed17_checkerboard",
+      "model": "speech_energy_saver_seed17",
+      "input_pattern": "checkerboard",
+      "input_sha256": "6cf2de8a44ae9352071ce014f4d3f2e21273e9be39c8ac6f883ec2a7db35c885",
+      "status": "passed",
+      "identity": "9916cc08fbc64c46e055ff1951a8a6b1476745bccebaaf8f725b0e3466abc844",
+      "exact_logits": 35,
+      "cycles_simulated": 5371915,
+      "diagnostic_counters": {
+        "bubble": 3937970,
+        "memory_wait": 6744,
+        "nonlinear_wait": 1249276
+      },
+      "active_mac_products": 7516544,
+      "boundary_saturations": 320,
+      "vectors_sha256": null
+    }
+  ],
+  "source_sha256": {
+    "rtl/memory/eat_attention_result_bank.vhd": "40333b783714e3f9d24ae62df4737c732ede0775a66b43b1d36d382d6f38ec7f",
+    "rtl/top/eat_encoder_core.vhd": "7b274b489eef64ee34e794c0fc063df8eb053bb193256d785a4b6537b0d762f7",
+    "rtl/memory/eat_encoder_lane_bank.vhd": "443e0c035bd80a3fab86111f6f8e3d2849ca1f9415a691bc7c72559c95f848de",
+    "rtl/control/eat_encoder_sequencer.vhd": "77d996690718869aeba620c786445ed007f59ecbc6ef65e690fc695bb3f5b19c",
+    "rtl/tokens/eat_group_scorer.vhd": "5335858ecb7e8599869a0276e034375be777ddb0fc063c6090a6b4bc1c4b3365",
+    "rtl/tokens/eat_group_selector.vhd": "4496ec4774a906ba65d0be861b9813ac696dab028c5b2a8ac5feceef1cdf7eda",
+    "rtl/tensor/eat_mac_array.vhd": "5bd8e42925722cff8d9baf871672caa571efe336c99dda0a87dc1bef37bc1ee5",
+    "rtl/vector/eat_mean_pool.vhd": "a84f968906bde4dcc487b9451d13fcc2085e83c38bf79ed1fce73e464718b630",
+    "rtl/vector/eat_position_add.vhd": "c106c8c421ae580935cdec0cf932a801c8ca4beef2a6e0243d1c5953ccc3077f",
+    "rtl/arithmetic/eat_pwl_silu.vhd": "9c594343874dfb79e724a530c4f05349b3c3c5b3870ac151b2724e3017345eb4",
+    "rtl/vector/eat_residual_add.vhd": "d00b1dab1dc5b294541605c7c3781c49d4d047268e26f343557e8300d7955341",
+    "rtl/vector/eat_rmsnorm.vhd": "0356cf1864da4a5f93975ca4d277d6a96f6ab703697abafa18bbbb936b44aa46",
+    "rtl/arithmetic/eat_round_divide.vhd": "b4409c67321e615b32bff4a65e606a5c388bf500a6f73dcf251576e383ed8fde",
+    "rtl/attention/eat_streaming_attention_engine.vhd": "d478f6eb9f9047d84559dfbb0c8ba80a52034e69f34077f1617370e35953b2f5",
+    "rtl/tensor/eat_tensor_engine.vhd": "816367cabcf5955eef7c0468de2cfef413017b4c8bacbf9f32684d19db4e9948",
+    "rtl/tokens/eat_token_compactor.vhd": "95d10ef2b3d379ce8895aa6e91b6f67e980cee8fe0352868452811a02e5063eb",
+    "rtl/vector/eat_vector_engine.vhd": "3eb444849ec4deb260459bc1ccaa5b8dd473414418b250605c59e282abd25c07",
+    "rtl/pkg/eat_config_pkg.vhd": "8df961f67f594309a39a6c5af19ff2701108043eed2e056026aabae04b8c0922",
+    "rtl/pkg/eat_types_pkg.vhd": "29860e9057d8612c3b489de35daf2677c1d33cb889dbfe5403d86aefc08cb7db",
+    "rtl/pkg/eat_math_pkg.vhd": "9fa7ae9a6a87fa330ff614fcfdeac2e70d4f785363a066c3d99cd42810d19418",
+    "rtl/pkg/eat_image_pkg.vhd": "144574fac09cff641cf499c975905c44dce269107b6e2b77cd61c402d56b1a80"
+  },
+  "limits": "Full model for the listed saved examples with simulated parameter/input services; not full dataset, physical memory, Vivado timing or board equivalence."
+}

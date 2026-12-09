@@ -1,0 +1,368 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Nov 30 11:11:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {C:\Users\Mason\EAT_FPGA\rtl\build\vivado_wrapper\20261130T171117856538Z_synth\synthesize.tcl} -notrace
+read_vhdl: Time (s): cpu = 00:00:02 ; elapsed = 00:00:08 . Memory (MB): peak = 530.164 ; gain = 0.035
+Command: synth_design -mode out_of_context -top eat_platform_wrapper -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 16740
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:15 ; elapsed = 00:00:20 . Memory (MB): peak = 1825.461 ; gain = 210.656
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'eat_platform_wrapper' [C:/Users/Mason/EAT_FPGA/rtl/platform/eat_platform_wrapper.vhd:49]
+INFO: [Synth 8-638] synthesizing module 'eat_reset_sync' [C:/Users/Mason/EAT_FPGA/rtl/common/eat_reset_sync.vhd:21]
+INFO: [Synth 8-256] done synthesizing module 'eat_reset_sync' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/common/eat_reset_sync.vhd:21]
+INFO: [Synth 8-638] synthesizing module 'eat_fpga_top' [C:/Users/Mason/EAT_FPGA/rtl/top/eat_fpga_top.vhd:51]
+	Parameter G_RESIDENT_BANKS bound to: 3 - type: integer 
+	Parameter G_WORDS_PER_BANK bound to: 90112 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'eat_axi_ctrl_regs' [C:/Users/Mason/EAT_FPGA/rtl/host/eat_axi_ctrl_regs.vhd:58]
+INFO: [Synth 8-256] done synthesizing module 'eat_axi_ctrl_regs' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/host/eat_axi_ctrl_regs.vhd:58]
+INFO: [Synth 8-638] synthesizing module 'eat_mode_controller' [C:/Users/Mason/EAT_FPGA/rtl/control/eat_mode_controller.vhd:30]
+INFO: [Synth 8-256] done synthesizing module 'eat_mode_controller' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/control/eat_mode_controller.vhd:30]
+INFO: [Synth 8-638] synthesizing module 'eat_encoder_core' [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:43]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+INFO: [Synth 8-638] synthesizing module 'eat_encoder_sequencer' [C:/Users/Mason/EAT_FPGA/rtl/control/eat_encoder_sequencer.vhd:45]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+INFO: [Synth 8-256] done synthesizing module 'eat_encoder_sequencer' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/control/eat_encoder_sequencer.vhd:45]
+INFO: [Synth 8-638] synthesizing module 'eat_tensor_engine' [C:/Users/Mason/EAT_FPGA/rtl/tensor/eat_tensor_engine.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'eat_mac_array' [C:/Users/Mason/EAT_FPGA/rtl/tensor/eat_mac_array.vhd:33]
+INFO: [Synth 8-256] done synthesizing module 'eat_mac_array' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/tensor/eat_mac_array.vhd:33]
+INFO: [Synth 8-256] done synthesizing module 'eat_tensor_engine' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/tensor/eat_tensor_engine.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'eat_streaming_attention_engine' [C:/Users/Mason/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'eat_round_divide' [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_round_divide.vhd:29]
+INFO: [Synth 8-256] done synthesizing module 'eat_round_divide' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_round_divide.vhd:29]
+INFO: [Synth 8-256] done synthesizing module 'eat_streaming_attention_engine' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'eat_rmsnorm' [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_rmsnorm.vhd:45]
+INFO: [Synth 8-638] synthesizing module 'eat_vector_engine' [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:40]
+	Parameter G_OPERATION bound to: rmsnorm - type: string 
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:128]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:129]
+INFO: [Synth 8-256] done synthesizing module 'eat_vector_engine' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'eat_rmsnorm' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_rmsnorm.vhd:45]
+INFO: [Synth 8-638] synthesizing module 'eat_position_add' [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_position_add.vhd:39]
+INFO: [Synth 8-638] synthesizing module 'eat_vector_engine__parameterized0' [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:40]
+	Parameter G_OPERATION bound to: position - type: string 
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:128]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:129]
+INFO: [Synth 8-256] done synthesizing module 'eat_vector_engine__parameterized0' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'eat_position_add' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_position_add.vhd:39]
+INFO: [Synth 8-638] synthesizing module 'eat_pwl_silu' [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_pwl_silu.vhd:39]
+INFO: [Synth 8-638] synthesizing module 'eat_vector_engine__parameterized1' [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:40]
+	Parameter G_OPERATION bound to: pwl - type: string 
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:128]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:129]
+INFO: [Synth 8-256] done synthesizing module 'eat_vector_engine__parameterized1' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:40]
+INFO: [Synth 8-256] done synthesizing module 'eat_pwl_silu' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_pwl_silu.vhd:39]
+INFO: [Synth 8-638] synthesizing module 'eat_residual_add' [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_residual_add.vhd:36]
+INFO: [Synth 8-256] done synthesizing module 'eat_residual_add' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_residual_add.vhd:36]
+INFO: [Synth 8-638] synthesizing module 'eat_mean_pool' [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_mean_pool.vhd:32]
+INFO: [Synth 8-256] done synthesizing module 'eat_mean_pool' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_mean_pool.vhd:32]
+INFO: [Synth 8-638] synthesizing module 'eat_group_scorer' [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_group_scorer.vhd:47]
+INFO: [Synth 8-256] done synthesizing module 'eat_group_scorer' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_group_scorer.vhd:47]
+INFO: [Synth 8-638] synthesizing module 'eat_group_selector' [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_group_selector.vhd:34]
+INFO: [Synth 8-256] done synthesizing module 'eat_group_selector' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_group_selector.vhd:34]
+INFO: [Synth 8-638] synthesizing module 'eat_token_compactor' [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:42]
+INFO: [Synth 8-256] done synthesizing module 'eat_token_compactor' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:42]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Mason/EAT_FPGA/rtl/pkg/eat_image_pkg.vhd:59]
+INFO: [Common 17-14] Message 'Synth 8-7193' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-256] done synthesizing module 'eat_encoder_core' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'eat_axi_stream_output' [C:/Users/Mason/EAT_FPGA/rtl/host/eat_axi_stream_output.vhd:30]
+INFO: [Synth 8-256] done synthesizing module 'eat_axi_stream_output' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/host/eat_axi_stream_output.vhd:30]
+INFO: [Synth 8-638] synthesizing module 'eat_performance_counters' [C:/Users/Mason/EAT_FPGA/rtl/control/eat_performance_counters.vhd:30]
+INFO: [Synth 8-256] done synthesizing module 'eat_performance_counters' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/control/eat_performance_counters.vhd:30]
+INFO: [Synth 8-638] synthesizing module 'eat_dma_descriptor_engine' [C:/Users/Mason/EAT_FPGA/rtl/host/eat_dma_descriptor_engine.vhd:31]
+INFO: [Synth 8-256] done synthesizing module 'eat_dma_descriptor_engine' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/host/eat_dma_descriptor_engine.vhd:31]
+INFO: [Synth 8-638] synthesizing module 'eat_axi_stream_input' [C:/Users/Mason/EAT_FPGA/rtl/host/eat_axi_stream_input.vhd:43]
+INFO: [Synth 8-256] done synthesizing module 'eat_axi_stream_input' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/host/eat_axi_stream_input.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'eat_constant_loader' [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_constant_loader.vhd:46]
+INFO: [Synth 8-256] done synthesizing module 'eat_constant_loader' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_constant_loader.vhd:46]
+INFO: [Synth 8-638] synthesizing module 'eat_parameter_store' [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_parameter_store.vhd:33]
+INFO: [Synth 8-256] done synthesizing module 'eat_parameter_store' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_parameter_store.vhd:33]
+INFO: [Synth 8-638] synthesizing module 'eat_memory_arbiter' [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_memory_arbiter.vhd:33]
+	Parameter G_CLIENTS bound to: 2 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'eat_memory_arbiter' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_memory_arbiter.vhd:33]
+INFO: [Synth 8-638] synthesizing module 'eat_model_memory' [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_model_memory.vhd:17]
+	Parameter G_BANKS bound to: 3 - type: integer 
+	Parameter G_WORDS_PER_BANK bound to: 90112 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'eat_model_memory' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_model_memory.vhd:17]
+INFO: [Synth 8-638] synthesizing module 'eat_input_buffer' [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_input_buffer.vhd:27]
+	Parameter G_WORDS bound to: 320 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'eat_input_buffer' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/memory/eat_input_buffer.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'eat_fpga_top' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/top/eat_fpga_top.vhd:51]
+INFO: [Synth 8-256] done synthesizing module 'eat_platform_wrapper' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/platform/eat_platform_wrapper.vhd:49]
+WARNING: [Synth 8-6014] Unused sequential element counter_id_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/host/eat_axi_ctrl_regs.vhd:97]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[destination_addr] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tensor/eat_tensor_engine.vhd:115]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[layer] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tensor/eat_tensor_engine.vhd:115]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[operation] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tensor/eat_tensor_engine.vhd:115]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[destination_addr] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:172]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[layer] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/attention/eat_streaming_attention_engine.vhd:172]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[layer] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:89]
+WARNING: [Synth 8-6014] Unused sequential element variance_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:125]
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM 'values_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:166]
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-13159] Potential Runtime issue for RAM 'values_reg' since this is dissolved into (9216) registers bits. Consider modifying RTL as per supported RAM templates
+WARNING: [Synth 8-3848] Net first_knot in module/entity eat_vector_engine does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:52]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[layer] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:89]
+WARNING: [Synth 8-6014] Unused sequential element variance_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:125]
+WARNING: [Synth 8-6014] Unused sequential element power_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:127]
+WARNING: [Synth 8-6014] Unused sequential element coefficient_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:143]
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM 'values_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:173]
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-13159] Potential Runtime issue for RAM 'values_reg' since this is dissolved into (9216) registers bits. Consider modifying RTL as per supported RAM templates
+WARNING: [Synth 8-3848] Net divide_zero in module/entity eat_vector_engine__parameterized0 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net divide_overflow in module/entity eat_vector_engine__parameterized0 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net divide_valid in module/entity eat_vector_engine__parameterized0 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net divide_ready in module/entity eat_vector_engine__parameterized0 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net first_knot in module/entity eat_vector_engine__parameterized0 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:52]
+WARNING: [Synth 8-3848] Net divide_result in module/entity eat_vector_engine__parameterized0 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:55]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[gamma_addr] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:89]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[layer] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:89]
+WARNING: [Synth 8-6014] Unused sequential element variance_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:125]
+WARNING: [Synth 8-6014] Unused sequential element power_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:127]
+WARNING: [Synth 8-6014] Unused sequential element coefficient_reg was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:143]
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:109]
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: Invalid write to RAM. 
+	5: Unable to determine number of words or word size in RAM. 
+	6: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM 'values_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:153]
+Reason is one or more of the following :
+	1: RAM has multiple writes via different ports in same process. If RAM inferencing intended, write to one port per process. 
+	2: Invalid write to RAM. 
+	3: Invalid write to RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-13159] Potential Runtime issue for RAM 'values_reg' since this is dissolved into (9216) registers bits. Consider modifying RTL as per supported RAM templates
+WARNING: [Synth 8-3848] Net divide_zero in module/entity eat_vector_engine__parameterized1 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net divide_overflow in module/entity eat_vector_engine__parameterized1 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net divide_valid in module/entity eat_vector_engine__parameterized1 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net divide_ready in module/entity eat_vector_engine__parameterized1 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:54]
+WARNING: [Synth 8-3848] Net divide_result in module/entity eat_vector_engine__parameterized1 does not have driver. [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_vector_engine.vhd:55]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[gamma_addr] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_residual_add.vhd:60]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[layer] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_residual_add.vhd:60]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[gamma_addr] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_mean_pool.vhd:68]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[layer] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/vector/eat_mean_pool.vhd:68]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[keep_groups] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_group_scorer.vhd:59]
+WARNING: [Synth 8-6014] Unused sequential element command_reg[use_rts] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_group_scorer.vhd:59]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][inference_id] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][mode] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][workload] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][model_bank] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-6014] Unused sequential element request_reg[mode] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:635]
+WARNING: [Synth 8-6014] Unused sequential element request_reg[workload] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:635]
+WARNING: [Synth 8-6014] Unused sequential element request_reg[inference_id] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:635]
+WARNING: [Synth 8-4767] Trying to implement RAM 'score_values_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:610]
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:610]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM 'logit_values_reg' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+Reason is one or more of the following :
+	1: Invalid write to RAM. 
+	2: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 
+WARNING: [Synth 8-4767] Trying to implement RAM ' ' in registers. Block RAM or DRAM implementation is not possible; see log for reasons. [C:/Users/Mason/EAT_FPGA/rtl/top/eat_encoder_core.vhd:611]
+	1: Invalid write to RAM. 
+	2: Invalid write to RAM. 
+	3: Unable to determine number of words or word size in RAM. 
+	4: No valid clock found for write to RAM. 

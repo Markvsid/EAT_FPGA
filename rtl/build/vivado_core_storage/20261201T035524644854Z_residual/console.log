@@ -1,0 +1,170 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Nov 30 21:55:26 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {C:\Users\Mason\EAT_FPGA\rtl\build\vivado_core_storage\20261201T035524644854Z_residual\synthesize.tcl} -notrace
+read_vhdl: Time (s): cpu = 00:00:22 ; elapsed = 00:00:16 . Memory (MB): peak = 532.277 ; gain = 221.410
+Command: synth_design -mode out_of_context -top eat_storage_residual -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 38900
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1824.680 ; gain = 209.945
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'eat_storage_residual' [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T035524644854Z_residual/eat_storage_residual.vhd:37]
+INFO: [Synth 8-256] done synthesizing module 'eat_storage_residual' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T035524644854Z_residual/eat_storage_residual.vhd:37]
+WARNING: [Synth 8-7129] Port c_data[last] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][31] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][30] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][29] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][28] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][27] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][26] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][25] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][24] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][23] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][22] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][21] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][20] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][19] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][18] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][17] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][16] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][15] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][14] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][13] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][12] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][11] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][10] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][9] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][8] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][7] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][6] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][5] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][4] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][3] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][2] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][1] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][inference_id][0] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][mode][1] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][mode][0] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][workload] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][model_bank][3] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][model_bank][2] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][model_bank][1] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port c_data[ctx][model_bank][0] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[last] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][31] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][30] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][29] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][28] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][27] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][26] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][25] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][24] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][23] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][22] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][21] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][20] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][19] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][18] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][17] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][16] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][15] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][14] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][13] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][12] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][11] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][10] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][9] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][8] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][7] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][6] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][5] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][4] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][3] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][2] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][1] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][inference_id][0] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][mode][1] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][mode][0] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][workload] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][model_bank][3] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][model_bank][2] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][model_bank][1] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port p_data[ctx][model_bank][0] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[last] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][31] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][30] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][29] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][28] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][27] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][26] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][25] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][24] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][23] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][22] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][21] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][20] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][19] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][18] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][17] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][16] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][15] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][14] in module eat_storage_residual is either unconnected or has no load
+WARNING: [Synth 8-7129] Port r_data[ctx][inference_id][13] in module eat_storage_residual is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:02:33 ; elapsed = 00:02:45 . Memory (MB): peak = 5759.719 ; gain = 4144.984
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:49 ; elapsed = 00:03:03 . Memory (MB): peak = 5759.719 ; gain = 4144.984
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:02:49 ; elapsed = 00:03:03 . Memory (MB): peak = 5759.719 ; gain = 4144.984
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 5759.719 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T035524644854Z_residual/clock.xdc]
+create_clock: Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 6359.969 ; gain = 0.023
+Finished Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T035524644854Z_residual/clock.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.424 . Memory (MB): peak = 6359.969 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+write_xdc: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 6362.008 ; gain = 2.039
+Constraint Validation Runtime : Time (s): cpu = 00:00:11 ; elapsed = 00:00:10 . Memory (MB): peak = 6362.008 ; gain = 2.039
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:08:24 ; elapsed = 00:08:13 . Memory (MB): peak = 6362.008 ; gain = 4747.273
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:08:24 ; elapsed = 00:08:13 . Memory (MB): peak = 6362.008 ; gain = 4747.273
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:08:24 ; elapsed = 00:08:13 . Memory (MB): peak = 6362.008 ; gain = 4747.273
+---------------------------------------------------------------------------------

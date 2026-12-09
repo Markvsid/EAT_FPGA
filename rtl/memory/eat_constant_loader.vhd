@@ -54,7 +54,15 @@ architecture rtl of eat_constant_loader is
   signal contexts : contexts_t := (others=>C_CONTEXT_IDLE);
   signal expected,progress : bank_counts_t := (others=>(others=>0));
   signal valid_banks,profile_ready : std_logic_vector(C_MODEL_BANKS-1 downto 0) := (others=>'0');
-  signal profile : profile_t := (others=>(others=>'0'));
+  -- The profile is checked word by word by eat_profile_checker, one cycle
+  -- after each word is accepted, with the rules of eat_image_pkg.valid_profile.
+  signal check_pending : boolean := false;
+  signal check_index : natural range 0 to C_IMAGE_PROFILE_WORDS-1 := 0;
+  signal check_value : signed(63 downto 0) := (others=>'0');
+  signal checker_start : std_logic := '0';
+  signal profile_ok : boolean;
+  signal profile_workload,profile_mode : natural range 0 to 2**30;
+  signal profile_counts : profile_counts_t;
   signal command : transfer_cmd_t := C_TRANSFER_CMD_IDLE;
   signal transfer_identity : identity_t := (others=>'0');
   signal index : natural range 0 to C_IMAGE_BANK_WORDS-1 := 0;
@@ -68,6 +76,10 @@ begin
   mem_req_valid_o<=flag(phase=WRITE_REQ) and not rst_i;mem_rsp_ready_o<=flag(phase=WRITE_RSP) and not rst_i;
   bank_valid_o<=valid_banks;
   loaded_identity_o<=identities(to_integer(identity_bank_i)) when to_integer(identity_bank_i)<C_MODEL_BANKS else (others=>'0');
+  checker:entity work.eat_profile_checker(rtl) port map(
+    clk_i=>clk_i,rst_i=>rst_i,start_i=>checker_start,word_valid_i=>flag(check_pending),
+    word_index_i=>check_index,word_i=>check_value,identity_i=>transfer_identity,
+    ok_o=>profile_ok,workload_o=>profile_workload,mode_o=>profile_mode,counts_o=>profile_counts);
   process(all)
     variable request:mem_req_t;variable offset:mem_addr_t;
   begin
@@ -85,7 +97,9 @@ begin
       if rst_i='1' then
         phase<=IDLE;status_o<=C_STATUS_IDLE;valid_banks<=(others=>'0');profile_ready<=(others=>'0');
         expected<=(others=>(others=>0));progress<=(others=>(others=>0));identities<=(others=>(others=>'0'));
+        check_pending<=false;checker_start<='0';
       else
+        check_pending<=false;checker_start<='0';
         case phase is
           when IDLE =>
             if cmd_valid_i='1' then
@@ -98,7 +112,7 @@ begin
                 if cmd_i.constant_kind=CONST_PROFILE then
                   profile_ready(bank)<='0';expected(bank)<=(others=>0);progress(bank)<=(others=>0);identities(bank)<=identity_i;contexts(bank)<=cmd_i.ctx;
                   if offset/=0 or count/=C_IMAGE_PROFILE_WORDS then status_o<=('0','1','1',ERR_LOAD_RANGE,cmd_i.ctx);phase<=DONE;
-                  else profile<=(others=>(others=>'0'));phase<=ACCEPT_WORD;end if;
+                  else checker_start<='1';phase<=ACCEPT_WORD;end if;
                 elsif profile_ready(bank)='0' or identity_i/=identities(bank) or cmd_i.ctx.mode/=contexts(bank).mode or cmd_i.ctx.workload/=contexts(bank).workload then
                   status_o<=('0','1','1',ERR_IDENTITY,cmd_i.ctx);profile_ready(bank)<='0';phase<=DONE;
                 elsif offset/=progress(bank)(cmd_i.constant_kind) or offset+count>expected(bank)(cmd_i.constant_kind) then
@@ -124,7 +138,7 @@ begin
               status_o<=('0','1','1',ERR_LOAD_RANGE,command.ctx);profile_ready(bank)<='0';phase<=DONE;
             else
               write_data<=s_data_i;
-              if command.constant_kind=CONST_PROFILE then profile(index)<=signed(s_data_i);end if;
+              if command.constant_kind=CONST_PROFILE then check_pending<=true;check_index<=index;check_value<=signed(s_data_i);end if;
               phase<=WRITE_REQ;
             end if;
           end if;
@@ -134,12 +148,12 @@ begin
             if mem_rsp_i.error='1' or mem_rsp_i.tag/=0 then status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);profile_ready(bank)<='0';phase<=DONE;
             elsif index+1=words then
               if command.constant_kind=CONST_PROFILE then
-                if not valid_profile(profile,transfer_identity) or number(profile,3)/=workload_t'pos(command.ctx.workload) or number(profile,4)/=mode_t'pos(command.ctx.mode) then
+                if not profile_ok or profile_workload/=workload_t'pos(command.ctx.workload) or profile_mode/=mode_t'pos(command.ctx.mode) then
                   status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);profile_ready(bank)<='0';
                 else
                   for kind in constant_kind_t loop
                     if kind=CONST_PROFILE then expected(bank)(kind)<=C_IMAGE_PROFILE_WORDS;progress(bank)(kind)<=C_IMAGE_PROFILE_WORDS;
-                    else expected(bank)(kind)<=number(profile,16+constant_kind_t'pos(kind));end if;
+                    else expected(bank)(kind)<=profile_counts(constant_kind_t'pos(kind));end if;
                   end loop;
                   profile_ready(bank)<='1';status_o<=('0','1','0',ERR_NONE,command.ctx);
                 end if;

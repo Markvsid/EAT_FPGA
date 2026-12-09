@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "seed": 4255,
+  "axi_transactions": 83,
+  "source_sha256": {
+    "rtl/pkg/eat_config_pkg.vhd": "8df961f67f594309a39a6c5af19ff2701108043eed2e056026aabae04b8c0922",
+    "rtl/pkg/eat_types_pkg.vhd": "29860e9057d8612c3b489de35daf2677c1d33cb889dbfe5403d86aefc08cb7db",
+    "rtl/pkg/eat_math_pkg.vhd": "9fa7ae9a6a87fa330ff614fcfdeac2e70d4f785363a066c3d99cd42810d19418",
+    "rtl/pkg/eat_registers_pkg.vhd": "f0bbd8ffc675f929453407143056530297a40ca45d884de9e307e0970315f104",
+    "rtl/host/eat_axi_ctrl_regs.vhd": "86b9daa93470c04b91d5a4017ae113a7889f135f687acc1ab66855f019fa7b56"
+  },
+  "limits": "AXI-Lite front end with controlled downstream services; top integration is tested separately."
+}

@@ -1,0 +1,62 @@
+﻿KV260 memory architecture audit | November 30, 2026 (Central)
+Source locations refer to the pre-diagnostic RTL. Capacities are configured word counts, excluding metadata and wire-level padding. None of the listed data arrays are bulk cleared or initialized. Protocol reset clears control/response state. Contents are populated before use.
+
+Store | Organization | Bits | Access schedule / source
+Resident model | 3 x 90,112 x 64 | 17,301,504 | One accepted request reads or byte-writes, never both on that edge. Registered response holds under backpressure. Reset clears region lengths and response state, leaving RAM contents resident. Profile/count validation gates access and bank boundaries. rtl/memory/eat_model_memory.vhd:18-61.
+Ingress | 320 x 64 | 20,480 | One accepted read or byte-write per edge, registered response. Reset flushes response only. rtl/memory/eat_input_buffer.vhd:28-55.
+Encoder raw | 8 x 320 x 24 | 61,440 | Eight lane writes on accepted RAW_RSP, then one addressed lane read during embedding. rtl/top/eat_encoder_core.vhd:52,512,655.
+Encoder x | 8 x 512 x 24 | 98,304 | Eight lane writes at embedding, position, residual and compaction outputs. Eight lane reads feed vector/residual/gate, one addressed lane feeds tensor scorer. Some in-place stages overlap reads of incoming rows with writes of completed output rows. rtl/top/eat_encoder_core.vhd:53,515,585,606,621,625,629.
+Encoder n | 8 x 512 x 24 | 98,304 | Eight lane writes from RMSNorm, scalar reads for tensor stages, eight lane reads for pooling. rtl/top/eat_encoder_core.vhd:53,517,584,619.
+Encoder y | 8 x 512 x 24 | 98,304 | Eight lane writes from projection/FFN2 and eight lane reads as residual second operand. The x and y readers can run in parallel. rtl/top/eat_encoder_core.vhd:53,592,608.
+Encoder attention output | 8 x 512 x 24 | 98,304 | Eight lane writes from attention, one addressed lane read for projection. rtl/top/eat_encoder_core.vhd:53,513,617.
+Encoder FFN | 8 x 1,024 x 24 | 196,608 | Eight lane writes from FFN1 or PWL, eight lane reads for PWL, scalar reads for FFN2. PWL can overlap prior output writeback with next input reads. rtl/top/eat_encoder_core.vhd:54,514,583,609,623.
+Encoder QKV | 8 x 1,536 x 24 | 294,912 | Eight lane writes from QKV tensor beats, then one addressed lane registered read before requantization/response. rtl/top/eat_encoder_core.vhd:55,530,607.
+Encoder pooled | 8 x 16 x 24 | 3,072 | Eight lane writes from mean pool then one addressed lane read for classifier. rtl/top/eat_encoder_core.vhd:56,516,627.
+Score capture | 32 x 24 | 768 | Scalar scorer projection value at one token address, then scalar async gate read. The current tensor-lane loop can present multiple syntactic writers to one address. rtl/top/eat_encoder_core.vhd:57,215,610.
+Score scratch | 32 x 24 | 768 | Separate acknowledged write and registered read channels, potentially concurrent in gate state. Compactor consumes scores after the scorer decision. rtl/top/eat_encoder_core.vhd:57,537,542.
+Logit capture | 35 x 24 | 840 | Classifier writes up to eight consecutive classes by keep mask. Eight async reads drive the held output beat after classifier completion. rtl/top/eat_encoder_core.vhd:58,171,611.
+Vector values (each RMSNorm, position, PWL) | 384 x 24 | 9,216 each | Up to eight aligned lane writes per collect edge and a scalar async compute read. Phases serialize collection and computation. rtl/vector/eat_vector_engine.vhd:44,103-117,153-186.
+Vector results (each specialization) | 384 x 24 | 9,216 each | Scalar indexed compute writes then eight aligned async reads for output. Phases serialize calculation and emission, protecting an output stall. rtl/vector/eat_vector_engine.vhd:44,76,153-192.
+
+Capacity versus ports
+- Encoder lane-banked data above totals 949,248 raw bits. Score/logit stores add 2,376 bits. Three vectors add 55,296 bits. These are source allocations, before mapping, sharing, duplication, or pruning, and exclude already-audited attention/token banks and other datapath storage.
+- Device capacities observed in Vivado are 144 RAMB36 equivalents (5,308,416 raw bits), 64 URAM288 (18,874,368 raw bits), and 57,600 memory-capable LUTs (3,686,400 bits at the ideal 64 bits/LUT). Port count, I/O register behavior, byte-enable granularity, legal modes, width/depth fragmentation, and other consumers reduce practical capacity.
+- The model store alone exceeds all BRAM and all distributed-memory raw capacity. It fits the raw URAM bit count, but a direct 72-bit-wide/4,096-deep stack for 270,336 words needs 66 URAMs. A capacity-preserving implementation therefore requires a different packing or mixed resources, plus an audit of the byte strobe and logical bank validation. This arithmetic is not a mapping result.
+- Matrix readers select one lane, stream readers address all eight lane banks, and x/FFN have in-place flow. A single flat single-port RAM cannot preserve those schedules. The shallow scratch/capture arrays should be evaluated by useful ports and LUT/FF cost, not raw bits alone.
+- Diagnostics use production entity tops with live data, metadata and ready/valid ports and unchanged default generics. A mapping claim requires a completed utilization and RAM report, not an elaboration message or omitted memory. All diagnostics use the 5 ns OOC clock.
+
+Completed mapping evidence | Vivado 2025.2, K26, 5 ns OOC
+Store                    Bits         Actual mapped memory                     Remaining issue
+Resident model           17,301,504   528 RAMB36 before; 60 URAM + 48 RAMB36 after   Post-synthesis setup WNS -4.612 ns
+Ingress                     20,480   1 RAMB36                                    Fits in isolation
+RMSNorm input + output       18,432   1,568 LUTRAM LUTs, 0 BRAM/URAM               Post-synthesis setup WNS -10.881 ns
+Position input + output      18,432   1,568 LUTRAM LUTs, 0 BRAM/URAM               Post-synthesis setup WNS -4.202 ns
+PWL input + output           18,432   1,568 LUTRAM LUTs, 0 BRAM/URAM               Post-synthesis setup WNS -3.956 ns
+Encoder activation/QKV      949,248   No completed mapping                        Both core probes stopped for physical memory
+Encoder score/logit scratch   2,376   No completed mapping                        Register-fallback warnings for score/logit capture
+
+Folders under rtl/build/vivado_memory_diagnostics
+- Original model: 20261130T180418483671Z_eat_model_memory
+- Ingress: 20261130T181259727944Z_eat_input_buffer
+- Mixed model: 20261201T013828297364Z_eat_model_memory
+- Banked vectors: 20261201T015038081676Z_eat_rmsnorm, 20261201T015613369649Z_eat_position_add, 20261201T020036401591Z_eat_pwl_silu
+- Core memory stops: 20261201T012016229526Z_eat_encoder_core and 20261201T020453342060Z_eat_encoder_core
+Completed folders include checkpoint, effective constraints, provenance and hashes, logs, device and hierarchical utilization, and mapped RAM and timing reports. The three baseline vector probes timed out without completed mapping. The revised vector probes used each actual specialization entity and retained eight input banks and the results store, with no constant tie-offs. The mapping report totals include both input and result storage. The core runs emitted warnings and memory traces only; preliminary warnings cannot account for the final mapping or prove the cause of host-memory exhaustion.
+
+Implementation changes
+- Resident storage split at physical word 245,760 into one byte-write UltraRAM array and a BRAM tail. Existing logical bank/prefix address calculation, hole checks, request acceptance, and response latency are retained. The resident and loader suite passed four full image cases plus 42 compact and 48 production-depth bank transactions, including partial writes and stalled reads across the split.
+- The vector input store uses eight explicit 48 x 24 lane banks with concurrent same-row writes and a selected asynchronous scalar feature read. Output buffering, bounds, math, reset, and latency are unchanged. All 30 existing vector regression cases passed.
+- Next prerequisite for another wrapper attempt is a completed mapping of the core activation/QKV and capture storage. Use port-faithful bank diagnostics that model x/FFN in-place read/write and the simultaneous residual reads. Check model and vector critical paths separately before a routed timing claim. There is no integrated fit or timing result.
+
+Final combined encoder verification
+HAR Quality: 12,535,588 cycles, 6 exact logits, 17,974,016 MACs, 0 saturation events.
+HAR Energy-Saver: 5,269,240 cycles, 6 exact logits, 7,332,608 MACs, 0 saturation events.
+Speech Energy-Saver checkerboard: 5,371,915 cycles, 35 exact logits, 7,516,544 MACs, 320 saturation events.
+All cycle counts match the pre-audit revision. Vector cases also matched prior cycles. Core and vector report hashes match current sources. Resident regression and synthesis provenance predate the unrelated vector edit, and the resident source hash still matches. The encoder testbench uses simulated model parameters; the separate resident suite covers real memory and loading.
+Core report: rtl/build/timing_combined_memory_audit/core_results.json.
+Vector report: rtl/build/memory_banked_vectors/vector_results.json.
+Resident report: rtl/build/memory_mixed_resident/resident_image_results.json.
+Current SHA-256:
+  eat_model_memory.vhd  dda59cd25c07fc5855a5abfc83775c895e6d61978e58f20e98182a26b53b7f1b
+  eat_vector_engine.vhd 3eb444849ec4deb260459bc1ccaa5b8dd473414418b250605c59e282abd25c07
+The encoder-core retry stopped on two below-threshold samples (minimum 671 MiB). No wrapper, routing, or board job was launched in this pass.

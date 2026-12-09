@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Mon Nov 30 00:11:05 2026
+| Host         : DESKTOP-I7HDINI running 64-bit major release  (build 9200)
+| Command      : report_ram_utilization -file C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261130T060613443864Z_eat_streaming_attention_engine/ram.rpt
+| Design       : eat_streaming_attention_engine
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+RAM Usage Information
+
+Table of Contents
+-----------------
+1. Summary
+
+1. Summary
+----------
+
++--------------------------+------------+-----------+-------+-----------+
+| Memory Type              | Total Used | Available | Util% | Inferred% |
++--------------------------+------------+-----------+-------+-----------+
+| URAM                     |          0 |        64 |  0.00 |      0.00 |
+| BlockRAM                 |          0 |       144 |  0.00 |      0.00 |
+| LUTMs as Distributed RAM |       2048 |     57600 |  3.56 |    100.00 |
+|  LUTMs as RAM64X1D       |        384 |           |       |    100.00 |
+|  LUTMs as RAM64M8        |       1536 |           |       |    100.00 |
+|  LUTMs as RAM32M16       |        128 |           |       |    100.00 |
++--------------------------+------------+-----------+-------+-----------+
+*  Each RAMB18 is calculated as 0.5 BlockRAM
+**  Tables 2, 3, 4 and 5 cover RAMs inferred by Vivado Synthesis using XPMs or RTL inference
+***  XRAMs are not reported for detailed tables
+
+

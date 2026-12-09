@@ -1,0 +1,74 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
+| Date         : Tue Dec  8 23:42:20 2026
+| Host         : [local machine]
+| Command      : report_utilization -hierarchical -file rtl/build/vivado_wrapper/20261209T053649156856Z_synth/synthesized_utilization.rpt
+| Design       : eat_platform_wrapper
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------------+-----------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|                Instance               |                  Module                 | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++---------------------------------------+-----------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| eat_platform_wrapper                  |                                   (top) |      77875 |      66979 |   10896 |    0 | 44194 |     65 |     48 |   60 |         95 |
+|   (eat_platform_wrapper)              |                                   (top) |         48 |         48 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|   peripheral                          |                            eat_fpga_top |      77814 |      66918 |   10896 |    0 | 44192 |     65 |     48 |   60 |         95 |
+|     (peripheral)                      |                            eat_fpga_top |          9 |          9 |       0 |    0 |   871 |      0 |      0 |    0 |          0 |
+|     counters                          |                eat_performance_counters |        673 |        673 |       0 |    0 |  1283 |      0 |      0 |    0 |          0 |
+|     descriptor                        |               eat_dma_descriptor_engine |        209 |        209 |       0 |    0 |   125 |      0 |      0 |    0 |          0 |
+|     encoder                           |                        eat_encoder_core |      65267 |      54371 |   10896 |    0 | 32369 |     16 |     48 |    0 |         94 |
+|       (encoder)                       |                        eat_encoder_core |      17234 |      17202 |      32 |    0 | 15195 |      0 |      0 |    0 |          4 |
+|       activation_banks[1].bank_memory | eat_encoder_lane_bank__parameterized1_1 |         76 |         76 |       0 |    0 |     0 |      0 |      8 |    0 |          0 |
+|       activation_banks[2].bank_memory | eat_encoder_lane_bank__parameterized1_2 |         51 |         51 |       0 |    0 |     3 |      0 |      8 |    0 |          0 |
+|       activation_banks[3].bank_memory |   eat_encoder_lane_bank__parameterized2 |        575 |        575 |       0 |    0 |     3 |      8 |      0 |    0 |          0 |
+|       qkv_storage                     |   eat_encoder_lane_bank__parameterized0 |        840 |        840 |       0 |    0 |     3 |      8 |      8 |    0 |          0 |
+|       raw_storage                     |                   eat_encoder_lane_bank |        421 |        421 |       0 |    0 |     3 |      0 |      8 |    0 |          0 |
+|       sequencer                       |                   eat_encoder_sequencer |       2531 |       2531 |       0 |    0 |    70 |      0 |      0 |    0 |          0 |
+|       unit_a                          |          eat_streaming_attention_engine |      11208 |       9160 |    2048 |    0 |  3803 |      0 |      0 |    0 |         41 |
+|         (unit_a)                      |          eat_streaming_attention_engine |      10577 |       8529 |    2048 |    0 |  3526 |      0 |      0 |    0 |         41 |
+|         divider                       |                      eat_round_divide_5 |        631 |        631 |       0 |    0 |   277 |      0 |      0 |    0 |          0 |
+|       unit_c                          |                     eat_token_compactor |       5318 |       3030 |    2288 |    0 |  1337 |      0 |      0 |    0 |         16 |
+|         (unit_c)                      |                     eat_token_compactor |       4659 |       2371 |    2288 |    0 |  1004 |      0 |      0 |    0 |         16 |
+|         divider                       |                      eat_round_divide_4 |        659 |        659 |       0 |    0 |   333 |      0 |      0 |    0 |          0 |
+|       unit_f                          |                            eat_pwl_silu |       2455 |        887 |    1568 |    0 |   259 |      0 |      0 |    0 |          1 |
+|         unit                          |       eat_vector_engine__parameterized1 |       2455 |        887 |    1568 |    0 |   259 |      0 |      0 |    0 |          1 |
+|       unit_g                          |                      eat_group_selector |        193 |        193 |       0 |    0 |   365 |      0 |      0 |    0 |          0 |
+|       unit_m                          |                           eat_mean_pool |       3566 |       1742 |    1824 |    0 |   393 |      0 |      0 |    0 |          0 |
+|         (unit_m)                      |                           eat_mean_pool |       2909 |       1085 |    1824 |    0 |   152 |      0 |      0 |    0 |          0 |
+|         divider                       |                      eat_round_divide_3 |        657 |        657 |       0 |    0 |   241 |      0 |      0 |    0 |          0 |
+|       unit_n                          |                             eat_rmsnorm |       4626 |       3058 |    1568 |    0 |  1422 |      0 |      0 |    0 |         28 |
+|         unit                          |                       eat_vector_engine |       4626 |       3058 |    1568 |    0 |  1422 |      0 |      0 |    0 |         28 |
+|           (unit)                      |                       eat_vector_engine |       4000 |       2432 |    1568 |    0 |  1151 |      0 |      0 |    0 |         28 |
+|           norm_divider.divider        |                        eat_round_divide |        626 |        626 |       0 |    0 |   271 |      0 |      0 |    0 |          0 |
+|       unit_p                          |                        eat_position_add |       2541 |        973 |    1568 |    0 |   218 |      0 |      0 |    0 |          0 |
+|         unit                          |       eat_vector_engine__parameterized0 |       2540 |        972 |    1568 |    0 |   218 |      0 |      0 |    0 |          0 |
+|       unit_r                          |                        eat_residual_add |        523 |        523 |       0 |    0 |   824 |      0 |      0 |    0 |          0 |
+|       unit_s                          |                        eat_group_scorer |       2093 |       2093 |       0 |    0 |   155 |      0 |      0 |    0 |          0 |
+|       unit_t                          |                       eat_tensor_engine |      11127 |      11127 |       0 |    0 |  8310 |      0 |      0 |    0 |          4 |
+|         (unit_t)                      |                       eat_tensor_engine |       4356 |       4356 |       0 |    0 |  3180 |      0 |      0 |    0 |          4 |
+|         mac                           |                           eat_mac_array |       6771 |       6771 |       0 |    0 |  5130 |      0 |      0 |    0 |          0 |
+|     ingress                           |                    eat_axi_stream_input |        401 |        401 |       0 |    0 |   235 |      0 |      0 |    0 |          0 |
+|     input_arbiter                     |                      eat_memory_arbiter |         33 |         33 |       0 |    0 |   115 |      0 |      0 |    0 |          0 |
+|     input_ram                         |                        eat_input_buffer |        153 |        153 |       0 |    0 |    18 |      1 |      0 |    0 |          0 |
+|     loader                            |                     eat_constant_loader |       5528 |       5528 |       0 |    0 |  5809 |      0 |      0 |    0 |          1 |
+|     mode_control                      |                     eat_mode_controller |        579 |        579 |       0 |    0 |     4 |      0 |      0 |    0 |          0 |
+|     model_arbiter                     |                    eat_memory_arbiter_0 |       1647 |       1647 |       0 |    0 |   170 |      0 |      0 |    0 |          0 |
+|     model_ram                         |                        eat_model_memory |        750 |        750 |       0 |    0 |  1112 |     48 |      0 |   60 |          0 |
+|     output_pack                       |                   eat_axi_stream_output |        142 |        142 |       0 |    0 |   209 |      0 |      0 |    0 |          0 |
+|     parameters                        |                     eat_parameter_store |        443 |        443 |       0 |    0 |   104 |      0 |      0 |    0 |          0 |
+|     registers                         |                       eat_axi_ctrl_regs |       1981 |       1981 |       0 |    0 |  1768 |      0 |      0 |    0 |          0 |
++---------------------------------------+-----------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+
+

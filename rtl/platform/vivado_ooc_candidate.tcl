@@ -44,6 +44,12 @@ set constraint_output [open [file join $output core_clock_effective.xdc] w]
 puts $constraint_output $effective_constraints
 close $constraint_output
 read_xdc [file join $output core_clock_effective.xdc]
+set synthesis_options {}
+if {[info exists ::env(EAT_VIVADO_SYNTH_DIRECTIVE)]} {
+  set directive $::env(EAT_VIVADO_SYNTH_DIRECTIVE)
+  if {$directive ni {default RuntimeOptimized}} {error "Unsupported synthesis directive"}
+  if {$directive ne "default"} {lappend synthesis_options -directive $directive}
+}
 set bank_options {}
 if {$top eq "eat_encoder_lane_bank" && [info exists ::env(EAT_VIVADO_BANK_WORDS)]} {
   set words $::env(EAT_VIVADO_BANK_WORDS)
@@ -53,7 +59,7 @@ if {$top eq "eat_encoder_lane_bank" && [info exists ::env(EAT_VIVADO_BANK_WORDS)
   }
   set bank_options [list -generic [list G_WORDS=$words G_WIDE_READ=$wide]]
 }
-synth_design -mode out_of_context -top $top -part $part {*}$bank_options
+synth_design -mode out_of_context -top $top -part $part {*}$synthesis_options {*}$bank_options
 write_checkpoint -force [file join $output synthesized.dcp]
 report_utilization -hierarchical -file [file join $output synthesized_utilization.rpt]
 report_timing_summary -file [file join $output synthesized_timing.rpt]

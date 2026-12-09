@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Dec  8 17:52:58 2026
+| Host         : DESKTOP-I7HDINI running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/Mason/EAT_FPGA/rtl/build/vivado_memory_diagnostics/20261208T234442969149Z_eat_rmsnorm/synthesized_utilization.rpt
+| Design       : eat_rmsnorm
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|         Instance         |       Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| eat_rmsnorm              |             (top) |       6912 |       5344 |    1568 |    0 | 872 |      0 |      0 |    0 |         60 |
+|   (eat_rmsnorm)          |             (top) |          0 |          0 |       0 |    0 |   0 |      0 |      0 |    0 |          0 |
+|   unit                   | eat_vector_engine |       6912 |       5344 |    1568 |    0 | 872 |      0 |      0 |    0 |         60 |
+|     (unit)               | eat_vector_engine |       5941 |       4373 |    1568 |    0 | 594 |      0 |      0 |    0 |         60 |
+|     norm_divider.divider |  eat_round_divide |        971 |        971 |       0 |    0 | 278 |      0 |      0 |    0 |          0 |
++--------------------------+-------------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+
+

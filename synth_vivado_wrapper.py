@@ -12,6 +12,7 @@ from route_vivado_block import digest, run_monitored, utc_now
 DIAGNOSTIC_TOPS = (
     "eat_model_memory", "eat_input_buffer", "eat_rmsnorm", "eat_position_add",
     "eat_pwl_silu", "eat_encoder_core", "eat_attention_result_bank", "eat_encoder_lane_bank",
+    "eat_mean_pool", "eat_constant_loader",
 )
 
 
@@ -21,6 +22,8 @@ def main():
     parser.add_argument("--diagnostic-top", choices=DIAGNOSTIC_TOPS)
     parser.add_argument("--bank-words", type=int)
     parser.add_argument("--bank-wide", action="store_true")
+    parser.add_argument("--synthesis-directive", choices=("default", "RuntimeOptimized"),
+                        default="default", help="Vivado synthesis strategy; the default preserves the baseline flow")
     args = parser.parse_args()
     root = Path.cwd().resolve()
     top = args.diagnostic_top or "eat_platform_wrapper"
@@ -51,7 +54,7 @@ def main():
     tcl.write_text(
         f'set argv [list {tcl_string(top)} {tcl_string(PART)} {tcl_string(sys.executable)}]\n'
         'set argc [llength $argv]\n'
-        'if {[version -short] ne "2025.2"} {error "Expected Vivado 2025.2"}\n'
+        'if {[version -short] ne "2025.2" && ![string match "2025.2.*" [version -short]]} {error "Expected Vivado 2025.2 or a 2025.2.x update"}\n'
         f'source {tcl_string(flow)}\n'
         'report_utilization -file [file join $output device_utilization.rpt]\n'
         'puts "EAT_WRAPPER_SYNTHESIS_COMMAND_COMPLETE"\n',
@@ -68,6 +71,7 @@ def main():
         "top": top,
         "part": PART,
         "requested_period_ns": 5.0,
+        "synthesis_directive": args.synthesis_directive,
         "source_sha256": hashes,
         "flow_input_sha256": flow_inputs,
         "synthesis_tcl_sha256": digest(tcl),
@@ -75,7 +79,8 @@ def main():
         "timeout_minutes": 20 if args.diagnostic_top else 60,
         "scope": "Default-generic RTL top OOC, no PS, AXI DMA IP, DDR/MIO or board constraints",
     }
-    env = dict(os.environ, EAT_VIVADO_OUTPUT_DIR=str(output), EAT_VIVADO_PERIOD_NS="5.0")
+    env = dict(os.environ, EAT_VIVADO_OUTPUT_DIR=str(output), EAT_VIVADO_PERIOD_NS="5.0",
+               EAT_VIVADO_SYNTH_DIRECTIVE=args.synthesis_directive)
     if args.bank_words:
         wide = str(args.bank_wide).lower()
         env.update(EAT_VIVADO_BANK_WORDS=str(args.bank_words), EAT_VIVADO_BANK_WIDE=wide)

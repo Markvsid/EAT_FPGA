@@ -210,7 +210,7 @@ def main():
     reads = "\n".join(f"read_vhdl -vhdl2008 {tcl_string(path)}"
                       for path in [*(root / package for package in PACKAGES), rtl])
     directive = "RuntimeOptimized" if args.runtime_optimized else "default"
-    tcl.write_text(f"""if {{[version -short] ne "2025.2"}} {{error "Expected Vivado 2025.2"}}
+    tcl.write_text(f"""if {{[version -short] ne "2025.2" && ![string match "2025.2.*" [version -short]]}} {{error "Expected Vivado 2025.2 or a 2025.2.x update"}}
 {reads}
 read_xdc {tcl_string(clock)}
 synth_design -mode out_of_context -top {top} -part {PART} -directive {directive}

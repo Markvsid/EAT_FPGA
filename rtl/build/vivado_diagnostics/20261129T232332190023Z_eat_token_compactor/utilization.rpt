@@ -1,0 +1,30 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 17:26:51 2026
+| Host         : DESKTOP-I7HDINI running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor/utilization.rpt
+| Design       : eat_token_compactor
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------+------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|         Instance        |      Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------+------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| eat_token_compactor     |            (top) |       5471 |       3183 |    2288 |    0 | 1342 |      0 |      0 |    0 |         16 |
+|   (eat_token_compactor) |            (top) |       4449 |       2161 |    2288 |    0 | 1006 |      0 |      0 |    0 |         16 |
+|   divider               | eat_round_divide |       1022 |       1022 |       0 |    0 |  336 |      0 |      0 |    0 |          0 |
++-------------------------+------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+

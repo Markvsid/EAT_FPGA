@@ -41,12 +41,18 @@ entity eat_encoder_core is
 end entity;
 
 architecture rtl of eat_encoder_core is
-  type phase_t is (IDLE,PROFILE_REQ,PROFILE_RSP,VALIDATE_PROFILE,RAW_REQ,RAW_RSP,START_SEQ,RUN,EMIT_STATS,SEND_LOGITS,WAIT_SEQ);
+  type phase_t is (IDLE,PROFILE_REQ,PROFILE_RSP,VALIDATE_WAIT,VALIDATE_PROFILE,RAW_REQ,RAW_RSP,START_SEQ,RUN,EMIT_STATS,SEND_LOGITS,WAIT_SEQ);
   signal phase : phase_t := IDLE;
   signal request : control_request_t := C_CONTROL_REQUEST_IDLE;
   signal ctx : context_t := C_CONTEXT_IDLE;
   signal profile_data : profile_t := (others=>(others=>'0'));
   signal profile_index : natural range 0 to C_IMAGE_PROFILE_WORDS-1 := 0;
+ -- Profile words are checked as they arrive (eat_profile_checker) instead of
+ -- evaluating valid_profile over the whole profile in one cycle.
+ signal check_valid,checker_start : std_logic := '0';
+ signal check_index : natural range 0 to C_IMAGE_PROFILE_WORDS-1 := 0;
+ signal check_value : signed(63 downto 0) := (others=>'0');
+ signal profile_ok : boolean;
   signal raw_word : natural range 0 to 319 := 0;
   type banked_t is array(natural range <>,natural range <>) of state_t;
   signal pool_mem : banked_t(0 to C_LANES-1,0 to 15);
@@ -241,7 +247,11 @@ begin
   begin
     beat:=C_STATE_BEAT_IDLE;beat.ctx:=ctx;beat.token:=score_token;beat.keep:=x"01";beat.data(0):=score_values(score_token);beat.last:=flag(score_token+1=tokens);scorer_input<=beat;
   end process;
-  sequencer:entity work.eat_encoder_sequencer(rtl) port map(
+  checker:entity work.eat_profile_checker(rtl) port map(
+  clk_i=>clk_i,rst_i=>rst_i,start_i=>checker_start,word_valid_i=>check_valid,
+  word_index_i=>check_index,word_i=>check_value,identity_i=>request.expected_identity,
+  ok_o=>profile_ok,workload_o=>open,mode_o=>open,counts_o=>open);
+ sequencer:entity work.eat_encoder_sequencer(rtl) port map(
     clk_i=>clk_i,
     rst_i=>unit_rst,
     start_valid_i=>flag(phase=START_SEQ),
@@ -758,22 +768,25 @@ begin
             when others => null;
           end case;
         end if;
+        check_valid<='0';checker_start<='0';
         case phase is
           when IDLE => if start_valid_i='1' then
             request<=request_i;ctx<=(request_i.inference_id,request_i.mode,request_i.workload,request_i.model_bank);status_o<=('1','0','0',ERR_NONE,(request_i.inference_id,request_i.mode,request_i.workload,request_i.model_bank));
             stat_index<=0;profile_index<=0;profile_data<=(others=>(others=>'0'));feed_a<='0';feed_b<='0';feed_scores<='0';reader_a_valid<='0';reader_b_valid<='0';mac_count<=(others=>'0');saturation_count<=(others=>'0');bubble_count<=(others=>'0');memory_wait_count<=(others=>'0');nonlinear_wait_count<=(others=>'0');
             if to_integer(request_i.model_bank)>=C_MODEL_BANKS then status_o.busy<='0';status_o.done<='1';status_o.error<='1';status_o.code<=ERR_IDENTITY;
-            else phase<=PROFILE_REQ;end if;
+            else checker_start<='1';phase<=PROFILE_REQ;end if;
           end if;
           when PROFILE_REQ => if param_req_ready_i='1' then phase<=PROFILE_RSP;end if;
           when PROFILE_RSP => if param_rsp_valid_i='1' then
             if param_rsp_i.error='1' or param_rsp_i.tag/=profile_index then status_o<=('0','1','1',ERR_PROTOCOL,ctx);phase<=IDLE;
             else profile_data(profile_index)<=signed(param_rsp_i.data);
-              if profile_index+1=C_IMAGE_PROFILE_WORDS then phase<=VALIDATE_PROFILE;else profile_index<=profile_index+1;phase<=PROFILE_REQ;end if;
+              check_valid<='1';check_index<=profile_index;check_value<=signed(param_rsp_i.data);
+              if profile_index+1=C_IMAGE_PROFILE_WORDS then phase<=VALIDATE_WAIT;else profile_index<=profile_index+1;phase<=PROFILE_REQ;end if;
             end if;
           end if;
+          when VALIDATE_WAIT => phase<=VALIDATE_PROFILE;
           when VALIDATE_PROFILE =>
-            if not valid_profile(profile_data,request.expected_identity) then status_o<=('0','1','1',ERR_IDENTITY,ctx);phase<=IDLE;
+            if not profile_ok then status_o<=('0','1','1',ERR_IDENTITY,ctx);phase<=IDLE;
             elsif number(profile_data,3)/=workload_t'pos(ctx.workload) or number(profile_data,4)/=mode_t'pos(ctx.mode) then status_o<=('0','1','1',ERR_MODE,ctx);phase<=IDLE;
             else raw_word<=0;phase<=RAW_REQ;end if;
           when RAW_REQ => if mem_req_ready_i='1' then phase<=RAW_RSP;end if;

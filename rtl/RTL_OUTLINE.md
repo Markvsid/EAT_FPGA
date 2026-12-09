@@ -17,8 +17,9 @@ constant loading/arming, compact model RAM, input RAM, parameter arbitration,
 the encoder and logit serialization. Completion waits for the last AXIS output
 acceptance. The generated PS/DMA/board block design is external to this peripheral.
 
-`eat_encoder_core` sequences embedding, position addition, two RMSNorms per
-block, QKV, streamed attention, projection/residual, FFN/PWL/residual, the block-1
+`eat_encoder_core` checks the model profile word by word as it is read
+(`eat_profile_checker`, shared with the constant loader), then sequences
+embedding, position addition, two RMSNorms per block, QKV, streamed attention, projection/residual, FFN/PWL/residual, the block-1
 token gate, global normalization/pooling and the appropriate classifier. A single
 8×8 tensor engine serves every linear operator. Quality executes four blocks
 with 32 tokens; Balanced has 26 tokens after the first block and four blocks;
@@ -67,7 +68,8 @@ functional architecture and named regression suites.
 | memory | [eat_token_index_buffer](memory/eat_token_index_buffer.vhd) | — |
 | memory | [eat_model_memory](memory/eat_model_memory.vhd) | — |
 | memory | [eat_parameter_store](memory/eat_parameter_store.vhd) | — |
-| memory | [eat_constant_loader](memory/eat_constant_loader.vhd) | — |
+| memory | [eat_profile_checker](memory/eat_profile_checker.vhd) | — |
+| memory | [eat_constant_loader](memory/eat_constant_loader.vhd) | eat_profile_checker |
 | tensor | [eat_activation_quantizer](tensor/eat_activation_quantizer.vhd) | — |
 | tensor | [eat_weight_unpack](tensor/eat_weight_unpack.vhd) | — |
 | tensor | [eat_mac_lane](tensor/eat_mac_lane.vhd) | — |
@@ -93,7 +95,7 @@ functional architecture and named regression suites.
 | host | [eat_dma_descriptor_engine](host/eat_dma_descriptor_engine.vhd) | — |
 | host | [eat_axi_stream_input](host/eat_axi_stream_input.vhd) | — |
 | host | [eat_axi_stream_output](host/eat_axi_stream_output.vhd) | — |
-| top | [eat_encoder_core](top/eat_encoder_core.vhd) | eat_encoder_sequencer, eat_group_scorer, eat_group_selector, eat_mean_pool, eat_position_add, eat_pwl_silu, eat_residual_add, eat_rmsnorm, eat_streaming_attention_engine, eat_tensor_engine, eat_token_compactor |
+| top | [eat_encoder_core](top/eat_encoder_core.vhd) | eat_encoder_sequencer, eat_group_scorer, eat_group_selector, eat_mean_pool, eat_position_add, eat_profile_checker, eat_pwl_silu, eat_residual_add, eat_rmsnorm, eat_streaming_attention_engine, eat_tensor_engine, eat_token_compactor |
 | top | [eat_fpga_top](top/eat_fpga_top.vhd) | eat_axi_ctrl_regs, eat_axi_stream_input, eat_axi_stream_output, eat_constant_loader, eat_dma_descriptor_engine, eat_encoder_core, eat_input_buffer, eat_memory_arbiter, eat_mode_controller, eat_model_memory, eat_parameter_store, eat_performance_counters |
 | platform | [eat_platform_wrapper](platform/eat_platform_wrapper.vhd) | eat_fpga_top, eat_reset_sync |
 

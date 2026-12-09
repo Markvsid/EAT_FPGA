@@ -1,0 +1,409 @@
+diff --git a/.github/workflows/vhdl-skeleton.yml b/.github/workflows/vhdl-skeleton.yml
+index 1387640..966f436 100644
+--- a/.github/workflows/vhdl-skeleton.yml
++++ b/.github/workflows/vhdl-skeleton.yml
+@@ -1,6 +1,7 @@
+ name: VHDL checks
+ 
+ on:
++  workflow_dispatch:
+   push:
+     paths: &rtl_paths
+       - 'rtl/**/*.vhd'
+@@ -30,11 +31,10 @@ jobs:
+       - uses: actions/setup-python@v7
+         with:
+           python-version: '3.12'
+-      - name: Install VHDL analyzer and array reader
++      - name: Install pinned analyzer and verify compiler
+         run: |
+-          sudo apt-get update
+-          sudo apt-get install -y ghdl
+           python -m pip install numpy==2.5.4
++          python rtl/scripts/install_ci_ghdl.py --backend mcode
+       - name: Check inventory, ports, widths, analysis, elaboration and stub guards
+         run: python rtl/scripts/check_vhdl.py
+       - name: Confirm complete top hierarchy is implemented
+@@ -64,11 +64,10 @@ jobs:
+       - uses: actions/setup-python@v7
+         with:
+           python-version: '3.12'
+-      - name: Install simulator and integer array reader
++      - name: Install pinned simulator and verify compiler
+         run: |
+-          sudo apt-get update
+-          sudo apt-get install -y ghdl
+           python -m pip install numpy==2.5.4
++          python rtl/scripts/install_ci_ghdl.py --backend mcode
+       - name: Exact primitive and subsystem regressions
+         run: python rtl/scripts/test_rtl.py
+       - name: Synthesis front-end checks for primitives and complete hierarchy
+@@ -111,6 +110,15 @@ jobs:
+           - name: core-saturation
+             backend: mcode
+             command: python rtl/scripts/test_core.py --case har_energy_saver_seed17 --input-pattern checkerboard
++          - name: core-maximum
++            backend: mcode
++            command: python rtl/scripts/test_core.py --case har_energy_saver_seed17 --input-pattern maximum
++          - name: core-minimum
++            backend: mcode
++            command: python rtl/scripts/test_core.py --case har_energy_saver_seed17 --input-pattern minimum
++          - name: core-speech-stress
++            backend: mcode
++            command: python rtl/scripts/test_core.py --case speech_energy_saver_seed17 --input-pattern checkerboard
+           - name: platform-repeat
+             backend: llvm
+             command: python rtl/scripts/test_system.py --case har_energy_saver_seed17 --repeat 2
+@@ -127,15 +135,15 @@ jobs:
+       - uses: actions/setup-python@v7
+         with:
+           python-version: '3.12'
+-      - name: Install simulator and reference dependencies
++      - name: Install matching LLVM runtime
++        if: matrix.backend == 'llvm'
+         run: |
+           sudo apt-get update
+-          sudo apt-get install -y ghdl ghdl-llvm
++          sudo apt-get install -y libllvm18 libgnat-13 zlib1g gcc
++      - name: Install pinned simulator and verify compiler
++        run: |
+           python -m pip install numpy==2.5.4
+-          mkdir -p "$RUNNER_TEMP/eat-ghdl"
+-          printf '%s\n' '#!/bin/sh' 'exec /usr/bin/ghdl-${{ matrix.backend }} "$@"' > "$RUNNER_TEMP/eat-ghdl/ghdl"
+-          chmod +x "$RUNNER_TEMP/eat-ghdl/ghdl"
+-          echo "$RUNNER_TEMP/eat-ghdl" >> "$GITHUB_PATH"
++          python rtl/scripts/install_ci_ghdl.py --backend ${{ matrix.backend }}
+       - name: Record selected backend
+         run: ghdl --version
+       - name: Exact full inference regression
+diff --git a/README.md b/README.md
+index af4a791..34f9341 100644
+--- a/README.md
++++ b/README.md
+@@ -30,6 +30,8 @@ and CI status before starting new work. The confirmed target is **AMD SK-KV260-G
+ with Vivado part `xck26-sfvc784-2LV-c`; see the
+ [board configuration](rtl/config/target_board.json) and
+ [physical implementation instructions](rtl/docs/TARGET_VALIDATION.md).
++For the first laptop synthesis run and the separate board bring-up stages, use
++[the KV260 laptop guide](rtl/docs/KV260_LAPTOP_START.md).
+ The [paper directory guide](paper/README.md) locates the evidence, manuscript,
+ completion checklist, and research history.
+ 
+diff --git a/paper/completion_checklist.md b/paper/completion_checklist.md
+index 4481fd8..1696446 100644
+--- a/paper/completion_checklist.md
++++ b/paper/completion_checklist.md
+@@ -92,3 +92,13 @@ regenerates the catalog, tables, figures and audit. See `software_release_result
+ and `software_release_notes.md`. All test/subset reuse is disclosed. This closes
+ the declared software coverage, not hardware feasibility or the remaining paper
+ requirements.
++
++
++## 2026-11-23 reproducibility snapshot
++
++See `rtl/validation/linux_bringup_2026_11_23/` for 39 passing software tests,
++48-entity Linux structural checks, compiler smoke and two exact core stress
++inferences (41 logits). This partial snapshot preserves implementation_v2 and
++does not close the complete-inference, hosted CI, timing, board or paper gates.
++The laptop's Vivado 2025.2/K26 installation and first synthesis are the next
++external step; see `rtl/docs/KV260_LAPTOP_START.md`.
+diff --git a/paper/lab_notebook.md b/paper/lab_notebook.md
+index e166db0..1349e64 100644
+--- a/paper/lab_notebook.md
++++ b/paper/lab_notebook.md
+@@ -453,3 +453,27 @@ ZIP import, and reviewed round trips. No live Overleaf project, account linkage,
+ or collaborator invitations have been created. The project owner must import
+ and share the prepared ZIP. Generated PDFs, ZIPs, and compiler files are ignored
+ in Git; editable sources and small evidence snapshots are versioned.
++
++
++## 2026-11-23 — Linux toolchain and laptop synthesis preparation
++
++Inspected remote main 4f3e151 and retained the original numerical RTL and exports.
++Prepared checksum-pinned GHDL 6 distributions and real compiler smoke checks in
++CI, replacing guessed backend wrappers. Linux LLVM compilation/simulation works
++with matching LLVM18 and GNAT13 runtimes. Hosted Actions has not been rerun.
++
++All 39 Python tests pass after preparing HAR and rebuilding the local native CPU
++reference. Structural checks analyze/elaborate 48 entities and five packages.
++Two complete core stress inferences match all 41 integer logits and the archived
++cycle/saturation counts: HAR Energy-Saver minimum and Speech Energy-Saver
++checkerboard. Remaining functional/synthesis and complete archived-inference
++coverage are explicitly pending in rtl/validation/linux_bringup_2026_11_23/.
++Historical implementation_v2 reports are preserved.
++
++The user has Vivado 2025.2 and 32 GB RAM on the laptop; the desktop has 24 GB.
++The KV260 remains boxed. Added a laptop guide and isolated Vivado launcher with
++source provenance and 5 ns / separate 6.667 ns candidate experiments. Launcher
++arguments/clock plumbing were checked with mocked Tcl commands, not Vivado.
++No real target synthesis, routing, bitstream, PS/DMA driver, board run or power
++measurement is claimed. The next required user input is the installed K26 part
++and board query output; the first target synthesis must run on the laptop.
+diff --git a/results/artifact_manifest.json b/results/artifact_manifest.json
+index 311f119..e415fab 100644
+--- a/results/artifact_manifest.json
++++ b/results/artifact_manifest.json
+@@ -1,6 +1,6 @@
+ {
+   "status": "software_and_functional_rtl_package_target_hardware_gates_incomplete",
+-  "parent_git_commit_at_capture": "63e69d48f2d4cdb6728904d6990e3e0101ad45e6",
++  "parent_git_commit_at_capture": "2ab63c0284b60c0a3589faccd906532f573a6158",
+   "completed_training_runs": 49,
+   "completed_independent_integer_comparisons": 18,
+   "completed_shared_family_integer_comparisons": 9,
+@@ -26,8 +26,8 @@
+       "sha256": "d593df03cf9767b59bc61ce9b79e54f8477bbc2e19db48f7c6eeac7eccad8d20"
+     },
+     ".github/workflows/vhdl-skeleton.yml": {
+-      "bytes": 5411,
+-      "sha256": "ec3bbd1c35a411eea69fd1bbe8d4271336d11b6640f4aab15f84e4d42b6b54db"
++      "bytes": 5871,
++      "sha256": "a95acddb8cfc3089167578fd6ec8c3646ba093e017fce40e8cba7bc99ac7f36d"
+     },
+     ".gitignore": {
+       "bytes": 620,
+@@ -46,8 +46,8 @@
+       "sha256": "9d1b3c0001728dce6aa7b83b4d5d6ab4ecd192e507c440a3de2d9a1a35b48453"
+     },
+     "README.md": {
+-      "bytes": 13481,
+-      "sha256": "ab4caf9c02334f6837d8bf0d48a51779c6d350b02f2e4a5dbf3754bac3a2486d"
++      "bytes": 13618,
++      "sha256": "48d9c74193f7ddd40076b64dffd382b23eddf12cba233dc7f0e41fe5b8e091d7"
+     },
+     "Report_Template/FPGA_Energy_Efficient_Transformer_Research_Plan_2-Month_Extended.docx": {
+       "bytes": 535637,
+@@ -8606,8 +8606,8 @@
+       "sha256": "c44b71e5768755410e0082967c443e091e6281e0661e49503df26483f49027e8"
+     },
+     "paper/completion_checklist.md": {
+-      "bytes": 7879,
+-      "sha256": "c5a61c8eea0cf6a19716be599a8eee4b729f2d56c515e984e72f6d7450a42d99"
++      "bytes": 8363,
++      "sha256": "c5f0a2eb4bee5c944569ed88eaa932243d3fa9ff7bc05f16f0138f90bd09e832"
+     },
+     "paper/current_results.md": {
+       "bytes": 5711,
+@@ -8654,8 +8654,8 @@
+       "sha256": "23d26cae5767dea4953866d915727602a077300ec04159eea9bfd26c95e06391"
+     },
+     "paper/lab_notebook.md": {
+-      "bytes": 28543,
+-      "sha256": "2b5b9b0621a75d6e7efdf65cd468f0267a7d19e33685d670a9bb285b812a79c7"
++      "bytes": 30003,
++      "sha256": "9d6e677443221635f72ccfbcccc66dca8d9c597900095c5ef2de5c358377cc2d"
+     },
+     "paper/latex/CONTRIBUTING.md": {
+       "bytes": 4206,
+@@ -13461,9 +13461,13 @@
+       "bytes": 13623,
+       "sha256": "c0d262ed76ec0b9c2d9588206fc22b7539781d4669e6e3325af55afa8b7e336c"
+     },
++    "rtl/docs/KV260_LAPTOP_START.md": {
++      "bytes": 7990,
++      "sha256": "48fe4cdcc354538866ad91fac46ca46cefae8e249c00c87775fa275e813b7bb9"
++    },
+     "rtl/docs/TARGET_VALIDATION.md": {
+-      "bytes": 4562,
+-      "sha256": "9159d61cdf0b6c024e0d5dfdee52ed4b1320f57b4d6455b469635d0c2cc61b5e"
++      "bytes": 5034,
++      "sha256": "cb4b034283d3278da365c21c5178bcd666b7d198c4e3101a8366e5f40daee0c0"
+     },
+     "rtl/docs/VERIFICATION.md": {
+       "bytes": 8875,
+@@ -13546,8 +13550,8 @@
+       "sha256": "7eff6100409dac5077c243534ca693f5c2e0f3603762db4c142b26ebf597965a"
+     },
+     "rtl/platform/vivado_ooc_candidate.tcl": {
+-      "bytes": 2283,
+-      "sha256": "005727963acfc7945cbf24c0ee98a167972c33c70b9bbf5beb66451fc50caa5b"
++      "bytes": 3495,
++      "sha256": "95746856e21b00e1deb950a0d55e85c1c720e168344ac2e5712e892001954f7b"
+     },
+     "rtl/scripts/archive_validation.py": {
+       "bytes": 4378,
+@@ -13585,6 +13589,10 @@
+       "bytes": 3563,
+       "sha256": "8054e66a9af8d519000370d40bcbba5b843df73b4db96ef95d5b2f0b4b7f3ada"
+     },
++    "rtl/scripts/install_ci_ghdl.py": {
++      "bytes": 4413,
++      "sha256": "95b891586a81840009ffadd2b70178eaaf9506cc6665d2d522fbec2f1ef2315a"
++    },
+     "rtl/scripts/report_results.py": {
+       "bytes": 8094,
+       "sha256": "67ac6d3111d1f0d1ef7c3337eb586813bd0b3fd2b49ac4c8d9dd2b31bddd57fa"
+@@ -13593,6 +13601,10 @@
+       "bytes": 1592,
+       "sha256": "815306ae84c941391c586d376db4ce832c43de2277129a9f3c682a0176676ae5"
+     },
++    "rtl/scripts/run_vivado.py": {
++      "bytes": 5625,
++      "sha256": "b791efc54427dc93032cf0495734c86131e64cd811d3d59b78f1694fd5b71158"
++    },
+     "rtl/scripts/test_arbiter.py": {
+       "bytes": 1468,
+       "sha256": "31f737b6e40c3e25bbed4355c971c285e8ffb373627b26681147fb4f1ac1dc74"
+@@ -14057,6 +14069,86 @@
+       "bytes": 7056,
+       "sha256": "7a86d0cb266147a05bafd85dcbc12567b31fe5165d6d91008346f33a64802f38"
+     },
++    "rtl/validation/linux_bringup_2026_11_23/README.md": {
++      "bytes": 1385,
++      "sha256": "3eab299247a5c964417256d8040f38811764a3e2109818d32d4747fa6b9943ba"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/bringup_core_minimum_results.json": {
++      "bytes": 2896,
++      "sha256": "0ed24afaf0941531e42fc6df74c9bf6a0335e08f6c45b81c0ea84f12a497342b"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/bringup_core_speech_stress_results.json": {
++      "bytes": 2912,
++      "sha256": "c3ecec701dfa27539e20053d53815e08339d2337f009673e2afa36097d7d7034"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/logs/har_energy_saver_seed17_minimum.log": {
++      "bytes": 973,
++      "sha256": "f4adf1d2fbac83bef453e057767b106cde51f9cbd5aad4ae609c39db3921c096"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/logs/speech_energy_saver_seed17_checkerboard.log": {
++      "bytes": 974,
++      "sha256": "edfb01b4ff20045746315a471c747996c121fa027fda8e02b83b9274cd53b44a"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/native_build_metadata.json": {
++      "bytes": 585,
++      "sha256": "83f08019aae0143264e4c4487c033bac4a4eb6ee57b868d1d7e81fb438bb0ece"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/pytest.log": {
++      "bytes": 100,
++      "sha256": "dc64895f8616c4205453a5a994244991865881cc8dc72d6a2c52cdffc7e66e6b"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/arbiter/arbiter_results.json": {
++      "bytes": 5939,
++      "sha256": "aaa13bcf14fe04b18328836670617821cb918e4664dcc32b612eab26beb0a95f"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/attention/attention_results.json": {
++      "bytes": 7756,
++      "sha256": "86d0180e6d4cc46cbc71ee82f7994b61681790d9360122cb118389b9dc2c452a"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/functional/primitive_results.json": {
++      "bytes": 2870,
++      "sha256": "050f47886f6d10344a79f3733ed13d69af4604ad8a64db37c815cc1111e6b5df"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/gate/gate_results.json": {
++      "bytes": 7381,
++      "sha256": "1f3bafc6e365743099e64914a4ec29624165c8a11cf58c35e5662fecc510416c"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/images/image_audit.json": {
++      "bytes": 7468,
++      "sha256": "0ce2e44f2822329e8f73d7dd7c4979fbabc909774a6cfc756a517dd098e07242"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/numeric_width_audit.json": {
++      "bytes": 86119,
++      "sha256": "d8375090a77805b36a9fdb65c68ec7a828a4bbfd05a0758330c4d3c323874f8e"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/qkv/qkv_results.json": {
++      "bytes": 6383,
++      "sha256": "8633d6b29e06be6624a016d18f8414f40788664143a8d478e32efb4962187069"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/services/service_results.json": {
++      "bytes": 2620,
++      "sha256": "9a76e0f00d2c1e3cdf71bace50b3c2bf924eb3e6bdd0f595b8d933ce01e8abd7"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/structural_checks.json": {
++      "bytes": 761,
++      "sha256": "e1309689bee8e7ae56b57d929ae623a2ebdcf0db3bc54ba2c3254e49b2978151"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/tensor/tensor_results.json": {
++      "bytes": 7133,
++      "sha256": "5461c9ff7178491a87a10e612f9dc29cdd6647111f85735640945f4cc5ecc5eb"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/toolchain/llvm.json": {
++      "bytes": 769,
++      "sha256": "52a797f7e807d16641b20d2af500cc64c3ec32c47069ef478c029ea5a4b23b4f"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/reports/vector/vector_results.json": {
++      "bytes": 11658,
++      "sha256": "7b938e5f96c09f193b78eaabbbfd1e8ad4bfdf3875c0a7610de1beb8f790a6e6"
++    },
++    "rtl/validation/linux_bringup_2026_11_23/status.json": {
++      "bytes": 9999,
++      "sha256": "8e673b95cc5ae136f5e6772fe583834ee93342ea3ed4a7858c2aa856ee366cfe"
++    },
+     "rtl/validation/numeric_width_audit.json": {
+       "bytes": 86119,
+       "sha256": "d8375090a77805b36a9fdb65c68ec7a828a4bbfd05a0758330c4d3c323874f8e"
+diff --git a/rtl/docs/TARGET_VALIDATION.md b/rtl/docs/TARGET_VALIDATION.md
+index d4b3a18..171c468 100644
+--- a/rtl/docs/TARGET_VALIDATION.md
++++ b/rtl/docs/TARGET_VALIDATION.md
+@@ -9,6 +9,13 @@ The target is recorded in `rtl/config/target_board.json`. Vivado version, instal
+ board-file revision, execution environment and board access remain to be established.
+ No Vivado execution is claimed in the current environment.
+ 
++The [laptop bring-up guide](KV260_LAPTOP_START.md) provides Windows commands and
++the next hardware handoff. `rtl/scripts/run_vivado.py` adds installed-device
++preflight, isolated run directories and source provenance around the candidate
++Tcl script. It starts at 5 ns when requested for synthesis; the original direct
++Tcl invocation below retains its 6.667 ns default. Neither is achieved timing.
++The launcher and Tcl changes still need their first real Vivado execution.
++
+ ## Target synthesis and routing
+ 
+ From the repository root, using Vivado with K26 device support and the project Python environment:
+diff --git a/rtl/platform/vivado_ooc_candidate.tcl b/rtl/platform/vivado_ooc_candidate.tcl
+index 76badfe..71d5e13 100644
+--- a/rtl/platform/vivado_ooc_candidate.tcl
++++ b/rtl/platform/vivado_ooc_candidate.tcl
+@@ -11,24 +11,48 @@ set python [lindex $argv 2]
+ set do_route [expr {$argc == 4}]
+ if {$do_route && [lindex $argv 3] ne "route"} {error "Fourth argument must be route"}
+ set root [file normalize [file join [file dirname [info script]] ../..]]
+-if {[catch {exec $python [file join $root rtl/scripts/check_scaffold.py] --require-implemented $top} reason]} {
++if {[catch {exec $python -E [file join $root rtl/scripts/check_scaffold.py] --require-implemented $top} reason]} {
+   error "Implementation gate failed: $reason"
+ }
+ set output [file join $root rtl/build vivado $top]
++if {[info exists ::env(EAT_VIVADO_OUTPUT_DIR)]} {
++  set output [file normalize $::env(EAT_VIVADO_OUTPUT_DIR)]
++}
++set period 6.667
++if {[info exists ::env(EAT_VIVADO_PERIOD_NS)]} {
++  set period $::env(EAT_VIVADO_PERIOD_NS)
++}
++if {![string is double -strict $period] || $period <= 0} {error "Clock period must be positive"}
++if {[llength [get_parts -quiet $part]] != 1} {error "Target part is not installed: $part"}
+ file mkdir $output
+ set metadata [open [file join $output run_metadata.txt] w]
+-puts $metadata "Vivado: [version -short]\nPart: $part\nTop: $top\nRoute requested: $do_route\nCandidate period: 6.667 ns\nMode: out-of-context, no PS/DMA/board"
++puts $metadata "Vivado: [version -short]\nPart: $part\nTop: $top\nRoute requested: $do_route\nCandidate period: $period ns\nMode: out-of-context, no PS/DMA/board"
++puts $metadata "Installed KV260 boards: [get_board_parts -quiet *kv260*]"
++puts $metadata "Installed K26 SOM boards: [get_board_parts -quiet *k26*]"
+ close $metadata
+ set manifest [open [file join $root rtl/sources.f] r]
+ set sources [split [string trim [read $manifest]] "\n"]
+ close $manifest
+ foreach source $sources {read_vhdl -vhdl2008 [file join $root $source]}
+-read_xdc [file join $root rtl/constraints/core_clock_candidate.xdc]
++set constraint_input [open [file join $root rtl/constraints/core_clock_candidate.xdc] r]
++set constraint_text [read $constraint_input]
++close $constraint_input
++if {[regsub -- {-period[ \t]+[0-9.]+} $constraint_text "-period $period" effective_constraints] != 1} {
++  error "Expected one explicit clock period in the candidate constraints"
++}
++set constraint_output [open [file join $output core_clock_effective.xdc] w]
++puts $constraint_output $effective_constraints
++close $constraint_output
++read_xdc [file join $output core_clock_effective.xdc]
+ synth_design -mode out_of_context -top $top -part $part
++write_checkpoint -force [file join $output synthesized.dcp]
+ report_utilization -hierarchical -file [file join $output synthesized_utilization.rpt]
+ report_timing_summary -file [file join $output synthesized_timing.rpt]
+-report_ram_utilization -file [file join $output synthesized_ram.rpt]
+-write_checkpoint -force [file join $output synthesized.dcp]
++if {[llength [info commands report_ram_utilization]]} {
++  report_ram_utilization -file [file join $output synthesized_ram.rpt]
++} else {
++  puts "WARNING: report_ram_utilization unavailable; inspect hierarchical utilization and checkpoint memories"
++}
+ if {$do_route} {
+   opt_design
+   place_design

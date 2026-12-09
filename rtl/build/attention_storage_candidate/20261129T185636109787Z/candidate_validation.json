@@ -1,0 +1,74 @@
+{
+  "status": "candidate_applied_physical_validation_pending",
+  "baseline_commit": "4f3e1519c12943f113e1cd76e36207861f02c040",
+  "attention_cases": 11,
+  "attention_exact_values": 34560,
+  "attention_cycles_match_archived": true,
+  "core_cases": [
+    {
+      "case": "har_energy_saver_seed17",
+      "model": "har_energy_saver_seed17",
+      "input_pattern": "golden",
+      "input_sha256": "78d292eaea1a51889c653b159ff77eb68b24c6da65b282bb94176b94d9774e59",
+      "status": "passed",
+      "identity": "c014e35defeba0111225baea264aceb7e9a1e3f4b053bd9a0c68f42ea75fc604",
+      "exact_logits": 6,
+      "cycles_simulated": 4888803,
+      "diagnostic_counters": {
+        "bubble": 3839234,
+        "memory_wait": 6462,
+        "nonlinear_wait": 874481
+      },
+      "active_mac_products": 7332608,
+      "boundary_saturations": 0,
+      "vectors_sha256": "e5a035d9e0eba63eebf78a525c15924ac7090d5b3d0735589d55cb8f09e57037"
+    },
+    {
+      "case": "speech_energy_saver_seed17_checkerboard",
+      "model": "speech_energy_saver_seed17",
+      "input_pattern": "checkerboard",
+      "input_sha256": "6cf2de8a44ae9352071ce014f4d3f2e21273e9be39c8ac6f883ec2a7db35c885",
+      "status": "passed",
+      "identity": "10dfa3f1e600cda5d5b56f41dac1fb66ffc0741a3e992f87bb3aa1dec2d8d180",
+      "exact_logits": 35,
+      "cycles_simulated": 4991510,
+      "diagnostic_counters": {
+        "bubble": 3937967,
+        "memory_wait": 6780,
+        "nonlinear_wait": 874495
+      },
+      "active_mac_products": 7516544,
+      "boundary_saturations": 320,
+      "vectors_sha256": null
+    }
+  ],
+  "core_cycles_and_counters_match_archived": true,
+  "ghdl_ram_inference": {
+    "q": {
+      "width": 8,
+      "depth": 4096
+    },
+    "k": {
+      "width": 8,
+      "depth": 4096
+    },
+    "v": {
+      "banks": 8,
+      "width": 8,
+      "depth": 512
+    }
+  },
+  "installer_checks": [
+    "LF and CRLF source acceptance",
+    "exact original byte backup",
+    "idempotence",
+    "unknown source rejection",
+    "inventory failure rollback",
+    "real original checkout inventory before and after installation"
+  ],
+  "physical_validation": "pending: Vivado target mapping, timing, wrapper synthesis and board operation have not been established",
+  "source": "rtl/attention/eat_streaming_attention_engine.vhd",
+  "original_normalized_sha256": "726b159ab879d8093e553b65d2fb134b254194a31382b3394e139062c9ff013f",
+  "candidate_normalized_sha256": "b45523246180fc8104c1f10770e4fcb20db4926b13f6a848053bd8b4266248c7",
+  "backup": "C:\\Users\\Mason\\EAT_FPGA\\rtl\\build\\attention_storage_candidate\\20261129T185636109787Z\\eat_streaming_attention_engine.vhd"
+}

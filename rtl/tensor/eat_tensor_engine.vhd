@@ -41,7 +41,7 @@ entity eat_tensor_engine is
 end entity;
 
 architecture rtl of eat_tensor_engine is
-  type phase_t is (IDLE,ACT_REQ,ACT_RSP,WEIGHT_REQ,WEIGHT_RSP,MAC_STEP,MAC_RESULT,BIAS_REQ,BIAS_RSP,MULT_REQ,MULT_RSP,EMIT,DONE);
+  type phase_t is (IDLE,ACT_REQ,ACT_RSP,WEIGHT_REQ,WEIGHT_RSP,MAC_STEP,MAC_RESULT,BIAS_REQ,BIAS_RSP,MULT_REQ,MULT_RSP,SCALE_MULTIPLY,SCALE_WAIT,SCALE_ROUND,SCALE_WRITE,EMIT,DONE);
   signal phase : phase_t := IDLE;
   signal command : matrix_cmd_t;
   signal row_base : natural range 0 to C_MAX_TOKENS-1 := 0;
@@ -57,6 +57,15 @@ architecture rtl of eat_tensor_engine is
   signal array_valid,array_ready,array_overflow,array_input_valid : std_logic;
   signal first_k,last_k : std_logic;
   signal bias : acc_t;
+  -- Output scaling pipeline: the selected accumulator is registered, the
+  -- bias added while the multiplier is requested, and the product taken
+  -- through two registers (absorbed into DSPs) before rounding.
+  signal tile_value : acc_t;
+  signal scale_total : signed(C_ACC_BITS downto 0);
+  signal scale_mult : signed(C_MULT_BITS-1 downto 0);
+  signal scale_product_stage,scale_product : signed(C_ACC_BITS+C_MULT_BITS downto 0);
+  signal scale_rounded : signed(C_ACC_BITS+C_MULT_BITS downto 0);
+  signal scale_product_ok : boolean;
   signal result_beat : state_beat_t := C_STATE_BEAT_IDLE;
   signal mem_request : mem_req_t;
   signal param_request : param_req_t;
@@ -101,13 +110,25 @@ begin
       param_request.address<=command.weight_addr+to_unsigned(a,C_MEM_ADDR_BITS);
     end if;
   end process;
+  scale_pipeline:process(clk_i)
+  begin
+    if rising_edge(clk_i) then
+      tile_value<=tile(row_lane)(out_lane);
+      if phase=MULT_REQ then scale_total<=resize(tile_value,C_ACC_BITS+1)+resize(bias,C_ACC_BITS+1);end if;
+      if phase=SCALE_MULTIPLY or phase=SCALE_WAIT then
+        scale_product_stage<=scale_total*scale_mult;
+        scale_product<=scale_product_stage;
+      end if;
+      if phase=SCALE_ROUND then
+        scale_rounded<=rshift_even(scale_product,C_MULT_FRAC);
+        scale_product_ok<=fits(scale_product,63);
+      end if;
+    end if;
+  end process;
   process(clk_i)
     variable a,bits_per_word,nibble : natural;
     variable packed_weight : signed(63 downto 0);
     variable value : signed(74 downto 0);
-    variable total : signed(C_ACC_BITS downto 0);
-    variable product : signed(C_ACC_BITS+C_MULT_BITS downto 0);
-    variable rounded_value : signed(C_ACC_BITS+C_MULT_BITS downto 0);
     variable end_source,end_weights : unsigned(C_MEM_ADDR_BITS downto 0);
   begin
     if rising_edge(clk_i) then
@@ -173,19 +194,23 @@ begin
           end if;
           when MULT_REQ => if param_req_ready_i='1' then phase<=MULT_RSP;end if;
           when MULT_RSP => if param_rsp_valid_i='1' then
-            total:=resize(tile(row_lane)(out_lane),total'length)+resize(bias,total'length);
-            product:=total*resize(signed(param_rsp_i.data),C_MULT_BITS);
-            rounded_value:=rshift_even(product,C_MULT_FRAC);
             if param_rsp_i.error='1' or param_rsp_i.tag/=param_request.tag or
                not fits(signed(param_rsp_i.data),C_MULT_BITS) or signed(param_rsp_i.data)<=0 or
-               not fits(total,C_ACC_BITS) or not fits(product,63) then
+               not fits(scale_total,C_ACC_BITS) then
+              status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
+            else scale_mult<=resize(signed(param_rsp_i.data),C_MULT_BITS);phase<=SCALE_MULTIPLY;end if;
+          end if;
+          when SCALE_MULTIPLY => phase<=SCALE_WAIT;
+          when SCALE_WAIT => phase<=SCALE_ROUND;
+          when SCALE_ROUND => phase<=SCALE_WRITE;
+          when SCALE_WRITE =>
+            if not scale_product_ok then
               status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
             else
-              result_beat.data(out_lane)<=sat(rounded_value,C_STATE_BITS);if not fits(rounded_value,C_STATE_BITS) then saturation_events_o<=to_unsigned(1,16);end if;
+              result_beat.data(out_lane)<=sat(scale_rounded,C_STATE_BITS);if not fits(scale_rounded,C_STATE_BITS) then saturation_events_o<=to_unsigned(1,16);end if;
               if out_lane=C_LANES-1 or col_base+out_lane+1=command.columns then phase<=EMIT;
               else out_lane<=out_lane+1;phase<=BIAS_REQ;end if;
             end if;
-          end if;
           when EMIT => if m_ready_i='1' then
             if row_lane<C_ARRAY_ROWS-1 and row_base+row_lane+1<command.rows then
               row_lane<=row_lane+1;out_lane<=0;phase<=BIAS_REQ;

@@ -1,0 +1,238 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Nov 30 22:15:27 2026
+# Process ID         : 2544
+# Current directory  : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T041525513187Z_norm
+# Command line       : vivado.exe -mode batch -notrace -source C:\Users\Mason\EAT_FPGA\rtl\build\vivado_core_storage\20261201T041525513187Z_norm\synthesize.tcl
+# Log file           : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T041525513187Z_norm/vivado.log
+# Journal file       : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T041525513187Z_norm\vivado.jou
+# Running On         : DESKTOP-I7HDINI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i9-13900H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 33962 MB
+# Swap memory        : 81288 MB
+# Total Virtual      : 115251 MB
+# Available Virtual  : 93449 MB
+#-----------------------------------------------------------
+source {C:\Users\Mason\EAT_FPGA\rtl\build\vivado_core_storage\20261201T041525513187Z_norm\synthesize.tcl} -notrace
+read_vhdl: Time (s): cpu = 00:00:21 ; elapsed = 00:00:16 . Memory (MB): peak = 530.664 ; gain = 219.715
+Command: synth_design -mode out_of_context -top eat_storage_norm -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 42512
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1822.488 ; gain = 210.562
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'eat_storage_norm' [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T041525513187Z_norm/eat_storage_norm.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'eat_storage_norm' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T041525513187Z_norm/eat_storage_norm.vhd:27]
+WARNING: [Synth 8-7129] Port n_data[last] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][31] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][30] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][29] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][28] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][27] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][26] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][25] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][24] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][23] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][22] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][21] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][20] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][19] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][18] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][17] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][16] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][15] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][14] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][13] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][12] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][11] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][10] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][9] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][8] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][7] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][6] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][5] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][4] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][3] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][2] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][1] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][inference_id][0] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][mode][1] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][mode][0] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][workload] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][model_bank][3] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][model_bank][2] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][model_bank][1] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port n_data[ctx][model_bank][0] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][63] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][62] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][61] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][60] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][59] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][58] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][57] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][56] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][55] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][54] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][53] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][52] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][51] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][50] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][49] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][48] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][47] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][46] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][45] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][44] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][43] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][42] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][41] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][40] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][39] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][38] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][37] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][36] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][35] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][34] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][33] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][32] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][31] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][30] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][29] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][28] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][27] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][26] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][25] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][24] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][23] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][22] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][21] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][20] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][19] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][18] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][17] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][16] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][15] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][14] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][13] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][12] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][11] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][10] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][9] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][8] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][7] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][6] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][5] in module eat_storage_norm is either unconnected or has no load
+WARNING: [Synth 8-7129] Port t_q[write_data][4] in module eat_storage_norm is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:41 ; elapsed = 00:00:45 . Memory (MB): peak = 2581.020 ; gain = 969.094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:45 ; elapsed = 00:00:48 . Memory (MB): peak = 2581.020 ; gain = 969.094
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:45 ; elapsed = 00:00:48 . Memory (MB): peak = 2581.020 ; gain = 969.094
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2581.020 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T041525513187Z_norm/clock.xdc]
+create_clock: Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2762.477 ; gain = 3.121
+Finished Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_core_storage/20261201T041525513187Z_norm/clock.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.133 . Memory (MB): peak = 2762.477 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2762.477 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:01:59 ; elapsed = 00:02:02 . Memory (MB): peak = 2762.477 ; gain = 1150.551
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:01:59 ; elapsed = 00:02:02 . Memory (MB): peak = 2762.477 ; gain = 1150.551
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:59 ; elapsed = 00:02:02 . Memory (MB): peak = 2762.477 ; gain = 1150.551
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:02:43 ; elapsed = 00:02:50 . Memory (MB): peak = 2762.477 ; gain = 1150.551
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   10 Bit       Adders := 7     
+	   2 Input    9 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 1     
++---Registers : 
+	               32 Bit    Registers := 1     
+	               24 Bit    Registers := 4105  
+	                9 Bit    Registers := 1     
+	                8 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input    8 Bit        Muxes := 3     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:04:19 ; elapsed = 00:04:36 . Memory (MB): peak = 2762.477 ; gain = 1150.551
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:04:51 ; elapsed = 00:05:13 . Memory (MB): peak = 3128.332 ; gain = 1516.406
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:16:14 ; elapsed = 00:17:00 . Memory (MB): peak = 4088.336 ; gain = 2476.410
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------

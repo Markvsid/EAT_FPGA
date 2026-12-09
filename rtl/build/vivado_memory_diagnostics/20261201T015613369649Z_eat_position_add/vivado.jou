@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Nov 30 19:56:15 2026
+# Process ID         : 7008
+# Current directory  : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_memory_diagnostics/20261201T015613369649Z_eat_position_add
+# Command line       : vivado.exe -mode batch -notrace -log C:\Users\Mason\EAT_FPGA\rtl\build\vivado_memory_diagnostics\20261201T015613369649Z_eat_position_add\vivado.log -journal C:\Users\Mason\EAT_FPGA\rtl\build\vivado_memory_diagnostics\20261201T015613369649Z_eat_position_add\vivado.jou -source C:\Users\Mason\EAT_FPGA\rtl\build\vivado_memory_diagnostics\20261201T015613369649Z_eat_position_add\synthesize.tcl
+# Log file           : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_memory_diagnostics/20261201T015613369649Z_eat_position_add/vivado.log
+# Journal file       : C:\Users\Mason\EAT_FPGA\rtl\build\vivado_memory_diagnostics\20261201T015613369649Z_eat_position_add\vivado.jou
+# Running On         : DESKTOP-I7HDINI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i9-13900H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 33962 MB
+# Swap memory        : 81288 MB
+# Total Virtual      : 115251 MB
+# Available Virtual  : 93358 MB
+#-----------------------------------------------------------
+source {C:\Users\Mason\EAT_FPGA\rtl\build\vivado_memory_diagnostics\20261201T015613369649Z_eat_position_add\synthesize.tcl} -notrace
