@@ -93,6 +93,8 @@ architecture rtl of eat_constant_loader is
   signal slot_part : natural range 0 to 4 := 0;
   signal slot_numbers : slot_numbers_t := (others=>0);
   signal slot_nonzero,slot_scale_ok,slot_fail4,slot_fail8 : boolean := false;
+  signal slot_rows_reg : natural range 0 to 384 := 0;
+  signal slot_span4,slot_span8 : natural range 0 to 2**16 := 0;
   signal command : transfer_cmd_t := C_TRANSFER_CMD_IDLE;
   signal transfer_identity : identity_t := (others=>'0');
   signal index : natural range 0 to C_IMAGE_BANK_WORDS-1 := 0;
@@ -168,17 +170,19 @@ begin
               when others =>
                 slot:=slot_index;part:=slot_part;
                 if part=0 then slot_nonzero<=v/=0;else slot_nonzero<=slot_nonzero or v/=0;end if;
-                if part<3 then slot_numbers(part)<=nv;
+                if part<3 then slot_numbers(part)<=nv;end if;
+                if part=2 then
+                  n:=slot_rows(slot,classes);k:=slot_columns(slot,profile_speech);
+                  slot_rows_reg<=n;slot_span4<=(n*k*4+63)/64;slot_span8<=(n*k*8+63)/64;
                 elsif part=3 then
                   slot_scale_ok<=fits(v,8) and v>=-50 and v<=50;
-                  n:=slot_rows(slot,classes);k:=slot_columns(slot,profile_speech);
-                  slot_fail4<=slot_numbers(0)>profile_counts(0) or slot_numbers(0)+(n*k*4+63)/64>profile_counts(0) or
-                              slot_numbers(1)>profile_counts(1) or slot_numbers(1)+n>profile_counts(1) or
-                              slot_numbers(2)>profile_counts(2) or slot_numbers(2)+n>profile_counts(2);
-                  slot_fail8<=slot_numbers(0)>profile_counts(0) or slot_numbers(0)+(n*k*8+63)/64>profile_counts(0) or
-                              slot_numbers(1)>profile_counts(1) or slot_numbers(1)+n>profile_counts(1) or
-                              slot_numbers(2)>profile_counts(2) or slot_numbers(2)+n>profile_counts(2);
-                else
+                  slot_fail4<=slot_numbers(0)>profile_counts(0) or slot_numbers(0)+slot_span4>profile_counts(0) or
+                              slot_numbers(1)>profile_counts(1) or slot_numbers(1)+slot_rows_reg>profile_counts(1) or
+                              slot_numbers(2)>profile_counts(2) or slot_numbers(2)+slot_rows_reg>profile_counts(2);
+                  slot_fail8<=slot_numbers(0)>profile_counts(0) or slot_numbers(0)+slot_span8>profile_counts(0) or
+                              slot_numbers(1)>profile_counts(1) or slot_numbers(1)+slot_rows_reg>profile_counts(1) or
+                              slot_numbers(2)>profile_counts(2) or slot_numbers(2)+slot_rows_reg>profile_counts(2);
+                elsif part=4 then
                   bits:=nv;
                   if bits=0 then
                     ok:=not slot_nonzero;
