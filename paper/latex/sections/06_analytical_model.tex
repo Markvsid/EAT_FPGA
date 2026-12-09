@@ -1,15 +1,48 @@
 \section{Analytical Performance and Resource Model}
 \label{sec:model}
-The existing schedule models array tails, GEMM startup, requantization,
-nonlinear operators, division, selection, compaction, and memory assumptions.
-It is not calibrated to the current serialized RTL services. For HAR, archived
-core-bench cycles are approximately 17 times the original estimates; loaded
-peripheral kernel cycles are approximately 32 times the estimates. The
-comparison uses explicit, different simulation boundaries and establishes no
-achieved frequency, seconds, or energy.
+\subsection{Counting Boundaries}
+Equation~\ref{eq:macs} gives useful arithmetic counts, not a complete cycle
+prediction. For an $8\times8$ array, a tiled product with dimensions $(M,K,N)$
+has an ideal array-cycle term proportional to
+\begin{equation}
+ C_{\mathrm{array}}=\lceil M/8\rceil\lceil N/8\rceil K,
+\end{equation}
+before startup, partial-tile handling, parameter fetch, requantization and
+output acceptance. Real execution additionally depends on serial operand
+services, response latency, vector passes, iterative division, selection,
+compaction and control. A resource model must account for physical bank depth,
+port replication, fragmentation and lifetimes; logical payload bytes alone
+cannot certify BRAM/UltraRAM fit.
 
-\writingtask{architecture lead}{Model actual requests, response latency,
-overlap, bank bandwidth, and divider/control costs. Validate predictions on
-held-out configurations against the research plan's approximately 10--15\%
-tolerance. Preserve the original estimates and negative results. Do not claim
-calibration from fitting a constant to these examples.}
+The existing schedule includes operator startup, memory assumptions and finite
+mode shapes, but its assumed overlap and service rates differ from the
+implemented schedule. Consequently it is retained as an unsuccessful initial
+model rather than rescaled into a claimed prediction. The resource migration
+from register arrays to explicit lane memories further demonstrates why a
+payload-only estimate is insufficient for physical implementation.
+
+\subsection{Observed Model Failure}
+At the December 3 checkpoint, the original HAR estimates are 666,439 cycles
+for Quality, 619,003 for Balanced and 291,739 for Energy-Saver. Quality core
+simulation takes 12,535,588 cycles and Energy-Saver 5,269,240, approximately
+18.81 and 18.06 times their estimates. Loaded-peripheral kernel counts are
+22,441,272, 21,007,779 and about 9,630,219 cycles, respectively: approximately
+33.67, 33.94 and 33.01 times the estimates. Core and loaded boundaries differ
+and must not be pooled. These discrepancies fail the controlling plan's
+approximate 10--15\% prediction tolerance by a wide margin.
+
+The latest Quality core count rises further to 13,439,392 following pipeline
+changes. A shorter combinational path and a larger cycle count can coexist.
+Without achieved clock and board transfer measurements, neither count can be
+converted into a measured inference time. Diagnostic wait counters overlap,
+so their sum is not a valid decomposition of total cycles.
+
+\subsection{Calibration Needed for Final Evaluation}
+A replacement model must explicitly parameterize accepted memory transactions,
+request and response latency, bank conflicts, reuse, scalar/vector read schedules,
+array tails, nonlinear/divider iteration and backpressure. It should be fitted
+on declared calibration configurations and evaluated on held-out configurations
+or shapes. Multiplying all original counts by a constant fitted to these
+examples is not independent validation. Analytical sequence sweeps may explore
+unimplemented lengths, provided they remain distinct from configurations
+verified or measured in hardware.

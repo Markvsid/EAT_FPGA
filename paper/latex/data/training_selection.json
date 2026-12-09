@@ -1,0 +1,74 @@
+[
+  {
+    "name": "har_balanced_seed17",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_balanced_seed29",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_balanced_seed43",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_energy_saver_seed17",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_energy_saver_seed29",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_energy_saver_seed43",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_quality_seed17",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_quality_seed29",
+    "selected_epoch": 0
+  },
+  {
+    "name": "har_quality_seed43",
+    "selected_epoch": 0
+  },
+  {
+    "name": "speech_balanced_seed17",
+    "selected_epoch": 1
+  },
+  {
+    "name": "speech_balanced_seed29",
+    "selected_epoch": 0
+  },
+  {
+    "name": "speech_balanced_seed43",
+    "selected_epoch": 0
+  },
+  {
+    "name": "speech_energy_saver_seed17",
+    "selected_epoch": 0
+  },
+  {
+    "name": "speech_energy_saver_seed29",
+    "selected_epoch": 1
+  },
+  {
+    "name": "speech_energy_saver_seed43",
+    "selected_epoch": 1
+  },
+  {
+    "name": "speech_quality_seed17",
+    "selected_epoch": 0
+  },
+  {
+    "name": "speech_quality_seed29",
+    "selected_epoch": 1
+  },
+  {
+    "name": "speech_quality_seed43",
+    "selected_epoch": 0
+  }
+]

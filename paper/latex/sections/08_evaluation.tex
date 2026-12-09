@@ -1,41 +1,167 @@
 \section{Evaluation}
 \label{sec:evaluation}
-\subsection{Verified Software Accuracy}
-Table~\ref{tab:software-accuracy} reports the frozen independent aligned models.
-Values are mean and sample standard deviation across seeds 17, 29, and 43;
-each seed sees the same official test partition. These final comparisons use
-previously observed test sets and are not new untouched-test evidence. The
-aligned PyTorch implementation and separate integer reference agree at recorded
-intermediate points, logits, and group choices across the verified families.
-This does not retrospectively make the earlier dynamic fake-quantized model
-numerically identical.
+\subsection{Protocol and Statistical Unit}
+Classification uses the recorded subject/speaker-disjoint partitions and seeds
+17, 29 and 43. Checkpoints are selected on validation accuracy; normalization
+and calibration are training-only. Final software tables are subsequent
+evaluations on test sets already observed earlier in the project. They are not
+fresh untouched-test evidence. The same examples are reused across modes and
+seeds, enabling paired inspection but not making them independent experimental
+replications.
+
+Accuracy is the fraction of correctly classified examples; macro F1 gives each
+class equal weight. Tables report sample standard deviation across three seeds,
+not a confidence interval over independently acquired deployments. Small
+three-seed differences are not presented as statistically significant. Final
+hardware uncertainty must use independent measurement windows rather than
+adjacent power samples or repeated copies of one saved inference.
+
+\subsection{Classification Accuracy and Arithmetic Agreement}
 \input{tables/software_accuracy}
+Table~\ref{tab:software-accuracy} reports the default independent aligned family.
+HAR mode means differ by less than half a percentage point, while speech
+Quality exceeds Balanced by about 1.33 points and Energy-Saver by about 1.74.
+The adaptive speech configurations therefore incur a visible quality tradeoff;
+there is no universal ordering of mode accuracy across tasks.
+Figure~\ref{fig:accuracy-macs} relates those accuracies to effective tensor
+product counts. The horizontal axis is an arithmetic proxy, not measured energy.
 
-\subsection{Selected RTL Simulation Coverage}
-Table~\ref{tab:rtl-coverage} summarizes the archived local complete-model cases.
-Coverage includes six mode examples for HAR and speech using seed 17, four directed stress
-inputs, and actual loaded-peripheral cases including repeated inference.
-Exact final-logit agreement and event/protocol checks apply to those cases;
-full-dataset and all-seed board equivalence remain pending.
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{figures/accuracy_macs.pdf}
+\caption{Software test accuracy against effective tensor MAC products for the
+three independent modes. Error bars are sample standard deviation over three
+seeds. The count excludes scalar RTS weighting and non-MAC work. These points
+are not an accuracy--energy Pareto result, and the independently trained modes
+do not isolate the causal effect of each mechanism.}
+\Description{Two panels show activity and speech accuracy versus tensor MAC
+products. Quality uses most products; Energy-Saver uses fewest. Speech accuracy
+falls for adaptive modes, while the activity means remain close.}
+\label{fig:accuracy-macs}
+\end{figure}
+
+The independent aligned PyTorch forward and separate integer implementation
+agree exactly at all recorded intermediate trace points, final logits, selected
+groups and summaries for the verified 18 independent and nine shared HAR
+settings. This is a stronger numerical check than agreement in aggregate
+accuracy alone. The initial alignment diagnosis used 32 validation examples
+per independent setting, or 576 comparisons. Before alignment, the legacy
+forward first exceeded one Q12 unit of real error at embedding for 567 examples
+and first RMSNorm for nine. Equal host input quantization did not remove all
+later discrepancies. The explicit aligned contract resolves that comparison;
+it does not retroactively make the original dynamic fake-quantized forward
+numerically identical.
+
+\input{tables/legacy_stages}
+Table~\ref{tab:legacy-stages} retains the earlier numerical-stage comparison,
+including FP32 controls with the original additional fine-tuning budget. Similar
+accuracy does not establish equal predictions: the legacy and fixed integer
+forwards can disagree even when their aggregate accuracies are close. The
+aligned-family results use their validation-selected checkpoints and must not
+be substituted into the legacy comparison as if weights and arithmetic were
+unchanged. In particular, later speech checkpoint selection changes some values.
+
+\subsection{Shared HAR Family and Storage Tradeoff}
+\input{tables/shared_accuracy}
+Table~\ref{tab:shared} reports the additional shared HAR family. Its Quality and
+Balanced test means are about 0.11 and 0.14 points below the independent family;
+Energy-Saver is about 0.92 points lower. Deduplicated constant containers average
+approximately 1,245,781 bytes for independent HAR modes and 997,056 for shared,
+a reduction of about 20\%. FP32 shadow parameter bytes fall from 6,474,396 to
+2,158,132 per seed. These are exported/container accounting results, not measured
+physical memory savings. Distinct W8/W4 encodings and mode constants remain,
+and training budgets and selection objectives differ as described in
+Section~\ref{sec:codesign}.
+
+\subsection{Historical Software Ablations}
+\input{tables/legacy_ablations}
+Table~\ref{tab:legacy-ablations} retains the earlier HAR batch-one legacy
+PyTorch study, separate from the final aligned-family table. The comparisons
+use paired initialization seeds but independently trained configurations.
+Adding RTS at equal retained-group count gives a mean change of only 0.023
+points in both listed controls. At equal total processed length of 20 tokens,
+the mean change is 0.238 points with sample SD 0.791. These results do not
+establish a reliable accuracy gain from summaries. They motivate retaining
+matched-token controls and overhead measurements, rather than assuming that
+aggregation necessarily helps. They also cannot replace the required hardware
+precision/drop/RTS/exit ablations.
+
+\subsection{Robustness and Negative Results}
+\input{tables/robustness}
+The predefined exploratory study uses 120 HAR windows (20 per class) and 350
+speech clips (10 per word), shared across families, modes and seeds. HAR
+perturbations include training-standardized Gaussian noise and zeroed normalized
+gyro channels. Speech perturbations add waveform noise at 20 or 10 dB SNR or
+apply amplitude gain 0.5 before the unchanged frontend. Aligned and integer
+implementations remain numerically equal under the verified perturbations.
+
+Table~\ref{tab:robustness} shows that numerical agreement is not robustness:
+missing gyro channels and 10 dB speech noise cause substantial accuracy losses.
+Clean subset accuracy differs from full-test accuracy because the subset is
+small and class balanced. No noise-aware retraining or recovery policy is
+introduced in this evaluation.
+
+\subsection{RTL Verification Across Revisions}
 \input{tables/rtl_coverage}
+Table~\ref{tab:rtl-coverage} records the original broad RTL checkpoint:
+ten core inferences verify 176 logits, and four loaded-platform inferences
+verify another 53. A later December 3 checkpoint separately checks three core
+inferences (47 logits) and five loaded-platform inferences (59 logits).
+The latter exercises all three banks/modes, repeat inference and speech
+checkerboard input. These checkpoints overlap in examples and must not be
+summed into a count of unique dataset inputs or attributed to the latest RTL.
+\input{tables/loaded_cycles}
 
-\subsection{Physical Implementation and Board Results}
-\writingtask{integration and measurement leads}{Populate LUT, FF, DSP, BRAM,
-URAM, post-route Fmax/WNS, and per-block costs from actual reports. Run the full
-test partitions on the board before reporting on-board accuracy. Measure batch-one
-median/p95 latency, whole-board watts, and joules per completed inference.}
+The latest combined timing-fix RTL passes structural checks for 51 entities
+and five packages, all 14 functional suites, one full HAR Quality core case,
+and a loaded HAR Energy-Saver case. Quality produces six exact logits,
+17,974,016 tensor products and zero saturations in 13,439,392 core cycles.
+This is about 7.2\% more cycles than the December 3 Quality core run; pipelining
+improves combinational paths at a scheduling cost. Hosted RTL checks passed at
+the same RTL revision associated with the latest archived synthesis. The full
+December 3 loaded-cycle matrix has not been remeasured on that source, so
+Table~\ref{tab:loaded-cycles} remains explicitly historical.
 
-\subsection{Controlled Baselines and Ablations}
-\writingtask{evaluation lead}{Measure (a) dense static W8A8, (b) static W4A8,
-(c) W4A8 plus group dropping, (d) dropping plus RTS, and (e) RTS plus early exit,
-as required by the controlling plan. Include the same-board Cortex-A53 INT8
-baseline. A runtime Quality mode alone is not a separately built static baseline.}
+\subsection{Integrated Synthesis Progress}
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{figures/synthesis_progress.pdf}
+\caption{Three integrated synthesis checkpoints. Total LUT use includes LUTRAM;
+the dashed 100\% line is capacity. Setup slack remains negative against the
+requested 5 ns clock. These multi-change iterations are not mechanism ablations
+or routed performance measurements.}
+\Description{Two panels show total LUT utilization falling from an over-capacity
+first run to below capacity in the next two, and worst setup slack improving
+while remaining negative.}
+\label{fig:synthesis-progress}
+\end{figure}
+Figure~\ref{fig:synthesis-progress} and Tables~\ref{tab:resources}
+and~\ref{tab:synthesis-progress} show that the initial host-memory and logic-fit
+problems have been narrowed to a fitting synthesis candidate with unresolved
+setup paths. UltraRAM utilization remains high. Synthesis is an important
+feasibility step, but neither an achieved Fmax nor a complete implemented
+system. Physical optimization, routing, final system clocks and board execution
+can change the outcome.
 
-\subsection{Statistics Sensitivity and Prior Work}
-\writingtask{statistics and architecture leads}{Retain paired per-seed outcomes
-and independent measurement windows; justify statistical tests and uncertainty
-without treating repeated examples or adjacent power samples as independent
-replications. Add accuracy--energy Pareto, mechanism ablation, sequence
-sensitivity, and utilization analyses. Stall categories overlap and cannot be
-summed directly. Verify raw/normalized prior-FPGA comparisons and disclose
-model, precision, device, clock, and operation-count differences.}
+\subsection{Required Board Experiments}
+No current table reports measured FPGA latency, watts or joules. The final
+experiment must compare three runtime modes, a separately synthesized dense
+static W8A8 baseline, static W4A8, W4A8 plus dropping, dropping plus RTS, and RTS
+plus early exit. The dense runtime Quality path includes adaptive infrastructure
+and is not interchangeable with a static build. The same-board Cortex-A53 INT8
+baseline is also required.
+
+For each configuration, use batch one, declared clocks and a fixed input order;
+record warm-up count and separate accelerator-only, transfer/preprocessing and
+end-to-end timing. Measure median and p95 latency and acquire timestamped
+whole-board power covering complete inference windows. Instrument identity,
+resolution, sampling rate and calibration belong with the raw traces. At least
+five independent windows are needed for repeat-window uncertainty. Primary
+energy per inference is integrated whole-board energy divided by the number
+of completed inferences; idle-subtracted values are secondary and separately
+labeled. Full-test board logits and class predictions must be checked before
+claiming task accuracy or energy benefits.
+
+\writingtask{measurement and paper leads}{Complete routed resource/timing and
+full-test board results; populate the controlled hardware ablations, CPU
+baseline, accuracy--energy Pareto and uncertainty analysis. Complete the current
+nearest-work/patent review and fair quantitative comparison. These measurements
+cannot be inferred from the software accuracies or synthesis counts above.}

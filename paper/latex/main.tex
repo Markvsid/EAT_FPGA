@@ -6,12 +6,15 @@
 \setcopyright{none}
 \settopmatter{printacmref=false}
 \citestyle{acmnumeric}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 
 \input{metadata}
 \newcommand{\projectname}{EAT-FPGA Lite}
 \newcommand{\writingtask}[2]{\par\noindent\textit{Writing task (#1): #2}\par}
 
 \begin{document}
+\raggedbottom
 \title[Adaptive Execution of Compact Edge Transformers]{EAT-FPGA Lite: Adaptive Execution of Compact Edge Transformers}
 \input{sections/00_abstract}
 \keywords{FPGA, compact Transformers, fixed-point inference, adaptive execution, token pruning}
@@ -21,7 +24,8 @@
 
 \noindent\textbf{Internal working draft.} Author details and CCS terms require
 confirmation. Post-route and board measurements are pending. This document is a
-writing starting point, not a submission-ready or accepted article.
+results draft, not a submission-ready or accepted article. Evidence snapshot:
+9 December 2026; synthesis RTL revision \texttt{bda8b00}.
 
 \input{sections/01_introduction}
 \input{sections/02_related_work}

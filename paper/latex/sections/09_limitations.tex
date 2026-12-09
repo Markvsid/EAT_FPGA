@@ -1,17 +1,33 @@
 \section{Limitations and Discussion}
 \label{sec:limitations}
-Current evidence establishes software numerical agreement and selected
-functional RTL behavior, not FPGA energy efficiency. Physical resources,
-timing, board correctness, measured power, and a calibrated performance model
-remain unresolved. Strong speech noise and missing HAR gyro channels cause
-substantial losses in the saved exploratory robustness study.
+The strongest current claims are exact software numerical alignment at the
+recorded trace points, selected functional RTL correctness, and device-specific
+synthesis resource estimates. Setup timing still fails at the requested 5 ns,
+and neither complete routed implementation nor board correctness is established.
+The energy-oriented mode names and lower operation counts are not measurements
+of energy savings. The initial analytical schedule remains far outside the
+required prediction tolerance.
 
-The scope is one device, short fixed sequences, and resident weights. It cannot
-support a headline DDR weight-traffic reduction claim. Independent and shared
-families have different training budgets; observed accuracy differences do not
-isolate sharing. Existing token fusion/pruning work limits any standalone
-novelty claim for summaries. Negative and inconclusive results must remain in
-the final evaluation.
-\writingtask{technical lead}{Replace provisional limitations with the final
-measurement boundaries, supported shapes, portability/retraining costs, and
-results of the current novelty review. Remove unsupported contribution claims.}
+The models use short fixed sequences, one device target, and on-chip resident
+weights. A headline claim of reduced external DDR weight traffic is therefore
+not supported. Longer analytical sequence sweeps do not establish implemented
+shape support or generality to large language/vision models. No trained energy
+controller, head gating, INT2/W4A4 mode, structured 2:4 sparsity, or DSP subword
+packing is part of this Lite implementation.
+
+Three seeds provide limited information about training variability. Independent
+and shared families have unequal aggregate fine-tuning budgets, and the earlier
+legacy ablations do not fully isolate training effects. Test sets and robustness
+subsets have already been observed; repeated use does not recreate a pristine
+holdout. A final significance analysis must respect paired examples and seed/
+measurement-window dependence. Missing sensors and strong speech noise remain
+observed failure conditions despite exact arithmetic agreement.
+
+Existing pruning/fusion and adaptive FPGA work limits standalone novelty claims
+for summaries or a mode register. The useful research question is whether the
+specific fixed-group integer implementation provides an attributable benefit
+after selection, summaries, buffering, resident memory and control costs are
+measured against appropriate baselines. A result showing little or no benefit
+must remain in the paper. Vendor RAM behavior, physical constraints, tool-version
+portability and PS/DMA host integration also require evidence beyond behavioral
+simulation and OOC synthesis.

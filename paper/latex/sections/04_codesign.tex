@@ -1,43 +1,133 @@
 \section{Algorithm and Hardware Co Design}
 \label{sec:codesign}
-The encoder has four pre-normalized blocks, width $d=128$, four attention heads,
-and feed-forward width 256. It uses RMSNorm, piecewise-linear SiLU, learned
-position embeddings, mean pooling, and classification heads at the final and
-block-two boundaries. The current modes use eight-bit activations; four-bit
-weights do not imply a DSP subword-packing speedup.
-
-After block one, a learned score is reduced within chronological groups of four
-tokens. Stable ranking retains the earlier group on an exact score tie. Each
-retained group contributes four original tokens. Residual Token Summary (RTS)
-adds one importance-weighted summary for every discarded group. With eight
-input groups and $k$ retained groups, the later sequence length is
-\begin{equation}
-  N_{\mathrm{RTS}}=4k+(8-k).
-\end{equation}
-In real-valued form, a group's summary uses weights $|s_i|+1$; its implementation
-uses the frozen fixed-point representation, rounding, and checked widths.
-Compaction preserves chronological order.
+\subsection{Finite Execution Modes}
+The encoder contains four pre-normalized blocks with width 128, four attention
+heads, and feed-forward width 256. Learned absolute positions are added before
+gating. RMSNorm\cite{rmsnorm}, piecewise-linear SiLU, residual addition, mean pooling over
+actual tokens and a classification head form the remaining computation. A
+second head supports the block-two exit. A mode selects an explicit depth,
+rather than a confidence threshold that may exit at arbitrary layers.
 
 \begin{table}
-\caption{Current mode configuration. Token counts apply after the first block.}
-\label{tab:modes}
-\centering
-\begin{tabular}{lccc}
-\toprule
-Mode & Weight bits & Later tokens & Executed blocks \\
-\midrule
+\caption{Legal mode configurations. Later token counts apply after block one;
+all modes start with 32 tokens and use eight-bit projection activations.}
+\label{tab:modes}\centering
+\begin{tabular}{lccc}\toprule
+Mode & Weight bits & Later tokens & Blocks \\\midrule
 Quality & 8 & 32 & 4 \\
 Balanced & 4 & 26 & 4 \\
-Energy-Saver & 4 & 20 & 2 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Energy-Saver & 4 & 20 & 2 \\\bottomrule
+\end{tabular}\end{table}
 
-The frozen default uses independently trained modes. A separately published
-shared HAR family uses one shadow parameter set per seed, with mode-specific
-calibration and encoded constants. These families have different training
-budgets and must not be compared as an isolated sharing experiment.
-\writingtask{model lead}{Document training losses, checkpoint selection,
-straight-through surrogates, calibration, and exact integer summary arithmetic.
-Present dropping and RTS controls at both equal retention and equal processed
-sequence length.}
+The names identify configurations, not already measured power levels.
+W4A8 reduces encoded weight bytes but does not implement two products per DSP
+or guarantee a twofold throughput improvement. State outside the projection
+operands is wider than eight bits, as specified below.
+
+\subsection{Chronological Groups and Residual Summaries}
+A learned scalar projection scores the 32 token states after block one.
+For group $g$, let $I_g$ contain four consecutive original tokens and $s_i$ be
+its token scores. Selection ranks the integer group sums
+\begin{equation}
+ a_g=\sum_{i\in I_g}s_i,
+\end{equation}
+with the earlier group winning an exact tie. Quality bypasses reduction;
+Balanced retains six groups and Energy-Saver four. Original positions are
+already encoded in the states. Compaction preserves chronological group order
+and the original order inside retained groups.
+
+Every discarded group contributes one Residual Token Summary (RTS). In real
+notation its state is
+\begin{equation}
+ \bar{\mathbf{x}}_g=
+ \frac{\sum_{i\in I_g} (|s_i|+1)\mathbf{x}_i}
+      {\sum_{i\in I_g}(|s_i|+1)}.
+\label{eq:rts}
+\end{equation}
+The integer implementation uses $|s_i|+4096$ for the Q12 importance weights,
+weighted sums at checked widths, division with ties rounded to even, and
+explicit state narrowing.
+This rule uses score magnitude for summary weighting even though group ranking
+uses signed sums. A summary occupies its discarded group's place in the
+compacted temporal sequence. For eight groups and $k$ retained groups,
+\begin{equation}
+ N'=4k+(8-k),
+\end{equation}
+giving 26 and 20 later tokens. Summary weighting/division and subsequent
+processing are included when assessing RTS overhead. Comparing $k$ retained
+groups with and without summaries changes both information and token count;
+equal-total-token controls are needed as well.
+
+\subsection{Training and Checkpoint Selection}
+The study uses seeds 17, 29 and 43. Original FP32 encoders were trained locally
+for 30 epochs; no downloaded pretrained backbone is used. Independent mode
+fine-tuning starts from the corresponding local base checkpoint, with 30 epochs
+for HAR and five for speech. The recorded configuration uses AdamW\cite{adamw}, batch size
+128, learning rate $3\times10^{-4}$, weight decay 0.01, cosine decay, and gradient
+norm clipping at one. The original runs used the Apple MPS backend; their seed
+settings do not by themselves establish bitwise reproducibility across devices.
+
+The original training objective uses the selected classification head. When
+the full-depth head is active and the auxiliary head is present, its
+cross-entropy is added with weight 0.3. The Energy-Saver configuration trains
+its exit prediction directly. Quantizers use straight-through approximations;
+selection uses a retained-feature scorer surrogate rather than an exact
+derivative through ranking. These design choices differ from an energy-aware
+training objective: no measured hardware energy appears in the loss.
+
+A later alignment study introduces the explicit deployment forward without
+changing the frozen calibration. Each independent mode receives three full
+HAR epochs or one speech epoch on CPU, with deterministic algorithms and one
+thread per worker. AdamW learning rate is $3\times10^{-5}$, with batch 128,
+weight decay 0.01, cosine decay and clipping at one. The loss is primary
+cross-entropy only in this stage. Epoch zero is eligible; strictly higher
+validation accuracy replaces it, while ties keep the earlier checkpoint.
+Fourteen of 18 settings retain epoch zero, including all nine HAR settings.
+Thus, the fine-tuning ran but did not generally yield a validation-selected
+weight update. Selected accuracy is nondecreasing by construction and is not
+an unbiased estimate of generalization improvement.
+
+An additional shared HAR family uses one common shadow parameter set per seed
+and uniformly samples the mode per minibatch during 30 total fine-tuning epochs.
+Independent HAR modes receive 30 epochs each, or 90 in aggregate. The shared
+family therefore has a different training budget and checkpoint objective;
+its accuracy difference cannot be attributed to sharing alone. Mode-specific
+quantization encodings and calibration constants remain necessary.
+
+\subsection{Fixed-Point Forward and Calibration}
+Normalized host input is quantized to signed INT8 using a training-calibrated
+power-of-two scale. Every projection uses signed INT8 activation operands and
+signed INT4 or INT8 weights, with per-output-channel weight scales. Linear
+accumulators are signed 40-bit; bias shares that domain. Positive per-channel
+Q24 multipliers convert the accumulated value back to signed 24-bit Q12 state.
+Products are formed at their checked full width before narrowing. Every right
+shift and division uses round-to-nearest, ties-to-even. Saturation is explicit
+at declared state/activation boundaries; other range violations are errors.
+
+RMSNorm forms a rounded integer mean square, adds epsilon 168 in Q24, and uses
+leading-one normalization with a 1,024-entry Q30 reciprocal-square-root table,
+parity correction and Q14 gamma. SiLU is piecewise-linear interpolation at
+integer knots from $-4$ through $4$; below $-4$ the result is zero and above $4$
+it is the input. Its tail discontinuity is part of the approximation, not exact
+SiLU. Exponentials use 4,097 Q20 entries for $\exp(-x)$ at Q8 addresses over
+$[0,16]$; more negative contributions truncate to zero. QKV quantization has
+separately calibrated exponents. NumPy INT64 containers do not imply 64-bit
+storage for every hardware state.
+
+\subsection{Independent Numerical Alignment}
+The aligned training model independently implements these forward operations
+in PyTorch; it does not call the NumPy reference or native integer kernel.
+A custom autograd function returns the exact forward value and supplies a
+floating surrogate gradient. Backward normalization, activation and attention
+are approximate derivatives; exact forward agreement is not a claim of an
+exact derivative through discrete integer arithmetic.
+
+Bounded matrix emulation uses floating GEMM only where exact integer
+representation is proven. INT8 products with at most 256 summands have absolute
+partial-sum bound $2^{22}$, below the FP32 integer limit $2^{24}$. Signed
+24-bit QK over 32 elements is bounded by $2^{51}$, below the FP64 limit
+$2^{53}$. Q20 coefficients times signed 24-bit values over eight keys are
+bounded by $2^{46}$. Range/shape checks and highest FP32 matmul precision are
+required. Other arithmetic uses integer containers. The independent reference
+is integer-only; the PyTorch emulator is neither an integer-only runtime nor
+a hardware speed model.

@@ -1,6 +1,6 @@
 # TRETS submission preparation
 
-Journal guide checked 18 November 2026:
+Journal guide checked 9 December 2026:
 <https://trets.cse.sc.edu/tretsauthors.php>. Recheck the live portal before submission.
 The controlling Word research plan remains authoritative for project evidence.
 
@@ -34,8 +34,8 @@ The controlling Word research plan remains authoritative for project evidence.
 - [ ] Measure board ablations (a)–(e) for precision, dropping, RTS and early exit.
 - [ ] Report declared accelerator/end-to-end boundaries, median/p95 latency,
   whole-board watts/joules and repeat-window uncertainty with raw traces.
-- [ ] Calibrate the cycle model; preserve its original approximately 17×/32×
-  underestimate against the recorded core/peripheral simulation boundaries.
+- [ ] Calibrate the cycle model; preserve the original estimates and the recorded
+  discrepancies (about 18–34 times at the December 3 boundaries).
 - [ ] Report effective operation counts and avoid summing overlapping stall classes.
 - [ ] Retain limitations, negative results, previously observed-test disclosure and
   unmatched training-budget caveats. No energy-saving claim follows from MACs.
@@ -45,3 +45,17 @@ The controlling Word research plan remains authoritative for project evidence.
 Run `python3 scripts/check_project.py --submission` from this directory after
 removing placeholders. It intentionally fails today and does not replace human
 scientific, accessibility, reference or policy review.
+
+## Evidence already populated in this writing draft
+
+- [x] Frozen three-seed software accuracy, shared-HAR tradeoff and robustness.
+- [x] Training/calibration, independent fixed-point forward and gradient limits.
+- [x] Historical numerical-stage and paired-seed software ablation results.
+- [x] Version-separated core/loaded simulation coverage, counters and cycles.
+- [x] Three integrated synthesis checkpoints, latest resources and failing timing.
+- [x] Hashed source snapshots, generated tables and two reproducible vector plots.
+- [x] Explicit negative results, previously observed-test disclosure and limits.
+
+These checks record manuscript content, not passage of the research gates.
+The remaining hardware measurements are described as a protocol rather than
+filled with estimates. Author identities remain deferred.
