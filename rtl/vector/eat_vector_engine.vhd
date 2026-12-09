@@ -38,7 +38,7 @@ entity eat_vector_engine is
 end entity;
 
 architecture rtl of eat_vector_engine is
-  type phase_t is (IDLE,COLLECT,COLLECT_DRAIN,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,RSQRT_ODD_WAIT,RSQRT_SCALE,RSQRT_SHIFT,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
+  type phase_t is (IDLE,COLLECT,COLLECT_DRAIN,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,VAR_EXPONENT,VAR_INDEX,RSQRT_REQ,RSQRT_RSP,RSQRT_ODD_WAIT,RSQRT_SCALE,RSQRT_SHIFT,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
                    NORM_MULTIPLY,NORM_MULTIPLY_WAIT,NORM_ROUND,NORM_GAMMA_MULTIPLY,NORM_GAMMA_WAIT,NORM_GAMMA_ROUND,
                    NORM_SATURATE,NORM_WRITE,KNOT_REQ,KNOT_RSP,KNOT_MULTIPLY,KNOT_MULTIPLY_WAIT,KNOT_ROUND,KNOT_WRITE,EMIT,DONE);
   signal phase : phase_t := IDLE;
@@ -52,6 +52,9 @@ architecture rtl of eat_vector_engine is
   signal sum_squares,coefficient : signed(63 downto 0) := (others=>'0');
   signal variance : unsigned(63 downto 0) := (others=>'0');
   signal power : integer range -24 to 39 := 0;
+  -- Variance -> leading-one exponent -> LUT index is split over VAR_DIV_WAIT,
+  -- VAR_EXPONENT and VAR_INDEX, once per row.
+  signal variance_exponent : natural range 0 to 63 := 0;
   signal request_reg : param_req_t := C_PARAM_REQ_IDLE;
   signal knot_index : natural range 0 to 7 := 0;
   signal first_knot : state_t;
@@ -185,7 +188,6 @@ begin
   end process;
   process(clk_i)
     variable var_signed,result_value : signed(63 downto 0);
-    variable var_unsigned : unsigned(63 downto 0);
     variable exponent,shift_amount,half_power,index_value,frac : integer;
     variable bad,finished_value,saturation_occurred : boolean;
   begin
@@ -225,14 +227,20 @@ begin
             if divide_zero='1' or divide_overflow='1' then status_o<=('0','1','1',ERR_OVERFLOW,command.ctx);phase<=DONE;
             else
               var_signed:=divide_result+C_NORM_EPSILON_Q24;
-              var_unsigned:=unsigned(var_signed);variance<=var_unsigned;
-              exponent:=0;for i in 0 to 63 loop if var_unsigned(i)='1' then exponent:=i;end if;end loop;
-              power<=exponent-24;shift_amount:=exponent-10;
-              if shift_amount>=0 then index_value:=to_integer(shift_right(var_unsigned,shift_amount))-1024;
-              else index_value:=to_integer(shift_left(var_unsigned,-shift_amount))-1024;end if;
-              request_reg<=(CONST_RSQRT,to_unsigned(index_value,C_MEM_ADDR_BITS),command.ctx.model_bank,(others=>'0'));phase<=RSQRT_REQ;
+              variance<=unsigned(var_signed);phase<=VAR_EXPONENT;
             end if;
           end if;
+          when VAR_EXPONENT =>
+            exponent:=0;for i in 0 to 63 loop if variance(i)='1' then exponent:=i;end if;end loop;
+            variance_exponent<=exponent;power<=exponent-24;phase<=VAR_INDEX;
+          when VAR_INDEX =>
+            if G_OPERATION="rmsnorm" then
+              shift_amount:=variance_exponent-10;
+              if shift_amount>=0 then index_value:=to_integer(shift_right(variance,shift_amount))-1024;
+              else index_value:=to_integer(shift_left(variance,-shift_amount))-1024;end if;
+              request_reg<=(CONST_RSQRT,to_unsigned(index_value,C_MEM_ADDR_BITS),command.ctx.model_bank,(others=>'0'));
+            end if;
+            phase<=RSQRT_REQ;
           when RSQRT_REQ => if param_req_ready_i='1' then phase<=RSQRT_RSP;end if;
           when RSQRT_RSP => if G_OPERATION="rmsnorm" and param_rsp_valid_i='1' then
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or unsigned(param_rsp_i.data)>2**30 then
