@@ -54,10 +54,34 @@ architecture rtl of eat_model_memory is
  signal a_data:std_logic_vector(63 downto 0);
  signal a_tag:unsigned(15 downto 0);
  signal a_address:natural range 0 to TOTAL_WORDS-1:=0;
+ -- Region prefixes are registered from the counts. A count write blocks
+ -- acceptance for the following cycle so the next request sees new prefixes.
+ type prefix_row_t is array(0 to 8) of natural range 0 to C_IMAGE_PROFILE_WORDS+9*C_IMAGE_BANK_WORDS;
+ type prefixes_t is array(0 to G_BANKS-1) of prefix_row_t;
+ signal prefixes:prefixes_t;
+ signal counts_settled:std_logic:='0';
+ type bank_bases_t is array(0 to G_BANKS-1) of natural;
+ function bank_bases return bank_bases_t is
+  variable result:bank_bases_t;
+ begin
+  for bank in result'range loop result(bank):=bank*G_WORDS_PER_BANK;end loop;
+  return result;
+ end function;
+ constant BANK_BASE:bank_bases_t:=bank_bases;
 begin
  assert G_BANKS<=C_MODEL_BANKS and G_WORDS_PER_BANK>=C_IMAGE_PROFILE_WORDS report "Invalid model RAM capacity" severity failure;
  advance<=not full or rsp_ready_i;
- req_ready_o<=(not a_valid or advance) and not rst_i;rsp_valid_o<=full and not rst_i;
+ req_ready_o<=(not a_valid or advance) and counts_settled and not rst_i;
+ prefix_registers:process(clk_i)
+  variable sum:natural;
+ begin
+  if rising_edge(clk_i) then
+   for bank in 0 to G_BANKS-1 loop
+    sum:=C_IMAGE_PROFILE_WORDS;
+    for i in 0 to 8 loop prefixes(bank)(i)<=sum;sum:=sum+counts(bank)(i);end loop;
+   end loop;
+  end if;
+ end process;rsp_valid_o<=full and not rst_i;
  with read_selection select rsp_o.data<=
   ultra_data when ULTRA_READ,
   block_data when BLOCK_READ,
@@ -69,11 +93,13 @@ begin
  begin
   if rising_edge(clk_i) then
    if rst_i='1' then
-    full<='0';a_valid<='0';counts<=(others=>(others=>0));read_selection<=NO_READ;
+    full<='0';a_valid<='0';counts_settled<='0';counts<=(others=>(others=>0));read_selection<=NO_READ;
     rsp_o.tag<=C_MEM_RSP_IDLE.tag;rsp_o.error<=C_MEM_RSP_IDLE.error;
    else
+    counts_settled<='1';
     if advance='1' then
-     full<=a_valid;
+     -- The access stage takes the pending request; a new one may replace it below.
+     full<=a_valid;a_valid<='0';
      if a_valid='1' then
       read_selection<=NO_READ;rsp_o.tag<=a_tag;rsp_o.error<=flag(a_error);
       if a_error then null;
@@ -108,12 +134,11 @@ begin
       end loop;
       if not found then bad:=true;
       elsif kind=CONST_PROFILE then
-       if relative>=C_IMAGE_PROFILE_WORDS then bad:=true;else physical:=bank*G_WORDS_PER_BANK+relative;end if;
+       if relative>=C_IMAGE_PROFILE_WORDS then bad:=true;else physical:=BANK_BASE(bank)+relative;end if;
       else
-       kind_index:=constant_kind_t'pos(kind);prefix:=C_IMAGE_PROFILE_WORDS;
-       for i in 0 to 8 loop if i<kind_index then prefix:=prefix+counts(bank)(i);end if;end loop;
+       kind_index:=constant_kind_t'pos(kind);prefix:=prefixes(bank)(kind_index);
        if relative>=counts(bank)(kind_index) or prefix+relative>=G_WORDS_PER_BANK then bad:=true;
-       else physical:=bank*G_WORDS_PER_BANK+prefix+relative;end if;
+       else physical:=BANK_BASE(bank)+prefix+relative;end if;
       end if;
      end if;
      write_word:=req_i.write_enable='1' and req_i.write_strobe/=x"00";
@@ -126,9 +151,9 @@ begin
         else
          new_length:=to_integer(unsigned(req_i.write_data));total:=C_IMAGE_PROFILE_WORDS+new_length;
          for i in 0 to 8 loop if i/=kind_index then total:=total+counts(bank)(i);end if;end loop;
-         if total>G_WORDS_PER_BANK then bad:=true;else counts(bank)(kind_index)<=new_length;end if;
+         if total>G_WORDS_PER_BANK then bad:=true;else counts(bank)(kind_index)<=new_length;counts_settled<='0';end if;
         end if;
-       elsif relative=0 then counts(bank)<=(others=>0);end if;
+       elsif relative=0 then counts(bank)<=(others=>0);counts_settled<='0';end if;
       elsif req_i.write_strobe/=x"ff" and kind/=CONST_WEIGHT then bad:=true;
       elsif not valid_constant(kind,signed(req_i.write_data)) then bad:=true;end if;
      end if;
