@@ -1,15 +1,38 @@
 # KV260 timing handoff, 9 December 2026 (Windows)
 
 Where `ian/rmsnorm-collect-pipeline` stands, and what to pick up next.
+Updated on the afternoon of 9 December. The overnight version is in git
+history at `67c4408`.
 
-## Verified on this branch (head `97a26e0`)
+## Verified on this branch
 
-- **The integrated wrapper fits.** `f50fc47` synthesized at 57.19% LUT as
-  Logic (102.57% on 8 December). See
-  [kv260_wrapper_synthesis_2026_12_09](../../validation/kv260_wrapper_synthesis_2026_12_09/README.md).
-- **Setup timing still fails at 5 ns.** WNS is −4.447 ns, with 1,503 failing
-  endpoints (grouped in that README). Hold passes.
-- Standalone 5 ns synthesis results (OOC, Vivado 2025.2.1):
+- **The integrated wrapper fits, with more room.** The latest synthesis
+  (`bda8b00`) uses 46.76% of LUTs as logic. It was 57.19% on `f50fc47` and
+  102.57% on 8 December. See
+  [kv260_wrapper_synthesis_2026_12_09_bda8b00](../../validation/kv260_wrapper_synthesis_2026_12_09_bda8b00/README.md).
+- **Setup timing still fails at 5 ns, but less.** WNS is −3.268 ns (it was
+  −4.447 ns), TNS is −818.6 ns (−4,469.7 ns), and 1,220 endpoints fail
+  (1,503). Hold passes.
+- Three timing fixes, each tested before it went on this branch:
+
+  | Commit | Fix | Target path | Result in the wrapper |
+  | --- | --- | --- | --- |
+  | `2d8c58d` | Tensor engine output scaling split into SCALE_MULTIPLY/WAIT/ROUND/WRITE | `unit_t` internal, −3.735 ns | No longer failing |
+  | `f469c52` | Registered per-region model-memory base and limit tables | Model-memory accept decode | Arbiter → `model_ram` (−4.447 ns) no longer failing. New `model_ram` internal paths fail by −1.398 ns |
+  | `bda8b00` | Shared streaming `eat_profile_checker` replaces the one-cycle `valid_profile` in the encoder | `profile_data` → status/phase/raw_word, −3.392 ns | No longer failing; the encoder fell by about 13,500 LUTs net of the checker |
+
+  `a5ae73c` adds the checker to `RTL_OUTLINE.md`.
+- Local Windows GHDL 6.0.0 on the combined three-fix RTL:
+  - `check_vhdl`: 51 entities.
+  - All 14 fast suites.
+  - `test_core --case har_quality_seed17`: 6/6 exact logits, 13,439,392
+    cycles (+3.66% against `f50fc47`).
+  - `test_system --case har_energy_saver_seed17 --bank 2`: passed.
+  - A scratch bench compared the loader with `valid_profile` over every
+    single-word mutation of the four exported profiles, and they matched
+    every time.
+- Standalone 5 ns synthesis results (OOC, Vivado 2025.2.1), not rerun
+  since the fixes:
 
   | Block | WNS |
   | --- | ---: |
@@ -20,61 +43,37 @@ Where `ian/rmsnorm-collect-pipeline` stands, and what to pick up next.
   | mean pool | +1.839 ns |
   | model memory (`97a26e0`) | −0.410 ns |
 
-- Local Windows GHDL 6.0.0 results:
-  - `f50fc47`: `check_vhdl`; vector cases 30/30; loader and model_memory
-    suites; full HAR-quality encoder 6/6 exact logits.
-  - `97a26e0`: model_memory and loader suites; loaded-platform
-    `har_energy_saver_seed17` bank 2 passed.
-- Hosted CI: the `716d29d` run failed through job timeouts, not logit
-  mismatches. `8fcc9ad` fixed the simulation slowdown behind them. The later
-  runs had not finished when work paused.
-- Not yet done:
-  - `97a26e0` has not been through the wrapper synthesis.
-  - The model_memory change adds one cycle per model-memory access; the cycle
-    counts recorded against it are not yet updated.
+## Remaining failing paths (wrapper, `bda8b00`)
 
-## Unverified work, saved on `wip/kv260-timing-drafts`
+| Worst | Paths | Destination ← source |
+| ---: | ---: | --- |
+| −3.268 ns | 6 | tensor engine ← sequencer (`cmd_i` dimension multiplies in IDLE) |
+| −1.770 ns | 65 | tensor engine ← `attention_results` |
+| −1.398 ns | 767 | `model_ram` internal: request address → `counts` enable, and `counts` → `region_limits` |
+| −0.811 ns | 22 | encoder attention response ← `qkv_storage` |
+| −0.155 ns and smaller | 360 | storage banks ← sequencer |
 
-The branch is one commit on top of `97a26e0`. It compiles, and `check_vhdl`
-passes (51 entities). It was stopped during the fast suites, so **treat it as
-untested**.
+## In progress, not on this branch
 
-1. **Tensor engine output scaling** (`eat_tensor_engine.vhd`): the selected
-   accumulator is registered. The bias is added while the multiplier is
-   requested, and the product goes through two registers, then rounding. New
-   phases SCALE_MULTIPLY/WAIT/ROUND/WRITE. Target: the −3.735 ns
-   `unit_t` internal paths.
-2. **Model memory region tables** (`eat_model_memory.vhd`): per-region
-   physical base and limit are registered from the counts, so the accept
-   decode is a lookup plus one add. Target: the −0.410 ns address decode.
-3. **Shared profile checker** (new `rtl/memory/eat_profile_checker.vhd`): the
-   loader's streaming `valid_profile` check moves into an entity. The encoder
-   uses it instead of evaluating `valid_profile` over all 164 words in one
-   cycle, and gains one wait phase. Target: the −3.39 ns `profile_data` →
-   status/phase/raw_word paths.
-   - Includes `profile_counts_t` in `eat_types_pkg`, the inventory entry, the
-     `sources.f` order and a regenerated `IMPLEMENTATION_STATUS.md`.
-   - `RTL_OUTLINE.md` is not updated yet.
-4. `tb_profile_equivalence.vhd`: the scratch bench that mutates each profile
-   word and compares the loader with `valid_profile`. To run it, analyze it
-   after `sources.f` with generics G_MODE, G_WORKLOAD and
-   G_PATH=`rtl/build/resident_images/<case>/`.
+- **Model-memory counts fix.** This moves the count-write capacity check and
+  `counts` update off the accept cycle, and replaces the 9-deep prefix-sum
+  chain with registered prefix sums. Each count write then takes about 4
+  cycles instead of 2, and only during loading. The draft passes the
+  model-memory benches: bank isolation at small and production depth, plus
+  all four resident images. It has not been through the other suites or
+  synthesis, so it is held back from this branch.
+- **Loaded-platform kernel cycles.** These have not been re-measured against
+  the 3 December comparison: quality on bank 0, balanced on bank 1, and
+  energy-saver on bank 2 run twice.
+- Hosted CI on the latest push had not finished when this was written.
 
-To continue, run these on the WIP branch:
+## Next steps
 
-- `check_vhdl.py`
-- `test_rtl.py` (all fast suites)
-- the equivalence bench on the four cases
-- `test_core.py --case har_quality_seed17`
-- one `test_system.py` case
+1. Finish testing the model-memory counts fix: `check_vhdl`, all fast suites,
+   `test_core`, one `test_system` case, and a standalone 5 ns
+   `--diagnostic-top eat_model_memory` synthesis. Then commit it here.
+2. Sequencer → tensor engine, then `attention_results` → tensor engine.
+3. Re-measure loaded-platform cycles and re-run the wrapper synthesis. It
+   needs about 15 GiB free.
 
-Then:
-
-1. Restore `rtl/build` (`git restore -- rtl/build`).
-2. Commit each fix separately on the PR branch.
-3. Re-run the integrated wrapper synthesis. It needs about 15 GiB free, so
-   close other apps first.
-
-Remaining timing work after that: sequencer → tensor engine (−3.389 ns,
-`cmd_i` dimension multiplies in IDLE), activation bank → tensor engine
-(−1.741 ns), and the smaller storage paths.
+After each local test run, restore `rtl/build` (`git restore -- rtl/build`).
