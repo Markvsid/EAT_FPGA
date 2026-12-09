@@ -33,7 +33,18 @@ architecture rtl of eat_mean_pool is
   type phase_t is (IDLE,COLLECT,DIV_START,DIV_WAIT,EMIT,DONE);
   signal phase : phase_t := IDLE;
   signal command : vector_cmd_t := C_VECTOR_CMD_IDLE;
-  signal sums : wide_vec_t(0 to C_MAX_MATRIX_COLS-1);
+  -- Per-feature sums live in eight lanes of distributed RAM (feature mod 8,
+  -- word feature/8) rather than 384 registers with variable-index adders.
+  -- Each accepted beat reads, adds and writes its eight lanes; the first token
+  -- writes its values directly, which replaces clearing every sum on a
+  -- command. |x| <= 2**23 over at most C_MAX_TOKENS rows fits C_SUM_BITS, so
+  -- the values passed to the divider equal the former 64-bit sums.
+  constant C_SUM_BITS : natural := C_STATE_BITS+6;
+  constant C_SUM_WORDS : natural := (C_MAX_MATRIX_COLS+C_LANES-1)/C_LANES;
+  subtype sum_t is signed(C_SUM_BITS-1 downto 0);
+  type sum_vec_t is array(natural range <>) of sum_t;
+  signal collect_sums,divide_sums : sum_vec_t(0 to C_LANES-1);
+  attribute ram_style : string;
   signal token : natural range 0 to C_MAX_TOKENS-1 := 0;
   signal feature,output_base : natural range 0 to C_MAX_MATRIX_COLS-1 := 0;
 
@@ -42,7 +53,24 @@ architecture rtl of eat_mean_pool is
   signal divide_ready,divide_valid,divide_zero,divide_overflow:std_logic;
   signal divide_result,divide_numerator:wide_t;
 begin
-  divide_numerator<=sums(divide_index);
+  assert C_MAX_TOKENS<=2**(C_SUM_BITS-C_STATE_BITS-1) report "Mean-pool sums may exceed C_SUM_BITS" severity failure;
+  sum_banks:for lane in 0 to C_LANES-1 generate
+    signal memory : sum_vec_t(0 to C_SUM_WORDS-1);
+    attribute ram_style of memory : signal is "distributed";
+  begin
+    process(clk_i)
+    begin
+      if rising_edge(clk_i) then
+        if rst_i='0' and phase=COLLECT and s_valid_i='1' and feature+lane<command.features then
+          if token=0 then memory(feature/C_LANES)<=resize(s_data_i.data(lane),C_SUM_BITS);
+          else memory(feature/C_LANES)<=collect_sums(lane)+resize(s_data_i.data(lane),C_SUM_BITS);end if;
+        end if;
+      end if;
+    end process;
+    collect_sums(lane)<=memory(feature/C_LANES);
+    divide_sums(lane)<=memory(divide_index/C_LANES);
+  end generate;
+  divide_numerator<=resize(divide_sums(divide_index mod C_LANES),64);
   divider:entity work.eat_round_divide(rtl) port map(clk_i=>clk_i,rst_i=>rst_i,s_valid_i=>flag(phase=DIV_START),s_ready_o=>divide_ready,
     numerator_i=>divide_numerator,denominator_i=>to_unsigned(command.tokens,64),m_valid_o=>divide_valid,m_ready_i=>flag(phase=DIV_WAIT),
     quotient_o=>divide_result,divide_by_zero_o=>divide_zero,overflow_o=>divide_overflow);
@@ -69,7 +97,7 @@ begin
       else
         case phase is
           when IDLE => if cmd_valid_i='1' then
-            command<=cmd_i;sums<=(others=>(others=>'0'));token<=0;feature<=0;output_base<=0;
+            command<=cmd_i;token<=0;feature<=0;output_base<=0;
             if cmd_i.tokens=0 or cmd_i.features=0 then status_o<=('0','1','1',ERR_DIMENSION,cmd_i.ctx);phase<=DONE;
             else status_o<=('1','0','0',ERR_NONE,cmd_i.ctx);phase<=COLLECT;end if;
           end if;
@@ -79,7 +107,6 @@ begin
             for i in 0 to C_LANES-1 loop
               if feature+i<command.features then
                 if s_data_i.keep(i)/='1' then bad:=true;end if;
-                sums(feature+i)<=sums(feature+i)+resize(s_data_i.data(i),64);
               elsif s_data_i.keep(i)/='0' then bad:=true;end if;
             end loop;
             if bad then status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
