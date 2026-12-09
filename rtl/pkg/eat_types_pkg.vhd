@@ -54,6 +54,8 @@ package eat_types_pkg is
   type act_vec_t is array(natural range <>) of act_t;
   type acc_vec_t is array(natural range <>) of acc_t;
   type wide_vec_t is array(natural range <>) of wide_t;
+  -- Profile region counts (words 16..24), clipped to 2**30 as eat_image_pkg.number.
+  type profile_counts_t is array(0 to 8) of natural range 0 to 2**30;
   type exp_vec_t is array(natural range <>) of exp_t;
   type score_vec_t is array(natural range <>) of score_t;
   type av_vec_t is array(natural range <>) of av_acc_t;

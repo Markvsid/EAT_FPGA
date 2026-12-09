@@ -1725,6 +1725,35 @@
       ]
     },
     {
+      "name": "eat_profile_checker",
+      "path": "rtl/memory/eat_profile_checker.vhd",
+      "group": "memory",
+      "role": "Streaming valid_profile check over profile words delivered in order; shared by the loader and the encoder.",
+      "status": "implemented",
+      "stage": 2,
+      "generics": [],
+      "ports": [
+        {"name": "clk_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "rst_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "start_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "word_valid_i", "direction": "in", "type": "std_logic", "idle": "'0'"},
+        {"name": "word_index_i", "direction": "in", "type": "natural range 0 to C_IMAGE_PROFILE_WORDS-1", "idle": "0"},
+        {"name": "word_i", "direction": "in", "type": "signed(63 downto 0)", "idle": "(others => '0')"},
+        {"name": "identity_i", "direction": "in", "type": "identity_t", "idle": "(others => '0')"},
+        {"name": "ok_o", "direction": "out", "type": "boolean", "idle": "false"},
+        {"name": "workload_o", "direction": "out", "type": "natural range 0 to 2**30", "idle": "0"},
+        {"name": "mode_o", "direction": "out", "type": "natural range 0 to 2**30", "idle": "0"},
+        {"name": "counts_o", "direction": "out", "type": "profile_counts_t", "idle": "(others => 0)"}
+      ],
+      "dependencies": [],
+      "verification": "Equivalent to eat_image_pkg.valid_profile on every single-word mutation of the four exported profiles; exercised through the loader and full inference.",
+      "functional_tests": [
+        "rtl/scripts/test_loader.py",
+        "rtl/scripts/test_core.py",
+        "rtl/scripts/test_system.py"
+      ]
+    },
+    {
       "name": "eat_constant_loader",
       "path": "rtl/memory/eat_constant_loader.vhd",
       "group": "memory",
@@ -1896,7 +1925,9 @@
           "idle": "C_MEM_RSP_IDLE"
         }
       ],
-      "dependencies": [],
+      "dependencies": [
+        "eat_profile_checker"
+      ],
       "verification": "Exact golden vectors plus stalls/reset/tails; see RTL_OUTLINE.md",
       "functional_tests": [
         "rtl/scripts/test_loader.py",
@@ -5236,6 +5267,7 @@
         "eat_group_scorer",
         "eat_group_selector",
         "eat_mean_pool",
+        "eat_profile_checker",
         "eat_position_add",
         "eat_pwl_silu",
         "eat_residual_add",
