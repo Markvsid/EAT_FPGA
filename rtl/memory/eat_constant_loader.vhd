@@ -54,7 +54,25 @@ architecture rtl of eat_constant_loader is
   signal contexts : contexts_t := (others=>C_CONTEXT_IDLE);
   signal expected,progress : bank_counts_t := (others=>(others=>0));
   signal valid_banks,profile_ready : std_logic_vector(C_MODEL_BANKS-1 downto 0) := (others=>'0');
-  signal profile : profile_t := (others=>(others=>'0'));
+  -- The profile is checked word by word, one cycle after each word is
+  -- accepted, with the same rules as eat_image_pkg.valid_profile. Only the
+  -- words later rules depend on are kept. Checking stops at the first failed
+  -- rule, as valid_profile returns early, so depth/mode products are only
+  -- formed once the mode rule has bounded them.
+  function word_number(v:signed) return natural is
+  begin
+    if v<0 or v>2**30 then return 2**30;else return to_integer(v);end if;
+  end function;
+  type profile_counts_t is array(0 to 8) of natural range 0 to 2**30;
+  type slot_words_t is array(0 to 3) of signed(63 downto 0);
+  signal check_pending,profile_ok : boolean := false;
+  signal check_index : natural range 0 to C_IMAGE_PROFILE_WORDS-1 := 0;
+  signal check_value : signed(63 downto 0) := (others=>'0');
+  signal profile_workload,profile_mode,profile_depth : natural range 0 to 2**30 := 0;
+  signal profile_speech : boolean := false;
+  signal profile_word11 : signed(63 downto 0) := (others=>'0');
+  signal profile_counts : profile_counts_t := (others=>0);
+  signal slot_words : slot_words_t := (others=>(others=>'0'));
   signal command : transfer_cmd_t := C_TRANSFER_CMD_IDLE;
   signal transfer_identity : identity_t := (others=>'0');
   signal index : natural range 0 to C_IMAGE_BANK_WORDS-1 := 0;
@@ -80,12 +98,83 @@ begin
   process(clk_i)
     variable bank,count,offset : natural;
     variable ready : boolean;
+    variable ok : boolean;
+    variable v : signed(63 downto 0);
+    variable i,nv,classes,slot,part,bits,n,k,span : natural;
   begin
     if rising_edge(clk_i) then
       if rst_i='1' then
         phase<=IDLE;status_o<=C_STATUS_IDLE;valid_banks<=(others=>'0');profile_ready<=(others=>'0');
         expected<=(others=>(others=>0));progress<=(others=>(others=>0));identities<=(others=>(others=>'0'));
+        check_pending<=false;
       else
+        if check_pending then
+          check_pending<=false;
+          i:=check_index;v:=check_value;nv:=word_number(v);ok:=true;
+          classes:=6;if profile_speech then classes:=35;end if;
+          if profile_ok then
+            case i is
+              when 0 => ok:=unsigned(v)=resize(C_IMAGE_MAGIC,64);
+              when 1 => ok:=v=131072;
+              when 2 => ok:=v=2;
+              when 3 => ok:=nv<=1;profile_workload<=nv;profile_speech<=v=1;
+              when 4 => ok:=nv<=2;profile_mode<=nv;
+              when 5 => profile_depth<=nv;
+              when 6 => ok:=v=32;
+              when 7 => ok:=v=128;
+              when 8 => ok:=v=4;
+              when 9 => ok:=v=256;
+              when 10 => ok:=nv=classes;
+              when 11 => profile_word11<=v;
+              when 12 =>
+                if profile_mode=0 then ok:=profile_depth=4 and profile_word11=8 and v=0;
+                elsif profile_mode=1 then ok:=profile_depth=4 and profile_word11=6 and v=1;
+                else ok:=profile_depth=2 and profile_word11=4 and v=1;end if;
+              when 13 => ok:=v=4;
+              when 14 => ok:=nv<=16;
+              when 15 => ok:=v=185364;
+              when 16 to 24 =>
+                ok:=nv<=region_words(constant_kind_t'val(i-16));profile_counts(i-16)<=nv;
+                if i=19 then ok:=ok and nv=(profile_depth*2+1)*128;
+                elsif i=20 then ok:=ok and v=4096;
+                elsif i=22 then ok:=ok and v=4097;
+                elsif i=23 then ok:=ok and v=1024;
+                elsif i=24 then ok:=ok and v=9;end if;
+              when 25 to 31 | 52 to 63 => ok:=v=0;
+              when 32 to 39 =>
+                ok:=shift_right(unsigned(v),32)=0 and std_logic_vector(v(31 downto 0))=transfer_identity(32*(i-32)+31 downto 32*(i-32));
+              when 40 to 51 =>
+                if i-40<profile_depth*3 then ok:=nv<=16;else ok:=v=0;end if;
+              when others =>
+                slot:=(i-64)/5;part:=(i-64) mod 5;
+                if part<4 then slot_words(part)<=v;
+                else
+                  bits:=nv;
+                  if bits=0 then
+                    for word in 0 to 3 loop if slot_words(word)/=0 then ok:=false;end if;end loop;
+                    if v/=0 then ok:=false;end if;
+                    if slot=0 or (slot>=1 and slot<=profile_depth*4) or (slot=17 and profile_mode/=0) or
+                       (slot=18 and profile_mode/=2) or (slot=19 and profile_mode=2) then ok:=false;end if;
+                  elsif bits/=4 and bits/=8 then ok:=false;
+                  elsif not fits(slot_words(3),8) or slot_words(3)<-50 or slot_words(3)>50 then ok:=false;
+                  else
+                    k:=128;n:=128;
+                    if slot=0 then k:=36;if profile_speech then k:=80;end if;
+                    elsif slot=17 then n:=1;
+                    elsif slot>=18 then n:=classes;
+                    elsif (slot-1) mod 4=0 then n:=384;
+                    elsif (slot-1) mod 4=2 then n:=256;
+                    elsif (slot-1) mod 4=3 then k:=256;end if;
+                    span:=(n*k*bits+63)/64;
+                    if word_number(slot_words(0))>profile_counts(0) or word_number(slot_words(0))+span>profile_counts(0) or
+                       word_number(slot_words(1))>profile_counts(1) or word_number(slot_words(1))+n>profile_counts(1) or
+                       word_number(slot_words(2))>profile_counts(2) or word_number(slot_words(2))+n>profile_counts(2) then ok:=false;end if;
+                  end if;
+                end if;
+            end case;
+            profile_ok<=ok;
+          end if;
+        end if;
         case phase is
           when IDLE =>
             if cmd_valid_i='1' then
@@ -98,7 +187,7 @@ begin
                 if cmd_i.constant_kind=CONST_PROFILE then
                   profile_ready(bank)<='0';expected(bank)<=(others=>0);progress(bank)<=(others=>0);identities(bank)<=identity_i;contexts(bank)<=cmd_i.ctx;
                   if offset/=0 or count/=C_IMAGE_PROFILE_WORDS then status_o<=('0','1','1',ERR_LOAD_RANGE,cmd_i.ctx);phase<=DONE;
-                  else profile<=(others=>(others=>'0'));phase<=ACCEPT_WORD;end if;
+                  else profile_ok<=true;phase<=ACCEPT_WORD;end if;
                 elsif profile_ready(bank)='0' or identity_i/=identities(bank) or cmd_i.ctx.mode/=contexts(bank).mode or cmd_i.ctx.workload/=contexts(bank).workload then
                   status_o<=('0','1','1',ERR_IDENTITY,cmd_i.ctx);profile_ready(bank)<='0';phase<=DONE;
                 elsif offset/=progress(bank)(cmd_i.constant_kind) or offset+count>expected(bank)(cmd_i.constant_kind) then
@@ -124,7 +213,7 @@ begin
               status_o<=('0','1','1',ERR_LOAD_RANGE,command.ctx);profile_ready(bank)<='0';phase<=DONE;
             else
               write_data<=s_data_i;
-              if command.constant_kind=CONST_PROFILE then profile(index)<=signed(s_data_i);end if;
+              if command.constant_kind=CONST_PROFILE then check_pending<=true;check_index<=index;check_value<=signed(s_data_i);end if;
               phase<=WRITE_REQ;
             end if;
           end if;
@@ -134,12 +223,12 @@ begin
             if mem_rsp_i.error='1' or mem_rsp_i.tag/=0 then status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);profile_ready(bank)<='0';phase<=DONE;
             elsif index+1=words then
               if command.constant_kind=CONST_PROFILE then
-                if not valid_profile(profile,transfer_identity) or number(profile,3)/=workload_t'pos(command.ctx.workload) or number(profile,4)/=mode_t'pos(command.ctx.mode) then
+                if not profile_ok or profile_workload/=workload_t'pos(command.ctx.workload) or profile_mode/=mode_t'pos(command.ctx.mode) then
                   status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);profile_ready(bank)<='0';
                 else
                   for kind in constant_kind_t loop
                     if kind=CONST_PROFILE then expected(bank)(kind)<=C_IMAGE_PROFILE_WORDS;progress(bank)(kind)<=C_IMAGE_PROFILE_WORDS;
-                    else expected(bank)(kind)<=number(profile,16+constant_kind_t'pos(kind));end if;
+                    else expected(bank)(kind)<=profile_counts(constant_kind_t'pos(kind));end if;
                   end loop;
                   profile_ready(bank)<='1';status_o<=('0','1','0',ERR_NONE,command.ctx);
                 end if;
