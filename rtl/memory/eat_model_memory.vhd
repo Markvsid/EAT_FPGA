@@ -60,6 +60,14 @@ architecture rtl of eat_model_memory is
  type prefixes_t is array(0 to G_BANKS-1) of prefix_row_t;
  signal prefixes:prefixes_t;
  signal counts_settled:std_logic:='0';
+ -- totals(bank) = profile words + all region counts, registered with the
+ -- prefixes, for the count-write capacity check.
+ type totals_t is array(0 to G_BANKS-1) of natural range 0 to C_IMAGE_PROFILE_WORDS+9*C_IMAGE_BANK_WORDS;
+ signal totals:totals_t;
+ -- Requests are registered on entry (r_*), decoded at acceptance (a_*) and
+ -- performed in the RAM-access stage, all in order.
+ signal r_valid,a_accept:std_logic:='0';
+ signal r_req:mem_req_t:=C_MEM_REQ_IDLE;
  type bank_bases_t is array(0 to G_BANKS-1) of natural;
  function bank_bases return bank_bases_t is
   variable result:bank_bases_t;
@@ -71,7 +79,8 @@ architecture rtl of eat_model_memory is
 begin
  assert G_BANKS<=C_MODEL_BANKS and G_WORDS_PER_BANK>=C_IMAGE_PROFILE_WORDS report "Invalid model RAM capacity" severity failure;
  advance<=not full or rsp_ready_i;
- req_ready_o<=(not a_valid or advance) and counts_settled and not rst_i;
+ a_accept<=(not a_valid or advance) and counts_settled;
+ req_ready_o<=(not r_valid or a_accept) and not rst_i;
  prefix_registers:process(clk_i)
   variable sum:natural;
  begin
@@ -79,6 +88,7 @@ begin
    for bank in 0 to G_BANKS-1 loop
     sum:=C_IMAGE_PROFILE_WORDS;
     for i in 0 to 8 loop prefixes(bank)(i)<=sum;sum:=sum+counts(bank)(i);end loop;
+    totals(bank)<=sum;
    end loop;
   end if;
  end process;rsp_valid_o<=full and not rst_i;
@@ -93,7 +103,7 @@ begin
  begin
   if rising_edge(clk_i) then
    if rst_i='1' then
-    full<='0';a_valid<='0';counts_settled<='0';counts<=(others=>(others=>0));read_selection<=NO_READ;
+    full<='0';a_valid<='0';r_valid<='0';counts_settled<='0';counts<=(others=>(others=>0));read_selection<=NO_READ;
     rsp_o.tag<=C_MEM_RSP_IDLE.tag;rsp_o.error<=C_MEM_RSP_IDLE.error;
    else
     counts_settled<='1';
@@ -122,11 +132,11 @@ begin
       end if;
      end if;
     end if;
-    if req_ready_o='1' then
-    a_valid<=req_valid_i;
-    if req_valid_i='1' then
-     a_tag<=req_i.tag;a_write<=req_i.write_enable;a_strobe<=req_i.write_strobe;a_data<=req_i.write_data;
-     bank:=to_integer(req_i.address)/C_IMAGE_BANK_WORDS;offset:=to_integer(req_i.address) mod C_IMAGE_BANK_WORDS;
+    if a_accept='1' then
+    a_valid<=r_valid;
+    if r_valid='1' then
+     a_tag<=r_req.tag;a_write<=r_req.write_enable;a_strobe<=r_req.write_strobe;a_data<=r_req.write_data;
+     bank:=to_integer(r_req.address)/C_IMAGE_BANK_WORDS;offset:=to_integer(r_req.address) mod C_IMAGE_BANK_WORDS;
      physical:=0;found:=false;bad:=bank>=G_BANKS;kind:=CONST_PROFILE;relative:=0;kind_index:=0;
      if not bad then
       for candidate in constant_kind_t loop
@@ -141,27 +151,28 @@ begin
        else physical:=BANK_BASE(bank)+prefix+relative;end if;
       end if;
      end if;
-     write_word:=req_i.write_enable='1' and req_i.write_strobe/=x"00";
+     write_word:=r_req.write_enable='1' and r_req.write_strobe/=x"00";
      if not bad and write_word then
       if kind=CONST_PROFILE then
-       if req_i.write_strobe/=x"ff" then bad:=true;
+       if r_req.write_strobe/=x"ff" then bad:=true;
        elsif relative>=16 and relative<=24 then
         kind_index:=relative-16;
-        if unsigned(req_i.write_data)>region_words(constant_kind_t'val(kind_index)) then bad:=true;
+        if unsigned(r_req.write_data)>region_words(constant_kind_t'val(kind_index)) then bad:=true;
         else
-         new_length:=to_integer(unsigned(req_i.write_data));total:=C_IMAGE_PROFILE_WORDS+new_length;
-         for i in 0 to 8 loop if i/=kind_index then total:=total+counts(bank)(i);end if;end loop;
+         new_length:=to_integer(unsigned(r_req.write_data));total:=totals(bank)-counts(bank)(kind_index)+new_length;
          if total>G_WORDS_PER_BANK then bad:=true;else counts(bank)(kind_index)<=new_length;counts_settled<='0';end if;
         end if;
        elsif relative=0 then counts(bank)<=(others=>0);counts_settled<='0';end if;
-      elsif req_i.write_strobe/=x"ff" and kind/=CONST_WEIGHT then bad:=true;
-      elsif not valid_constant(kind,signed(req_i.write_data)) then bad:=true;end if;
+      elsif r_req.write_strobe/=x"ff" and kind/=CONST_WEIGHT then bad:=true;
+      elsif not valid_constant(kind,signed(r_req.write_data)) then bad:=true;end if;
      end if;
      a_error<=bad;
      if physical<ULTRA_WORDS then a_ultra<=true;a_address<=physical;
      else a_ultra<=false;a_address<=physical-ULTRA_WORDS;end if;
     end if;
     end if;
+    -- Input register: the accept decode starts from a local register.
+    if req_ready_o='1' then r_valid<=req_valid_i;r_req<=req_i;end if;
    end if;
   end if;
  end process;
