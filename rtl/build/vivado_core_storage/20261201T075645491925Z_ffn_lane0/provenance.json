@@ -1,0 +1,39 @@
+{
+  "status": "command_completed_review_reports",
+  "started_utc": "2026-12-01T07:56:45.502260+00:00",
+  "top": "eat_storage_ffn_lane0",
+  "part": "xck26-sfvc784-2LV-c",
+  "requested_period_ns": 5.0,
+  "source_sha256": {
+    "rtl/top/eat_encoder_core.vhd": "f79ac98333093d61100619938c71bf50e53743c92f0af69caa912bc683ee2050",
+    "rtl/pkg/eat_config_pkg.vhd": "8df961f67f594309a39a6c5af19ff2701108043eed2e056026aabae04b8c0922",
+    "rtl/pkg/eat_types_pkg.vhd": "29860e9057d8612c3b489de35daf2677c1d33cb889dbfe5403d86aefc08cb7db",
+    "rtl/pkg/eat_math_pkg.vhd": "9fa7ae9a6a87fa330ff614fcfdeac2e70d4f785363a066c3d99cd42810d19418",
+    "rtl/pkg/eat_image_pkg.vhd": "144574fac09cff641cf499c975905c44dce269107b6e2b77cd61c402d56b1a80",
+    "probe_core_storage.py": "f2028284fa848f67aaa77ee0319276b8567733cb0d8e82df0e43fe6068294001",
+    "probe_vivado_block.py": "cf9877771aaa1ae5c64e48ca55d17e98108fef774829ca013c32acdcb56b9ec7",
+    "route_vivado_block.py": "08aa1c65501b2be23a8a05f2bb01ed0cbdfe8eb5ed795a474823260cdb5b620d"
+  },
+  "slice_sha256": "5170c1e4a8c2865a66584d359072fb904c26753cc3afb41d491c384284e64e0b",
+  "clock_xdc_sha256": "ea86f624ae36367616826f5edfc563b1cc001a3635a36ab0dc8959c9ef7eefdc",
+  "synthesis_tcl_sha256": "967d6d63e9c5d78b76a2f0d214e0a57e4685e66633dfe1545a1576212e8db17f",
+  "command": [
+    "C:\\AMDDesignTools\\2025.2\\Vivado\\bin\\vivado.bat",
+    "-mode",
+    "batch",
+    "-notrace",
+    "-source",
+    "C:\\Users\\Mason\\EAT_FPGA\\rtl\\build\\vivado_core_storage\\20261201T075645491925Z_ffn_lane0\\synthesize.tcl"
+  ],
+  "timeout_minutes": 20,
+  "synthesis_directive": "RuntimeOptimized",
+  "measured_lane": 0,
+  "low_memory_stop_mib": 6144,
+  "consecutive_low_samples": 1,
+  "memory_sample_interval_seconds": 1,
+  "launcher_pid": 16156,
+  "minimum_available_physical_mib": 9950,
+  "finished_utc": "2026-12-01T08:10:52.196183+00:00",
+  "sources_unchanged": true,
+  "returncode": 0
+}

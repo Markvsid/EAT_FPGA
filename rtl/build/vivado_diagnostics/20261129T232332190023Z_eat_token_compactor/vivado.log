@@ -1,0 +1,784 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Nov 29 17:23:34 2026
+# Process ID         : 50820
+# Current directory  : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor
+# Command line       : vivado.exe -mode batch -notrace -log C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T232332190023Z_eat_token_compactor\vivado.log -journal C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T232332190023Z_eat_token_compactor\vivado.jou -source C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T232332190023Z_eat_token_compactor\probe.tcl
+# Log file           : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor/vivado.log
+# Journal file       : C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T232332190023Z_eat_token_compactor\vivado.jou
+# Running On         : DESKTOP-I7HDINI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i9-13900H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 33962 MB
+# Swap memory        : 81288 MB
+# Total Virtual      : 115251 MB
+# Available Virtual  : 93869 MB
+#-----------------------------------------------------------
+source {C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T232332190023Z_eat_token_compactor\probe.tcl} -notrace
+Inventory valid: 48 entities, 5 packages; ABI2 implementation inventory
+read_vhdl: Time (s): cpu = 00:00:22 ; elapsed = 00:00:16 . Memory (MB): peak = 534.504 ; gain = 223.012
+Command: synth_design -mode out_of_context -top eat_token_compactor -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 49796
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1824.254 ; gain = 210.105
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'eat_token_compactor' [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:42]
+INFO: [Synth 8-638] synthesizing module 'eat_round_divide' [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_round_divide.vhd:29]
+INFO: [Synth 8-256] done synthesizing module 'eat_round_divide' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_round_divide.vhd:29]
+INFO: [Synth 8-256] done synthesizing module 'eat_token_compactor' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:42]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][inference_id] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][mode] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][workload] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][model_bank] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:148]
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][7] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][6] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][5] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][4] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][3] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][2] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][1] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][0] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[feature_base][8] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[feature_base][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][19] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][18] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][17] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][16] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][63] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][62] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][61] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][60] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][59] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][58] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][57] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][56] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][55] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][54] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][53] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][52] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][51] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][50] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][49] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][48] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][47] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][46] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][45] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][44] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][43] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][42] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][41] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][40] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][39] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][38] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][37] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][36] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][35] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][34] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][33] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][32] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][31] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][30] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][29] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][28] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][27] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][26] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][25] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][24] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][23] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][22] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][21] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][20] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][19] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][18] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][17] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][16] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][15] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][14] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][13] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][12] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][11] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][10] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][9] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][8] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][6] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][5] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][4] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][3] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][2] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][1] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][0] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][6] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][5] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][4] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][3] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][2] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][1] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][0] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_enable] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][15] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][14] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][13] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][12] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][11] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][10] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][9] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][8] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][6] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][5] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][4] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][3] driven by constant 0
+INFO: [Common 17-14] Message 'Synth 8-3917' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1971.250 ; gain = 357.102
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1971.250 ; gain = 357.102
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:19 . Memory (MB): peak = 1971.250 ; gain = 357.102
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.118 . Memory (MB): peak = 1971.250 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor/clock.xdc]
+create_clock: Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2066.969 ; gain = 0.355
+Finished Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor/clock.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2066.969 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.075 . Memory (MB): peak = 2066.969 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:48 ; elapsed = 00:00:51 . Memory (MB): peak = 2066.969 ; gain = 452.820
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:48 ; elapsed = 00:00:51 . Memory (MB): peak = 2066.969 ; gain = 452.820
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:48 ; elapsed = 00:00:51 . Memory (MB): peak = 2066.969 ; gain = 452.820
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'phase_reg' in module 'eat_round_divide'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    idle |                              001 |                               00
+                dividing |                              010 |                               01
+           output_result |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'phase_reg' using encoding 'one-hot' in module 'eat_round_divide'
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/summary_reg" of size (depth=128 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/scores_reg" of size (depth=32 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:50 ; elapsed = 00:00:53 . Memory (MB): peak = 2066.969 ; gain = 452.820
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   65 Bit       Adders := 2     
+	   2 Input   65 Bit       Adders := 1     
+	   2 Input   64 Bit       Adders := 12    
+	   4 Input   31 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 9     
+	   2 Input    7 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 4     
+	   2 Input    5 Bit       Adders := 3     
+	   8 Input    4 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 3     
+	   2 Input    2 Bit       Adders := 2     
++---Registers : 
+	               88 Bit    Registers := 4     
+	               65 Bit    Registers := 1     
+	               64 Bit    Registers := 12    
+	               32 Bit    Registers := 2     
+	               24 Bit    Registers := 8     
+	                8 Bit    Registers := 1     
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 3     
+	                5 Bit    Registers := 3     
+	                4 Bit    Registers := 5     
+	                3 Bit    Registers := 5     
+	                2 Bit    Registers := 4     
+	                1 Bit    Registers := 10    
++---Multipliers : 
+	              24x64  Multipliers := 4     
++---RAMs : 
+	               3K Bit	(128 X 24 bit)          RAMs := 1     
+	              768 Bit	(32 X 24 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   65 Bit        Muxes := 2     
+	   3 Input   65 Bit        Muxes := 1     
+	   2 Input   64 Bit        Muxes := 7     
+	   3 Input   64 Bit        Muxes := 2     
+	  16 Input   64 Bit        Muxes := 6     
+	   4 Input   64 Bit        Muxes := 2     
+	  16 Input   32 Bit        Muxes := 1     
+	   2 Input   31 Bit        Muxes := 1     
+	   8 Input   24 Bit        Muxes := 4     
+	   2 Input   24 Bit        Muxes := 15    
+	   4 Input   24 Bit        Muxes := 8     
+	   2 Input    7 Bit        Muxes := 3     
+	   3 Input    6 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 1     
+	  16 Input    5 Bit        Muxes := 3     
+	   2 Input    4 Bit        Muxes := 5     
+	   3 Input    4 Bit        Muxes := 1     
+	  16 Input    4 Bit        Muxes := 2     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 3     
+	  16 Input    3 Bit        Muxes := 1     
+	  16 Input    2 Bit        Muxes := 3     
+	   2 Input    1 Bit        Muxes := 24    
+	   3 Input    1 Bit        Muxes := 7     
+	  16 Input    1 Bit        Muxes := 22    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-6014] Unused sequential element summary_products_reg[3] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:201]
+WARNING: [Synth 8-6014] Unused sequential element summary_products_reg[2] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:201]
+WARNING: [Synth 8-6014] Unused sequential element summary_products_reg[1] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:201]
+WARNING: [Synth 8-6014] Unused sequential element summary_products_reg[0] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:201]
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/summary_reg" of size (depth=128 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/scores_reg" of size (depth=32 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[3] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[3], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[3] is absorbed into DSP summary_products_reg[3].
+DSP Report: register summary_samples_reg[3] is absorbed into DSP summary_products_reg[3].
+DSP Report: register summary_products_reg[3] is absorbed into DSP summary_products_reg[3].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[3].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[3].
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[3] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[3], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[3] is absorbed into DSP summary_products_reg[3].
+DSP Report: register summary_samples_reg[3] is absorbed into DSP summary_products_reg[3].
+DSP Report: register summary_products_reg[3] is absorbed into DSP summary_products_reg[3].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[3].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[3].
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[2] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[2], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[2] is absorbed into DSP summary_products_reg[2].
+DSP Report: register summary_samples_reg[2] is absorbed into DSP summary_products_reg[2].
+DSP Report: register summary_products_reg[2] is absorbed into DSP summary_products_reg[2].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[2].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[2].
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[2] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[2], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[2] is absorbed into DSP summary_products_reg[2].
+DSP Report: register summary_samples_reg[2] is absorbed into DSP summary_products_reg[2].
+DSP Report: register summary_products_reg[2] is absorbed into DSP summary_products_reg[2].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[2].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[2].
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[1] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[1], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[1] is absorbed into DSP summary_products_reg[1].
+DSP Report: register summary_samples_reg[1] is absorbed into DSP summary_products_reg[1].
+DSP Report: register summary_products_reg[1] is absorbed into DSP summary_products_reg[1].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[1].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[1].
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[1] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[1], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[1] is absorbed into DSP summary_products_reg[1].
+DSP Report: register summary_samples_reg[1] is absorbed into DSP summary_products_reg[1].
+DSP Report: register summary_products_reg[1] is absorbed into DSP summary_products_reg[1].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[1].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[1].
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[0] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[0], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[0] is absorbed into DSP summary_products_reg[0].
+DSP Report: register summary_samples_reg[0] is absorbed into DSP summary_products_reg[0].
+DSP Report: register summary_products_reg[0] is absorbed into DSP summary_products_reg[0].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[0].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[0].
+DSP Report: Generating DSP ARG, operation Mode is: A2*B2.
+DSP Report: register ARG is absorbed into DSP ARG.
+DSP Report: register summary_samples_reg[0] is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: operator ARG is absorbed into DSP ARG.
+DSP Report: Generating DSP summary_products_reg[0], operation Mode is: (PCIN>>17)+A2*B2.
+DSP Report: register summary_products_reg[0] is absorbed into DSP summary_products_reg[0].
+DSP Report: register summary_samples_reg[0] is absorbed into DSP summary_products_reg[0].
+DSP Report: register summary_products_reg[0] is absorbed into DSP summary_products_reg[0].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[0].
+DSP Report: operator ARG is absorbed into DSP summary_products_reg[0].
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/summary_reg" of size (depth=128 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/scores_reg" of size (depth=32 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-3332] Sequential element (group_index_reg__2) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][47]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][46]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][45]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][44]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][43]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][42]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][41]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][40]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][39]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][38]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][37]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][36]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][35]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][34]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][33]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][32]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][31]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][30]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][29]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][28]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][27]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][26]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][25]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][24]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][23]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][22]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][21]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][20]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][19]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][18]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][17]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][47]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][46]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][45]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][44]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][43]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][42]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][41]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][40]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][39]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][38]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][37]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][36]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][35]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][34]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][33]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][32]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][31]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][30]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][29]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][28]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][27]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][26]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][25]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][24]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][23]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][22]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][21]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][20]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][19]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][18]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[3][17]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][47]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][46]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][45]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][44]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][43]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][42]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][41]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][40]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][39]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][38]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][37]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][36]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][35]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][34]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][33]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][32]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][31]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][30]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][29]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][28]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][27]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][26]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][25]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][24]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][23]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][22]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][21]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][20]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][19]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][18]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][17]) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][47]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][46]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][45]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][44]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][43]__0) is unused and will be removed from module eat_token_compactor.
+WARNING: [Synth 8-3332] Sequential element (summary_products_reg[2][42]__0) is unused and will be removed from module eat_token_compactor.
+INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:13 ; elapsed = 00:01:17 . Memory (MB): peak = 2124.508 ; gain = 510.359
+---------------------------------------------------------------------------------
+ Sort Area is  ARG_0 : 0 0 : 3342 6746 : Used 1 time 0
+ Sort Area is  ARG_0 : 0 1 : 3404 6746 : Used 1 time 0
+ Sort Area is  ARG_5 : 0 0 : 3342 6746 : Used 1 time 0
+ Sort Area is  ARG_5 : 0 1 : 3404 6746 : Used 1 time 0
+ Sort Area is  ARG_7 : 0 0 : 3342 6746 : Used 1 time 0
+ Sort Area is  ARG_7 : 0 1 : 3404 6746 : Used 1 time 0
+ Sort Area is  ARG_9 : 0 0 : 3342 6746 : Used 1 time 0
+ Sort Area is  ARG_9 : 0 1 : 3404 6746 : Used 1 time 0
+ Sort Area is  ARG_3 : 0 0 : 3342 5675 : Used 1 time 0
+ Sort Area is  ARG_3 : 0 1 : 2333 5675 : Used 1 time 0
+ Sort Area is  ARG_6 : 0 0 : 3342 5675 : Used 1 time 0
+ Sort Area is  ARG_6 : 0 1 : 2333 5675 : Used 1 time 0
+ Sort Area is  ARG_8 : 0 0 : 3342 5675 : Used 1 time 0
+ Sort Area is  ARG_8 : 0 1 : 2333 5675 : Used 1 time 0
+ Sort Area is  ARG_a : 0 0 : 3342 5675 : Used 1 time 0
+ Sort Area is  ARG_a : 0 1 : 2333 5675 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++--------------------+--------------------------------------------+----------------+----------------------+------------------------------+
+|Module Name         | RTL Object                                 | Inference      | Size (Depth x Width) | Primitives                   | 
++--------------------+--------------------------------------------+----------------+----------------------+------------------------------+
+|eat_token_compactor | summary_reg                                | Implied        | 128 x 24             | RAM128X1D x 24 RAM64M8 x 48  | 
+|eat_token_compactor | scores_reg                                 | Implied        | 32 x 24              | RAM32M16 x 8                 | 
+|eat_token_compactor | token_banks[3].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
++--------------------+--------------------------------------------+----------------+----------------------+------------------------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++--------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name         | DSP Mapping      | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 13     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 13     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 13     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 13     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A2*B2            | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17)+A2*B2 | 24     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
++--------------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:38 ; elapsed = 00:01:45 . Memory (MB): peak = 2734.578 ; gain = 1120.430
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:46 ; elapsed = 00:01:53 . Memory (MB): peak = 2804.078 ; gain = 1189.930
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++--------------------+--------------------------------------------+----------------+----------------------+------------------------------+
+|Module Name         | RTL Object                                 | Inference      | Size (Depth x Width) | Primitives                   | 
++--------------------+--------------------------------------------+----------------+----------------------+------------------------------+
+|eat_token_compactor | summary_reg                                | Implied        | 128 x 24             | RAM128X1D x 24 RAM64M8 x 48  | 
+|eat_token_compactor | scores_reg                                 | Implied        | 32 x 24              | RAM32M16 x 8                 | 
+|eat_token_compactor | token_banks[3].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[3].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[2].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[1].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[7].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[6].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[5].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[4].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[3].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[2].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[1].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
+|eat_token_compactor | token_banks[0].feature_banks[0].memory_reg | User Attribute | 128 x 24             | RAM64M8 x 8                  | 
++--------------------+--------------------------------------------+----------------+----------------------+------------------------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:49 ; elapsed = 00:01:57 . Memory (MB): peak = 2822.953 ; gain = 1208.805
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:59 ; elapsed = 00:02:07 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:59 ; elapsed = 00:02:07 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:00 ; elapsed = 00:02:08 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:00 ; elapsed = 00:02:08 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:01 ; elapsed = 00:02:09 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:01 ; elapsed = 00:02:09 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name         | DSP Mapping       | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 18     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|eat_token_compactor | A'*B'             | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 0    | 
+|eat_token_compactor | (PCIN>>17+A'*B')' | 30     | 17     | -      | -      | 48     | 1    | 1    | -    | -    | -     | 0    | 1    | 
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |CARRY8          |   158|
+|2     |DSP_ALU         |    16|
+|3     |DSP_A_B_DATA    |    16|
+|4     |DSP_C_DATA      |    16|
+|5     |DSP_MULTIPLIER  |    16|
+|6     |DSP_M_DATA      |    16|
+|7     |DSP_OUTPUT      |    16|
+|9     |DSP_PREADD      |    16|
+|10    |DSP_PREADD_DATA |    16|
+|11    |LUT1            |   113|
+|12    |LUT2            |   429|
+|13    |LUT3            |   667|
+|14    |LUT4            |   557|
+|15    |LUT5            |   461|
+|16    |LUT6            |  1405|
+|17    |MUXF7           |   195|
+|18    |MUXF8           |    96|
+|19    |RAM128X1D       |    24|
+|20    |RAM32M16        |     8|
+|21    |RAM64M          |    12|
+|22    |RAM64M8         |   260|
+|23    |FDRE            |  1341|
+|24    |FDSE            |     1|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:01 ; elapsed = 00:02:09 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 367 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:28 ; elapsed = 00:01:52 . Memory (MB): peak = 3023.727 ; gain = 1313.859
+Synthesis Optimization Complete : Time (s): cpu = 00:02:02 ; elapsed = 00:02:10 . Memory (MB): peak = 3023.727 ; gain = 1409.578
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.176 . Memory (MB): peak = 3023.727 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 769 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 2 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor/clock.xdc]
+create_clock: Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3023.727 ; gain = 0.000
+Finished Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor/clock.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 3023.727 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 320 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 16 instances
+  RAM128X1D => RAM128X1D (MUXF7(x2), RAMD64E(x4)): 24 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 8 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 12 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 260 instances
+
+Synth Design complete | Checksum: 55974950
+INFO: [Common 17-83] Releasing license: Synthesis
+29 Infos, 208 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:38 ; elapsed = 00:02:52 . Memory (MB): peak = 3023.727 ; gain = 2489.223
+report_ram_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3023.727 ; gain = 0.000
+report_ram_utilization: Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 3023.727 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.048 . Memory (MB): peak = 3023.727 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T232332190023Z_eat_token_compactor/synthesized.dcp' has been generated.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2LV, Temperature grade: C, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk_i" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+report_timing_summary: Time (s): cpu = 00:00:31 ; elapsed = 00:00:30 . Memory (MB): peak = 3654.500 ; gain = 630.773
+EAT_BLOCK_PROBE_COMMAND_COMPLETE: review resource and memory reports
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 17:27:53 2026...

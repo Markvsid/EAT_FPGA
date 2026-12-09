@@ -1,0 +1,166 @@
+v 4
+file / "C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_lane_bank.vhd" "54a188c6e199ff067e583aa3f34bc977998ed8ae" "20261201205222.613":
+  entity tb_encoder_lane_bank at 1( 0) + 0 on 118;
+  architecture test of tb_encoder_lane_bank at 15( 271) + 0 on 119;
+file / "C:\Users\Mason\EAT_FPGA\rtl\platform\eat_platform_wrapper.vhd" "66acc6803cb2e7f35bc97cb45bd4f0bbb6c49dcc" "20261201205222.609":
+  entity eat_platform_wrapper at 3( 170) + 0 on 116;
+  architecture rtl of eat_platform_wrapper at 49( 1934) + 0 on 117;
+file / "C:\Users\Mason\EAT_FPGA\rtl\top\eat_fpga_top.vhd" "56093ce3158403fde5b9450f27f6bfb5e10575af" "20261201205222.606":
+  entity eat_fpga_top at 3( 200) + 0 on 114;
+  architecture rtl of eat_fpga_top at 51( 2010) + 0 on 115;
+file / "C:\Users\Mason\EAT_FPGA\rtl\top\eat_encoder_core.vhd" "ed47a2dd16660409083648f5fd9c979a6a52729e" "20261201205222.600":
+  entity eat_encoder_core at 3( 175) + 0 on 112;
+  architecture rtl of eat_encoder_core at 43( 1346) + 0 on 113;
+file / "C:\Users\Mason\EAT_FPGA\rtl\host\eat_axi_stream_output.vhd" "3809b9b8db412f81350385d736ffd2d0b177ea7c" "20261201205222.588":
+  entity eat_axi_stream_output at 3( 172) + 0 on 110;
+  architecture rtl of eat_axi_stream_output at 30( 950) + 0 on 111;
+file / "C:\Users\Mason\EAT_FPGA\rtl\host\eat_axi_stream_input.vhd" "3fbd674e479a43473cb707dcef68a8af7d174520" "20261201205222.585":
+  entity eat_axi_stream_input at 3( 163) + 0 on 108;
+  architecture rtl of eat_axi_stream_input at 43( 1471) + 0 on 109;
+file / "C:\Users\Mason\EAT_FPGA\rtl\host\eat_dma_descriptor_engine.vhd" "be1ad2a833826b5b28acda588c216b1abc57eba1" "20261201205222.582":
+  entity eat_dma_descriptor_engine at 3( 157) + 0 on 106;
+  architecture rtl of eat_dma_descriptor_engine at 31( 906) + 0 on 107;
+file / "C:\Users\Mason\EAT_FPGA\rtl\host\eat_axi_ctrl_regs.vhd" "a34f351ea6d9ba6e4a9af839070b7203e582e87e" "20261201205222.580":
+  entity eat_axi_ctrl_regs at 3( 167) + 0 on 104;
+  architecture rtl of eat_axi_ctrl_regs at 58( 2135) + 0 on 105;
+file / "C:\Users\Mason\EAT_FPGA\rtl\control\eat_performance_counters.vhd" "13706e6519110bd34664b70b5018226341eccbe8" "20261201205222.570":
+  entity eat_performance_counters at 3( 173) + 0 on 102;
+  architecture rtl of eat_performance_counters at 30( 869) + 0 on 103;
+file / "C:\Users\Mason\EAT_FPGA\rtl\control\eat_encoder_sequencer.vhd" "251feff4b0d3c9672c97bfd087487c1368a8942e" "20261201205222.568":
+  entity eat_encoder_sequencer at 3( 183) + 0 on 100;
+  architecture rtl of eat_encoder_sequencer at 45( 1398) + 0 on 101;
+file / "C:\Users\Mason\EAT_FPGA\rtl\control\eat_mode_controller.vhd" "8c22b5744c6e280d3384d57799acd2546c37c07d" "20261201205222.563":
+  entity eat_mode_controller at 3( 161) + 0 on 98;
+  architecture rtl of eat_mode_controller at 30( 860) + 0 on 99;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tokens\eat_token_compactor.vhd" "6698009da1106f6ef8902f37136d680ee114b6d5" "20261201205222.561":
+  entity eat_token_compactor at 3( 177) + 0 on 96;
+  architecture rtl of eat_token_compactor at 42( 1228) + 0 on 97;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tokens\eat_group_selector.vhd" "78131aa4dc7b4a9b8052e91e449f7585f2125bc8" "20261201205222.555":
+  entity eat_group_selector at 3( 169) + 0 on 94;
+  architecture rtl of eat_group_selector at 34( 1027) + 0 on 95;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tokens\eat_group_scorer.vhd" "4a6968b1c9aabb0542f65be1e34e7dfc43770987" "20261201205222.552":
+  entity eat_group_scorer at 3( 174) + 0 on 92;
+  architecture rtl of eat_group_scorer at 47( 1520) + 0 on 93;
+file / "C:\Users\Mason\EAT_FPGA\rtl\attention\eat_streaming_attention_engine.vhd" "9f2f226cace17639b3ef2433812c0323371827af" "20261201205222.549":
+  entity eat_streaming_attention_engine at 3( 170) + 0 on 90;
+  architecture rtl of eat_streaming_attention_engine at 43( 1321) + 0 on 91;
+file / "C:\Users\Mason\EAT_FPGA\rtl\attention\eat_attention_finalize.vhd" "3737e46161ee13e4087659d29a8ca55bc2813f39" "20261201205222.541":
+  entity eat_attention_finalize at 3( 162) + 0 on 88;
+  architecture rtl of eat_attention_finalize at 32( 916) + 0 on 89;
+file / "C:\Users\Mason\EAT_FPGA\rtl\attention\eat_running_normalizer.vhd" "3d5ad23ec56315e340abf72f0ff8f807b62f6bc1" "20261201205222.539":
+  entity eat_running_normalizer at 3( 164) + 0 on 86;
+  architecture rtl of eat_running_normalizer at 29( 798) + 0 on 87;
+file / "C:\Users\Mason\EAT_FPGA\rtl\attention\eat_score_scale.vhd" "a0264e81d075ae53d63d1add2a0587be883c1f38" "20261201205222.538":
+  entity eat_score_scale at 3( 165) + 0 on 84;
+  architecture rtl of eat_score_scale at 28( 773) + 0 on 85;
+file / "C:\Users\Mason\EAT_FPGA\rtl\attention\eat_qkv_quantizer.vhd" "69b9441ff89d1fafac19bc757f9bd3c2d7ae164d" "20261201205222.536":
+  entity eat_qkv_quantizer at 3( 161) + 0 on 82;
+  architecture rtl of eat_qkv_quantizer at 38( 1075) + 0 on 83;
+file / "C:\Users\Mason\EAT_FPGA\rtl\vector\eat_rmsnorm.vhd" "5582512fe1dd5760e8e0abed4bc4882870356458" "20261201205222.533":
+  entity eat_rmsnorm at 3( 173) + 0 on 80;
+  architecture rtl of eat_rmsnorm at 45( 1386) + 0 on 81;
+file / "C:\Users\Mason\EAT_FPGA\rtl\vector\eat_mean_pool.vhd" "d759b6b846d6589a8163973cf3302c90b66a95f3" "20261201205222.531":
+  entity eat_mean_pool at 3( 172) + 0 on 78;
+  architecture rtl of eat_mean_pool at 32( 891) + 0 on 79;
+file / "C:\Users\Mason\EAT_FPGA\rtl\vector\eat_residual_add.vhd" "eb6442976cf2a0e5951c38046b7f7cdd47510ecd" "20261201205222.527":
+  entity eat_residual_add at 3( 164) + 0 on 76;
+  architecture rtl of eat_residual_add at 36( 1036) + 0 on 77;
+file / "C:\Users\Mason\EAT_FPGA\rtl\vector\eat_position_add.vhd" "761de962d41e568d11d72049f1593505ff0aeda2" "20261201205222.523":
+  entity eat_position_add at 3( 144) + 0 on 74;
+  architecture rtl of eat_position_add at 39( 1149) + 0 on 75;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tensor\eat_tensor_engine.vhd" "705a44eaff487e352d48aa4206d57a05a27e8e04" "20261201205222.522":
+  entity eat_tensor_engine at 3( 154) + 0 on 72;
+  architecture rtl of eat_tensor_engine at 43( 1329) + 0 on 73;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tensor\eat_requantizer.vhd" "0d8e4752c4db01f19dc0e188c0fb787f66f954e5" "20261201205222.517":
+  entity eat_requantizer at 3( 172) + 0 on 70;
+  architecture rtl of eat_requantizer at 35( 1065) + 0 on 71;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tensor\eat_mac_array.vhd" "ab0eed9b0f25ee1db1dcfefd680618567fb8872e" "20261201205222.515":
+  entity eat_mac_array at 3( 161) + 0 on 68;
+  architecture rtl of eat_mac_array at 33( 1040) + 0 on 69;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tensor\eat_mac_lane.vhd" "18eec198834f3676114c1cc1316ba6956b2f1174" "20261201205222.512":
+  entity eat_mac_lane at 3( 166) + 0 on 66;
+  architecture rtl of eat_mac_lane at 31( 833) + 0 on 67;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tensor\eat_weight_unpack.vhd" "260ae3b7d81c5d6697162ddba04c35427e0c8734" "20261201205222.509":
+  entity eat_weight_unpack at 3( 162) + 0 on 64;
+  architecture rtl of eat_weight_unpack at 31( 885) + 0 on 65;
+file / "C:\Users\Mason\EAT_FPGA\rtl\tensor\eat_activation_quantizer.vhd" "b9d53171202ef3ec57caada2f188c620643f9785" "20261201205222.507":
+  entity eat_activation_quantizer at 3( 159) + 0 on 62;
+  architecture rtl of eat_activation_quantizer at 28( 772) + 0 on 63;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_constant_loader.vhd" "5647df4e4b493396c0ca75c80787f9d21487c6d4" "20261201205222.505":
+  entity eat_constant_loader at 3( 178) + 0 on 60;
+  architecture rtl of eat_constant_loader at 46( 1461) + 0 on 61;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_parameter_store.vhd" "04bc187578620c8700f698c2e1f2ffe3fabf771b" "20261201205222.501":
+  entity eat_parameter_store at 3( 167) + 0 on 58;
+  architecture rtl of eat_parameter_store at 33( 938) + 0 on 59;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_model_memory.vhd" "8b4c058ca70c61b425bc856ac0e4fce68e1f8411" "20261201205222.498":
+  entity eat_model_memory at 2( 87) + 0 on 56;
+  architecture rtl of eat_model_memory at 17( 629) + 0 on 57;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_token_index_buffer.vhd" "ee71bcd3a214af3122e974ac4dece60bf67b7039" "20261201205222.495":
+  entity eat_token_index_buffer at 3( 153) + 0 on 54;
+  architecture rtl of eat_token_index_buffer at 27( 712) + 0 on 55;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_attention_state_buffer.vhd" "1797b8cf10b565c6fe1774556ae90f24d169355b" "20261201205222.492":
+  entity eat_attention_state_buffer at 3( 150) + 0 on 52;
+  architecture rtl of eat_attention_state_buffer at 27( 715) + 0 on 53;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_activation_buffer_pingpong.vhd" "58d0118d6395d8ce5d8966ea76295c943ad5db08" "20261201205222.490":
+  entity eat_activation_buffer_pingpong at 3( 174) + 0 on 50;
+  architecture rtl of eat_activation_buffer_pingpong at 27( 744) + 0 on 51;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_weight_buffer_banked.vhd" "c7d0c0c76c92d230cc73cbcec4e00c7077750dfd" "20261201205222.488":
+  entity eat_weight_buffer_banked at 3( 160) + 0 on 48;
+  architecture rtl of eat_weight_buffer_banked at 27( 725) + 0 on 49;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_encoder_lane_bank.vhd" "a0c4af932416edb9e1a5dda73aadcda0eaf662a0" "20261201205222.487":
+  entity eat_encoder_lane_bank at 1( 0) + 0 on 46;
+  architecture rtl of eat_encoder_lane_bank at 26( 704) + 0 on 47;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_attention_result_bank.vhd" "fcfe30542f462a84eb7d461b4380b8e13bbc548a" "20261201205222.485":
+  entity eat_attention_result_bank at 1( 0) + 0 on 44;
+  architecture rtl of eat_attention_result_bank at 18( 418) + 0 on 45;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_input_buffer.vhd" "2340466e213140d606aaf27d95706b0053bc998f" "20261201205222.483":
+  entity eat_input_buffer at 3( 152) + 0 on 42;
+  architecture rtl of eat_input_buffer at 27( 706) + 0 on 43;
+file / "C:\Users\Mason\EAT_FPGA\rtl\memory\eat_memory_arbiter.vhd" "a03f8aeb2055c1b69d257ecbf6fb74f3c1f2cedc" "20261201205222.480":
+  entity eat_memory_arbiter at 3( 166) + 0 on 40;
+  architecture rtl of eat_memory_arbiter at 33( 1133) + 0 on 41;
+file / "C:\Users\Mason\EAT_FPGA\rtl\arithmetic\eat_pwl_silu.vhd" "7fe87149a5edd971fcf65faac99577a6e4b09d16" "20261201205222.477":
+  entity eat_pwl_silu at 3( 154) + 0 on 38;
+  architecture rtl of eat_pwl_silu at 39( 1155) + 0 on 39;
+file / "C:\Users\Mason\EAT_FPGA\rtl\vector\eat_vector_engine.vhd" "1fbeaecb5d88a85ae8730533ca28fc25ba7503eb" "20261201205222.475":
+  entity eat_vector_engine at 3( 173) + 0 on 36;
+  architecture rtl of eat_vector_engine at 40( 1219) + 0 on 37;
+file / "C:\Users\Mason\EAT_FPGA\rtl\arithmetic\eat_rsqrt_lut.vhd" "b3d297296101ceb7b52515ae8a71f52c35913dcb" "20261201205222.467":
+  entity eat_rsqrt_lut at 3( 169) + 0 on 34;
+  architecture rtl of eat_rsqrt_lut at 35( 1059) + 0 on 35;
+file / "C:\Users\Mason\EAT_FPGA\rtl\arithmetic\eat_exp_lut.vhd" "63ec862d5dcdf2301b776ad23dac026f62d85b16" "20261201205222.464":
+  entity eat_exp_lut at 3( 165) + 0 on 32;
+  architecture rtl of eat_exp_lut at 35( 1004) + 0 on 33;
+file / "C:\Users\Mason\EAT_FPGA\rtl\arithmetic\eat_leading_one.vhd" "c16f7558cdf81fa7193b0c1daff5bf5e1c658767" "20261201205222.461":
+  entity eat_leading_one at 3( 157) + 0 on 30;
+  architecture rtl of eat_leading_one at 27( 729) + 0 on 31;
+file / "C:\Users\Mason\EAT_FPGA\rtl\arithmetic\eat_reduction_tree.vhd" "d07325c83d0fbfd43cca293aad5a85a0907401a0" "20261201205222.458":
+  entity eat_reduction_tree at 3( 164) + 0 on 28;
+  architecture rtl of eat_reduction_tree at 28( 760) + 0 on 29;
+file / "C:\Users\Mason\EAT_FPGA\rtl\arithmetic\eat_round_divide.vhd" "f5ecb23dbbcaa992e28cb3065a0a430f7dae63af" "20261201205222.456":
+  entity eat_round_divide at 3( 168) + 0 on 26;
+  architecture rtl of eat_round_divide at 29( 806) + 0 on 27;
+file / "C:\Users\Mason\EAT_FPGA\rtl\arithmetic\eat_round_shift.vhd" "4f0bbbced88b46f679b3f78396f6446320ec31aa" "20261201205222.454":
+  entity eat_round_shift at 3( 168) + 0 on 24;
+  architecture rtl of eat_round_shift at 31( 877) + 0 on 25;
+file / "C:\Users\Mason\EAT_FPGA\rtl\common\eat_stream_register.vhd" "3507da68b166c7698d4a670ab6189e3532cceb83" "20261201205222.452":
+  entity eat_stream_register at 3( 136) + 0 on 22;
+  architecture rtl of eat_stream_register at 26( 665) + 0 on 23;
+file / "C:\Users\Mason\EAT_FPGA\rtl\common\eat_rv_fifo.vhd" "2d8e51934405f0c09f423a209863d03d68c1a4c5" "20261201205222.450":
+  entity eat_rv_fifo at 3( 144) + 0 on 20;
+  architecture rtl of eat_rv_fifo at 30( 867) + 0 on 21;
+file / "C:\Users\Mason\EAT_FPGA\rtl\common\eat_reset_sync.vhd" "a1ca6c928d98b47af4953a73f1fedb50320b8199" "20261201205222.447":
+  entity eat_reset_sync at 3( 172) + 0 on 18;
+  architecture rtl of eat_reset_sync at 21( 534) + 0 on 19;
+file / "C:\Users\Mason\EAT_FPGA\rtl\pkg\eat_image_pkg.vhd" "a6be2a37108a755b3b9efa38a68bdcc1fe55ea46" "20261201205222.445":
+  package eat_image_pkg at 2( 79) + 0 on 16 body;
+  package body eat_image_pkg at 16( 947) + 0 on 17;
+file / "C:\Users\Mason\EAT_FPGA\rtl\pkg\eat_math_pkg.vhd" "79e17de1a19e253cfdd3ad0601ce316cf16b5162" "20261201205222.440":
+  package eat_math_pkg at 1( 0) + 0 on 14 body;
+  package body eat_math_pkg at 12( 487) + 0 on 15;
+file / "C:\Users\Mason\EAT_FPGA\rtl\pkg\eat_registers_pkg.vhd" "3d376206b68fa9e01637004cad65835426387b00" "20261201205222.439":
+  package eat_registers_pkg at 2( 75) + 0 on 13;
+file / "C:\Users\Mason\EAT_FPGA\rtl\pkg\eat_types_pkg.vhd" "7021ec6cae805780394f8c1a41fb70ac3f8e3099" "20261201205222.438":
+  package eat_types_pkg at 2( 80) + 0 on 12;
+file / "C:\Users\Mason\EAT_FPGA\rtl\pkg\eat_config_pkg.vhd" "b1b53cbd5f614ca2980293da4b6f709bb941895d" "20261201205222.431":
+  package eat_config_pkg at 4( 257) + 0 on 11;

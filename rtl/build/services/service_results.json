@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "seed": 4251,
+  "cases": {
+    "eat_exp_lut": 71,
+    "eat_rsqrt_lut": 34,
+    "eat_running_normalizer": 150,
+    "eat_attention_finalize": 150,
+    "eat_mode_controller": 5,
+    "eat_performance_counters": 13,
+    "eat_group_selector": 40,
+    "eat_input_buffer": 91,
+    "eat_weight_buffer_banked": 91,
+    "eat_activation_buffer_pingpong": 91,
+    "eat_attention_state_buffer": 91,
+    "eat_token_index_buffer": 91,
+    "eat_axi_stream_output": 48
+  },
+  "total_cases": 966,
+  "source_sha256": {
+    "rtl/pkg/eat_config_pkg.vhd": "8df961f67f594309a39a6c5af19ff2701108043eed2e056026aabae04b8c0922",
+    "rtl/pkg/eat_types_pkg.vhd": "29860e9057d8612c3b489de35daf2677c1d33cb889dbfe5403d86aefc08cb7db",
+    "rtl/pkg/eat_registers_pkg.vhd": "f0bbd8ffc675f929453407143056530297a40ca45d884de9e307e0970315f104",
+    "rtl/pkg/eat_math_pkg.vhd": "9fa7ae9a6a87fa330ff614fcfdeac2e70d4f785363a066c3d99cd42810d19418",
+    "rtl/pkg/eat_image_pkg.vhd": "144574fac09cff641cf499c975905c44dce269107b6e2b77cd61c402d56b1a80",
+    "rtl/arithmetic/eat_exp_lut.vhd": "9cb281d9ea85328097744300f50cf6de539b41efb128b704ec74804a4f31249e",
+    "rtl/arithmetic/eat_rsqrt_lut.vhd": "a3d8b0a4fb1585a24dc622647c1613d58913cbaef1110d0fbc5b5fe3626ce42a",
+    "rtl/memory/eat_input_buffer.vhd": "aae066510b100118d41bfbd3f4e3810a039da6bf0cff0d020cd37aeef850fefe",
+    "rtl/memory/eat_weight_buffer_banked.vhd": "a0369e896913628367f977a1ff92f219db9ae75e34673401cf3abd23dcfe7b53",
+    "rtl/memory/eat_activation_buffer_pingpong.vhd": "14baa71309ddc523a402467d44e52e426b984bc201cc24c564fda901923fcdf9",
+    "rtl/memory/eat_attention_state_buffer.vhd": "c6c9acfcf1d2e42d506478e8471edb5489967c8f0c06a656d55c5b366baae87a",
+    "rtl/memory/eat_token_index_buffer.vhd": "6bdc6ae909a8cd2fc071b8364ed453a81214ac5512327ec862c28d4096b72264",
+    "rtl/attention/eat_running_normalizer.vhd": "181f72b44ca33021896719bd939fa38ac20cb45e479e4c0937b17ae8e715be64",
+    "rtl/attention/eat_attention_finalize.vhd": "201b22d276758f62e06eb7f260cf8c6d5d7f1b45616af7f156cece9bb715f7d5",
+    "rtl/tokens/eat_group_selector.vhd": "4496ec4774a906ba65d0be861b9813ac696dab028c5b2a8ac5feceef1cdf7eda",
+    "rtl/control/eat_mode_controller.vhd": "93d977b96740789e97dcd353ff0284f0b8ce20e8194149de289ef5f0ce494adc",
+    "rtl/control/eat_performance_counters.vhd": "72b68831740ebc471c44eabb59513783d5a594e09ccedba8383b29931343ec7a",
+    "rtl/host/eat_axi_stream_output.vhd": "9988f4b9013b572ea66d3ad99ae7d1f8d7e99e75e1a69c244571f542f8b769d7"
+  },
+  "limits": "Isolated services only; RAM tests use 16 words; physical banking and full encoder remain unverified."
+}

@@ -1,0 +1,1610 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date              : Mon Nov 30 00:30:35 2026
+| Host              : DESKTOP-I7HDINI running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type max -max_paths 20 -file C:/Users/Mason/EAT_FPGA/rtl/build/vivado_isolated_route/20261130T062311371232Z_eat_token_compactor/setup_paths.rpt
+| Design            : eat_token_compactor
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : C
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.799ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][16]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.073ns  (logic 1.437ns (35.285%)  route 2.636ns (64.715%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.741     4.116    divider_n_7
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][16]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][16]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X31Y65         FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][16]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.116    
+  -------------------------------------------------------------------
+                         slack                                  0.799    
+
+Slack (MET) :             0.799ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][1]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.073ns  (logic 1.437ns (35.285%)  route 2.636ns (64.715%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.741     4.116    divider_n_7
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][1]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X31Y65         FDRE (Setup_CFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][1]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.116    
+  -------------------------------------------------------------------
+                         slack                                  0.799    
+
+Slack (MET) :             0.799ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][4]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.073ns  (logic 1.437ns (35.285%)  route 2.636ns (64.715%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.741     4.116    divider_n_7
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][4]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X31Y65         FDRE (Setup_BFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][4]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.116    
+  -------------------------------------------------------------------
+                         slack                                  0.799    
+
+Slack (MET) :             0.799ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][5]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.073ns  (logic 1.437ns (35.285%)  route 2.636ns (64.715%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.741     4.116    divider_n_7
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X31Y65         FDRE                                         r  status_o_reg[ctx][inference_id][5]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X31Y65         FDRE (Setup_AFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][5]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.116    
+  -------------------------------------------------------------------
+                         slack                                  0.799    
+
+Slack (MET) :             0.813ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][17]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.058ns  (logic 1.437ns (35.409%)  route 2.621ns (64.591%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.727     4.101    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][17]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][17]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y68         FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][17]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.101    
+  -------------------------------------------------------------------
+                         slack                                  0.813    
+
+Slack (MET) :             0.813ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][21]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.058ns  (logic 1.437ns (35.409%)  route 2.621ns (64.591%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.727     4.101    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][21]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][21]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y68         FDRE (Setup_CFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][21]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.101    
+  -------------------------------------------------------------------
+                         slack                                  0.813    
+
+Slack (MET) :             0.813ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][26]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.058ns  (logic 1.437ns (35.409%)  route 2.621ns (64.591%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.727     4.101    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][26]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][26]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y68         FDRE (Setup_BFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][26]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.101    
+  -------------------------------------------------------------------
+                         slack                                  0.813    
+
+Slack (MET) :             0.813ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][6]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.058ns  (logic 1.437ns (35.409%)  route 2.621ns (64.591%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.727     4.101    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][6]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y68         FDRE (Setup_AFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][6]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.101    
+  -------------------------------------------------------------------
+                         slack                                  0.813    
+
+Slack (MET) :             0.818ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][0]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.055ns  (logic 1.437ns (35.438%)  route 2.618ns (64.562%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.724     4.098    divider_n_7
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][0]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y64         FDRE (Setup_AFF2_SLICEM_C_CE)
+                                                     -0.079     4.916    status_o_reg[ctx][inference_id][0]
+  -------------------------------------------------------------------
+                         required time                          4.916    
+                         arrival time                          -4.098    
+  -------------------------------------------------------------------
+                         slack                                  0.818    
+
+Slack (MET) :             0.818ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][11]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.054ns  (logic 1.437ns (35.447%)  route 2.617ns (64.553%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.723     4.097    divider_n_7
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][11]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][11]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y64         FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][11]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.097    
+  -------------------------------------------------------------------
+                         slack                                  0.818    
+
+Slack (MET) :             0.818ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][14]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.054ns  (logic 1.437ns (35.447%)  route 2.617ns (64.553%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.723     4.097    divider_n_7
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][14]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][14]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y64         FDRE (Setup_CFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][14]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.097    
+  -------------------------------------------------------------------
+                         slack                                  0.818    
+
+Slack (MET) :             0.818ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][7]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.054ns  (logic 1.437ns (35.447%)  route 2.617ns (64.553%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.030ns = ( 5.030 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.723     4.097    divider_n_7
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.030     5.030    clk_i
+    SLICE_X29Y64         FDRE                                         r  status_o_reg[ctx][inference_id][7]/C
+                         clock pessimism              0.000     5.030    
+                         clock uncertainty           -0.035     4.995    
+    SLICE_X29Y64         FDRE (Setup_BFF_SLICEM_C_CE)
+                                                     -0.080     4.915    status_o_reg[ctx][inference_id][7]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.097    
+  -------------------------------------------------------------------
+                         slack                                  0.818    
+
+Slack (MET) :             0.830ns  (required time - arrival time)
+  Source:                 feature_reg[0]_rep__1/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            summary_products_reg[0]__0/DSP_A_B_DATA_INST/A[3]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        3.650ns  (logic 0.457ns (12.519%)  route 3.193ns (87.481%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.055ns = ( 5.055 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.042ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.042     0.042    clk_i
+    SLICE_X30Y96         FDRE                                         r  feature_reg[0]_rep__1/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y96         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.114     0.156 r  feature_reg[0]_rep__1/Q
+                         net (fo=107, routed)         1.994     2.150    feature_reg[0]_rep__1_n_0
+    SLICE_X39Y24         LUT6 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.225     2.375 r  ARG__5_i_156/O
+                         net (fo=1, routed)           0.014     2.389    ARG__5_i_156_n_0
+    SLICE_X39Y24         MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.088     2.477 r  ARG__5_i_66/O
+                         net (fo=1, routed)           0.000     2.477    ARG__5_i_66_n_0
+    SLICE_X39Y24         MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.030     2.507 r  ARG__5_i_21/O
+                         net (fo=4, routed)           1.185     3.692    summary_products_reg[0]__0/A[3]
+    DSP48E2_X11Y30       DSP_A_B_DATA                                 r  summary_products_reg[0]__0/DSP_A_B_DATA_INST/A[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.055     5.055    summary_products_reg[0]__0/CLK
+    DSP48E2_X11Y30       DSP_A_B_DATA                                 r  summary_products_reg[0]__0/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     5.055    
+                         clock uncertainty           -0.035     5.020    
+    DSP48E2_X11Y30       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[3])
+                                                     -0.497     4.523    summary_products_reg[0]__0/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          4.523    
+                         arrival time                          -3.692    
+  -------------------------------------------------------------------
+                         slack                                  0.830    
+
+Slack (MET) :             0.838ns  (required time - arrival time)
+  Source:                 feature_reg[0]_rep__3/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            summary_products_reg[2]__0/DSP_A_B_DATA_INST/A[0]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        3.576ns  (logic 0.384ns (10.738%)  route 3.192ns (89.262%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.055ns = ( 5.055 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.041ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.041     0.041    clk_i
+    SLICE_X30Y100        FDRE                                         r  feature_reg[0]_rep__3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y100        FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.114     0.155 r  feature_reg[0]_rep__3/Q
+                         net (fo=102, routed)         2.073     2.228    feature_reg[0]_rep__3_n_0
+    SLICE_X33Y13         LUT6 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.152     2.380 r  ARG__1_i_167/O
+                         net (fo=1, routed)           0.013     2.393    ARG__1_i_167_n_0
+    SLICE_X33Y13         MUXF7 (Prop_F7MUX_AB_SLICEL_I0_O)
+                                                      0.088     2.481 r  ARG__1_i_72/O
+                         net (fo=1, routed)           0.000     2.481    ARG__1_i_72_n_0
+    SLICE_X33Y13         MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.030     2.511 r  ARG__1_i_24/O
+                         net (fo=4, routed)           1.106     3.617    summary_products_reg[2]__0/A[0]
+    DSP48E2_X9Y27        DSP_A_B_DATA                                 r  summary_products_reg[2]__0/DSP_A_B_DATA_INST/A[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.055     5.055    summary_products_reg[2]__0/CLK
+    DSP48E2_X9Y27        DSP_A_B_DATA                                 r  summary_products_reg[2]__0/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     5.055    
+                         clock uncertainty           -0.035     5.020    
+    DSP48E2_X9Y27        DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[0])
+                                                     -0.565     4.455    summary_products_reg[2]__0/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          4.455    
+                         arrival time                          -3.617    
+  -------------------------------------------------------------------
+                         slack                                  0.838    
+
+Slack (MET) :             0.850ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][24]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.022ns  (logic 1.437ns (35.729%)  route 2.585ns (64.271%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.012ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.031ns = ( 5.031 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.691     4.065    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][24]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.031     5.031    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][24]/C
+                         clock pessimism              0.000     5.031    
+                         clock uncertainty           -0.035     4.996    
+    SLICE_X29Y68         FDRE (Setup_HFF_SLICEM_C_CE)
+                                                     -0.081     4.915    status_o_reg[ctx][inference_id][24]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.065    
+  -------------------------------------------------------------------
+                         slack                                  0.850    
+
+Slack (MET) :             0.850ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][25]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.022ns  (logic 1.437ns (35.729%)  route 2.585ns (64.271%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.012ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.031ns = ( 5.031 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.691     4.065    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][25]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.031     5.031    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][25]/C
+                         clock pessimism              0.000     5.031    
+                         clock uncertainty           -0.035     4.996    
+    SLICE_X29Y68         FDRE (Setup_GFF_SLICEM_C_CE)
+                                                     -0.081     4.915    status_o_reg[ctx][inference_id][25]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.065    
+  -------------------------------------------------------------------
+                         slack                                  0.850    
+
+Slack (MET) :             0.850ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][31]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.022ns  (logic 1.437ns (35.729%)  route 2.585ns (64.271%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.012ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.031ns = ( 5.031 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.691     4.065    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][31]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.031     5.031    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][31]/C
+                         clock pessimism              0.000     5.031    
+                         clock uncertainty           -0.035     4.996    
+    SLICE_X29Y68         FDRE (Setup_FFF_SLICEM_C_CE)
+                                                     -0.081     4.915    status_o_reg[ctx][inference_id][31]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.065    
+  -------------------------------------------------------------------
+                         slack                                  0.850    
+
+Slack (MET) :             0.850ns  (required time - arrival time)
+  Source:                 command_reg[tokens][5]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            status_o_reg[ctx][inference_id][3]/CE
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        4.022ns  (logic 1.437ns (35.729%)  route 2.585ns (64.271%))
+  Logic Levels:           12  (CARRY8=1 LUT4=3 LUT6=8)
+  Clock Path Skew:        -0.012ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.031ns = ( 5.031 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.043ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.043     0.043    clk_i
+    SLICE_X29Y108        FDRE                                         r  command_reg[tokens][5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X29Y108        FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.118     0.161 r  command_reg[tokens][5]/Q
+                         net (fo=23, routed)          0.278     0.439    divider/input_token_reg[-1111111110]_rep__1[5]
+    SLICE_X30Y108        LUT4 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.137     0.576 r  divider/status_o[busy]_i_54/O
+                         net (fo=1, routed)           0.217     0.793    divider/status_o[busy]_i_54_n_0
+    SLICE_X30Y108        LUT4 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.058     0.851 f  divider/status_o[busy]_i_42/O
+                         net (fo=4, routed)           0.131     0.982    divider/status_o[busy]_i_42_n_0
+    SLICE_X30Y109        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.226     1.208 r  divider/status_o[busy]_i_27/O
+                         net (fo=5, routed)           0.178     1.386    divider/status_o[busy]_i_27_n_0
+    SLICE_X29Y110        LUT4 (Prop_D5LUT_SLICEM_I0_O)
+                                                      0.135     1.521 f  divider/status_o[busy]_i_20/O
+                         net (fo=3, routed)           0.200     1.721    divider/status_o[busy]_i_20_n_0
+    SLICE_X29Y110        LUT6 (Prop_B6LUT_SLICEM_I2_O)
+                                                      0.057     1.778 r  divider/status_o[busy]_i_13/O
+                         net (fo=3, routed)           0.149     1.927    divider/status_o[busy]_i_13_n_0
+    SLICE_X29Y108        LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.225     2.152 r  divider/status_o[busy]_i_63/O
+                         net (fo=1, routed)           0.022     2.174    divider/status_o[busy]_i_63_n_0
+    SLICE_X29Y108        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[1])
+                                                      0.144     2.318 r  divider/status_o_reg[busy]_i_56/CO[1]
+                         net (fo=2, routed)           0.224     2.542    divider/status_o_reg[busy]_i_56_n_6
+    SLICE_X29Y108        LUT6 (Prop_F6LUT_SLICEM_I4_O)
+                                                      0.056     2.598 r  divider/status_o[busy]_i_47/O
+                         net (fo=1, routed)           0.051     2.649    divider/status_o[busy]_i_47_n_0
+    SLICE_X29Y108        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.060     2.709 r  divider/status_o[busy]_i_30/O
+                         net (fo=1, routed)           0.158     2.867    divider/status_o[busy]_i_30_n_0
+    SLICE_X29Y109        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.082     2.949 r  divider/status_o[busy]_i_14/O
+                         net (fo=1, routed)           0.104     3.053    divider/status_o[busy]_i_14_n_0
+    SLICE_X29Y108        LUT6 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.082     3.135 r  divider/status_o[busy]_i_4/O
+                         net (fo=5, routed)           0.182     3.317    divider/command_reg[tokens][4]
+    SLICE_X29Y105        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.057     3.374 r  divider/status_o[busy]_i_1/O
+                         net (fo=45, routed)          0.691     4.065    divider_n_7
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.031     5.031    clk_i
+    SLICE_X29Y68         FDRE                                         r  status_o_reg[ctx][inference_id][3]/C
+                         clock pessimism              0.000     5.031    
+                         clock uncertainty           -0.035     4.996    
+    SLICE_X29Y68         FDRE (Setup_EFF_SLICEM_C_CE)
+                                                     -0.081     4.915    status_o_reg[ctx][inference_id][3]
+  -------------------------------------------------------------------
+                         required time                          4.915    
+                         arrival time                          -4.065    
+  -------------------------------------------------------------------
+                         slack                                  0.850    
+
+Slack (MET) :             0.853ns  (required time - arrival time)
+  Source:                 feature_reg[0]_rep__1/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            ARG__5/DSP_A_B_DATA_INST/A[4]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        3.610ns  (logic 0.314ns (8.699%)  route 3.296ns (91.301%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.055ns = ( 5.055 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.042ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.042     0.042    clk_i
+    SLICE_X30Y96         FDRE                                         r  feature_reg[0]_rep__1/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y96         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.114     0.156 r  feature_reg[0]_rep__1/Q
+                         net (fo=107, routed)         2.091     2.247    feature_reg[0]_rep__1_n_0
+    SLICE_X36Y24         LUT6 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.082     2.329 r  ARG__5_i_152/O
+                         net (fo=1, routed)           0.014     2.343    ARG__5_i_152_n_0
+    SLICE_X36Y24         MUXF7 (Prop_F7MUX_AB_SLICEL_I1_O)
+                                                      0.088     2.431 r  ARG__5_i_64/O
+                         net (fo=1, routed)           0.000     2.431    ARG__5_i_64_n_0
+    SLICE_X36Y24         MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.030     2.461 r  ARG__5_i_20/O
+                         net (fo=4, routed)           1.191     3.652    ARG__5/A[4]
+    DSP48E2_X11Y26       DSP_A_B_DATA                                 r  ARG__5/DSP_A_B_DATA_INST/A[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.055     5.055    ARG__5/CLK
+    DSP48E2_X11Y26       DSP_A_B_DATA                                 r  ARG__5/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     5.055    
+                         clock uncertainty           -0.035     5.020    
+    DSP48E2_X11Y26       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[4])
+                                                     -0.515     4.505    ARG__5/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          4.505    
+                         arrival time                          -3.652    
+  -------------------------------------------------------------------
+                         slack                                  0.853    
+
+Slack (MET) :             0.853ns  (required time - arrival time)
+  Source:                 feature_reg[0]_rep__3/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            ARG__1/DSP_A_B_DATA_INST/A[4]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        3.611ns  (logic 0.386ns (10.691%)  route 3.225ns (89.309%))
+  Logic Levels:           3  (LUT6=1 MUXF7=1 MUXF8=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.055ns = ( 5.055 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.041ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.041     0.041    clk_i
+    SLICE_X30Y100        FDRE                                         r  feature_reg[0]_rep__3/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X30Y100        FDRE (Prop_CFF_SLICEL_C_Q)
+                                                      0.114     0.155 r  feature_reg[0]_rep__3/Q
+                         net (fo=102, routed)         2.089     2.244    feature_reg[0]_rep__3_n_0
+    SLICE_X33Y14         LUT6 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.153     2.397 r  ARG__1_i_149/O
+                         net (fo=1, routed)           0.015     2.412    ARG__1_i_149_n_0
+    SLICE_X33Y14         MUXF7 (Prop_F7MUX_GH_SLICEL_I0_O)
+                                                      0.088     2.500 r  ARG__1_i_63/O
+                         net (fo=1, routed)           0.000     2.500    ARG__1_i_63_n_0
+    SLICE_X33Y14         MUXF8 (Prop_F8MUX_TOP_SLICEL_I0_O)
+                                                      0.031     2.531 r  ARG__1_i_20/O
+                         net (fo=4, routed)           1.121     3.652    ARG__1/A[4]
+    DSP48E2_X9Y24        DSP_A_B_DATA                                 r  ARG__1/DSP_A_B_DATA_INST/A[4]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=3781, unset)         0.055     5.055    ARG__1/CLK
+    DSP48E2_X9Y24        DSP_A_B_DATA                                 r  ARG__1/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     5.055    
+                         clock uncertainty           -0.035     5.020    
+    DSP48E2_X9Y24        DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[4])
+                                                     -0.515     4.505    ARG__1/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          4.505    
+                         arrival time                          -3.652    
+  -------------------------------------------------------------------
+                         slack                                  0.853    
+
+
+
+

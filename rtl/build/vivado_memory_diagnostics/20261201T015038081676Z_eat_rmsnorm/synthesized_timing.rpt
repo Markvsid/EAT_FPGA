@@ -1,0 +1,464 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date              : Mon Nov 30 19:56:10 2026
+| Host              : DESKTOP-I7HDINI running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -file C:/Users/Mason/EAT_FPGA/rtl/build/vivado_memory_diagnostics/20261201T015038081676Z_eat_rmsnorm/synthesized_timing.rpt
+| Design            : eat_rmsnorm
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : C
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (416)
+6. checking no_output_delay (330)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (416)
+--------------------------------
+ There are 416 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (330)
+---------------------------------
+ There are 330 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+    -10.881   -27663.328                   2795                13373        0.050        0.000                      0                13373        1.738        0.000                       0                  2188  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock     Waveform(ns)         Period(ns)      Frequency(MHz)
+-----     ------------         ----------      --------------
+core_clk  {0.000 2.500}        5.000           200.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+core_clk          -10.881   -27663.328                   2795                13373        0.050        0.000                      0                13373        1.738        0.000                       0                  2188  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  core_clk
+  To Clock:  core_clk
+
+Setup :         2795  Failing Endpoints,  Worst Slack      -10.881ns,  Total Violation   -27663.327ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.050ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        1.738ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -10.881ns  (required time - arrival time)
+  Source:                 unit/feature_reg[4]_rep__1/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            unit/results_reg_r1_0_63_0_6/RAMA/I
+                            (rising edge-triggered cell RAMD64E clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (core_clk rise@5.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        15.727ns  (logic 11.305ns (71.883%)  route 4.422ns (28.117%))
+  Logic Levels:           53  (CARRY8=20 DSP_A_B_DATA=2 DSP_ALU=6 DSP_M_DATA=2 DSP_MULTIPLIER=2 DSP_OUTPUT=6 DSP_PREADD_DATA=2 LUT2=1 LUT3=3 LUT5=2 LUT6=6 RAMD64E=1)
+  Clock Path Skew:        0.018ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.059ns = ( 5.059 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.041ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2211, unset)         0.041     0.041    unit/clk_i
+                         FDRE                                         r  unit/feature_reg[4]_rep__1/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.114     0.155 r  unit/feature_reg[4]_rep__1/Q
+                         net (fo=98, unplaced)        0.253     0.408    unit/input_banks[3].memory_reg_0_63_21_23/ADDRC1
+                         RAMD64E (Prop_RAMD64E_RADR1_O)
+                                                      0.186     0.594 f  unit/input_banks[3].memory_reg_0_63_21_23/RAMC/O
+                         net (fo=1, unplaced)         0.119     0.713    unit/input_values[3]_4[23]
+                         LUT6 (Prop_LUT6_I0_O)        0.225     0.938 f  unit/rshift_even_i_85/O
+                         net (fo=2, unplaced)         0.211     1.149    unit/rshift_even_i_85_n_0
+                         LUT3 (Prop_LUT3_I2_O)        0.058     1.207 f  unit/rshift_even_i_19/O
+                         net (fo=28, unplaced)        0.305     1.512    unit/rshift_even__1/A[24]
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_A[24]_A2_DATA[24])
+                                                      0.258     1.770 r  unit/rshift_even__1/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, unplaced)         0.000     1.770    unit/rshift_even__1/DSP_A_B_DATA.A2_DATA<24>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_A2_DATA[24]_A2A1[24])
+                                                      0.114     1.884 r  unit/rshift_even__1/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, unplaced)         0.000     1.884    unit/rshift_even__1/DSP_PREADD_DATA.A2A1<24>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_A2A1[24]_U[42])
+                                                      0.700     2.584 f  unit/rshift_even__1/DSP_MULTIPLIER_INST/U[42]
+                         net (fo=1, unplaced)         0.000     2.584    unit/rshift_even__1/DSP_MULTIPLIER.U<42>
+                         DSP_M_DATA (Prop_DSP_M_DATA_U[42]_U_DATA[42])
+                                                      0.067     2.651 r  unit/rshift_even__1/DSP_M_DATA_INST/U_DATA[42]
+                         net (fo=1, unplaced)         0.000     2.651    unit/rshift_even__1/DSP_M_DATA.U_DATA<42>
+                         DSP_ALU (Prop_DSP_ALU_U_DATA[42]_ALU_OUT[47])
+                                                      0.727     3.378 f  unit/rshift_even__1/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     3.378    unit/rshift_even__1/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     3.545 r  unit/rshift_even__1/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     3.559    unit/rshift_even__2/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[21])
+                                                      0.739     4.298 f  unit/rshift_even__2/DSP_ALU_INST/ALU_OUT[21]
+                         net (fo=1, unplaced)         0.000     4.298    unit/rshift_even__2/DSP_ALU.ALU_OUT<21>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[21]_P[21])
+                                                      0.146     4.444 r  unit/rshift_even__2/DSP_OUTPUT_INST/P[21]
+                         net (fo=2, unplaced)         0.263     4.707    unit/rshift_even__2_n_84
+                         LUT2 (Prop_LUT2_I0_O)        0.080     4.787 r  unit/x__17_i_23/O
+                         net (fo=1, unplaced)         0.037     4.824    unit/x__17_i_23_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.246     5.070 r  unit/x__17_i_19/CO[7]
+                         net (fo=1, unplaced)         0.006     5.076    unit/x__17_i_19_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073     5.149 r  unit/x__13_i_22/CO[7]
+                         net (fo=1, unplaced)         0.006     5.155    unit/x__13_i_22_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073     5.228 r  unit/x__13_i_20/CO[7]
+                         net (fo=1, unplaced)         0.006     5.234    unit/x__13_i_20_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073     5.307 r  unit/x__13_i_19/CO[7]
+                         net (fo=1, unplaced)         0.006     5.313    unit/x__13_i_19_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073     5.386 r  unit/x__7_i_21/CO[7]
+                         net (fo=1, unplaced)         0.006     5.392    unit/x__7_i_21_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073     5.465 r  unit/x__7_i_13/CO[7]
+                         net (fo=1, unplaced)         0.006     5.471    unit/x__7_i_13_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[6])
+                                                      0.157     5.628 r  unit/x__7_i_7/O[6]
+                         net (fo=15, unplaced)        0.143     5.771    unit/RESIZE0
+                         CARRY8 (Prop_CARRY8_S[0]_CO[0])
+                                                      0.106     5.877 r  unit/x__7_i_8/CO[0]
+                         net (fo=11, unplaced)        0.246     6.123    unit/x__7_i_8_n_7
+                         LUT6 (Prop_LUT6_I5_O)        0.058     6.181 f  unit/x__11_i_1/O
+                         net (fo=52, unplaced)        0.321     6.502    unit/x__11/A[8]
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_A[8]_A2_DATA[8])
+                                                      0.258     6.760 r  unit/x__11/DSP_A_B_DATA_INST/A2_DATA[8]
+                         net (fo=1, unplaced)         0.000     6.760    unit/x__11/DSP_A_B_DATA.A2_DATA<8>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_A2_DATA[8]_A2A1[8])
+                                                      0.114     6.874 r  unit/x__11/DSP_PREADD_DATA_INST/A2A1[8]
+                         net (fo=1, unplaced)         0.000     6.874    unit/x__11/DSP_PREADD_DATA.A2A1<8>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_A2A1[8]_U[29])
+                                                      0.700     7.574 f  unit/x__11/DSP_MULTIPLIER_INST/U[29]
+                         net (fo=1, unplaced)         0.000     7.574    unit/x__11/DSP_MULTIPLIER.U<29>
+                         DSP_M_DATA (Prop_DSP_M_DATA_U[29]_U_DATA[29])
+                                                      0.067     7.641 r  unit/x__11/DSP_M_DATA_INST/U_DATA[29]
+                         net (fo=1, unplaced)         0.000     7.641    unit/x__11/DSP_M_DATA.U_DATA<29>
+                         DSP_ALU (Prop_DSP_ALU_U_DATA[29]_ALU_OUT[47])
+                                                      0.727     8.368 f  unit/x__11/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     8.368    unit/x__11/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     8.535 r  unit/x__11/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     8.549    unit/x__12/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.739     9.288 f  unit/x__12/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000     9.288    unit/x__12/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.167     9.455 r  unit/x__12/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014     9.469    unit/x__13/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[47])
+                                                      0.739    10.208 f  unit/x__13/DSP_ALU_INST/ALU_OUT[47]
+                         net (fo=1, unplaced)         0.000    10.208    unit/x__13/DSP_ALU.ALU_OUT<47>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[47]_PCOUT[47])
+                                                      0.167    10.375 r  unit/x__13/DSP_OUTPUT_INST/PCOUT[47]
+                         net (fo=1, unplaced)         0.014    10.389    unit/x__14/PCIN[47]
+                         DSP_ALU (Prop_DSP_ALU_PCIN[47]_ALU_OUT[1])
+                                                      0.739    11.128 f  unit/x__14/DSP_ALU_INST/ALU_OUT[1]
+                         net (fo=1, unplaced)         0.000    11.128    unit/x__14/DSP_ALU.ALU_OUT<1>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[1]_P[1])
+                                                      0.146    11.274 r  unit/x__14/DSP_OUTPUT_INST/P[1]
+                         net (fo=3, unplaced)         0.213    11.487    unit/x__14_n_104
+                         LUT3 (Prop_LUT3_I0_O)        0.137    11.624 r  unit/saturation_events_o[0]_i_203/O
+                         net (fo=3, unplaced)         0.217    11.841    unit/saturation_events_o[0]_i_203_n_0
+                         LUT5 (Prop_LUT5_I1_O)        0.058    11.899 r  unit/saturation_events_o[0]_i_97/O
+                         net (fo=2, unplaced)         0.211    12.110    unit/saturation_events_o[0]_i_97_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.056    12.166 r  unit/saturation_events_o[0]_i_105/O
+                         net (fo=1, unplaced)         0.037    12.203    unit/saturation_events_o[0]_i_105_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.246    12.449 r  unit/saturation_events_o_reg[0]_i_48/CO[7]
+                         net (fo=1, unplaced)         0.006    12.455    unit/saturation_events_o_reg[0]_i_48_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.106    12.561 r  unit/saturation_events_o_reg[0]_i_46/O[1]
+                         net (fo=4, unplaced)         0.222    12.783    unit/saturation_events_o_reg[0]_i_46_n_14
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.240    13.023 r  unit/saturation_events_o_reg[0]_i_45/CO[7]
+                         net (fo=1, unplaced)         0.006    13.029    unit/saturation_events_o_reg[0]_i_45_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073    13.102 r  unit/results_reg_r1_0_63_21_23_i_87/CO[7]
+                         net (fo=1, unplaced)         0.006    13.108    unit/results_reg_r1_0_63_21_23_i_87_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073    13.181 r  unit/results_reg_r1_0_63_21_23_i_86/CO[7]
+                         net (fo=1, unplaced)         0.006    13.187    unit/results_reg_r1_0_63_21_23_i_86_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073    13.260 r  unit/results_reg_r1_0_63_21_23_i_79/CO[7]
+                         net (fo=1, unplaced)         0.006    13.266    unit/results_reg_r1_0_63_21_23_i_79_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073    13.339 r  unit/results_reg_r1_0_63_21_23_i_62/CO[7]
+                         net (fo=1, unplaced)         0.006    13.345    unit/results_reg_r1_0_63_21_23_i_62_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073    13.418 r  unit/results_reg_r1_0_63_21_23_i_44/CO[7]
+                         net (fo=1, unplaced)         0.006    13.424    unit/results_reg_r1_0_63_21_23_i_44_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.073    13.497 r  unit/results_reg_r1_0_63_21_23_i_20/CO[7]
+                         net (fo=1, unplaced)         0.006    13.503    unit/results_reg_r1_0_63_21_23_i_20_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[0])
+                                                      0.074    13.577 r  unit/results_reg_r1_0_63_21_23_i_9/CO[0]
+                         net (fo=53, unplaced)        0.282    13.859    unit/results_reg_r1_0_63_21_23_i_9_n_7
+                         LUT3 (Prop_LUT3_I1_O)        0.058    13.917 r  unit/saturation_events_o[0]_i_78/O
+                         net (fo=13, unplaced)        0.250    14.167    unit/saturation_events_o[0]_i_78_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.058    14.225 r  unit/saturation_events_o[0]_i_77/O
+                         net (fo=2, unplaced)         0.211    14.436    unit/saturation_events_o[0]_i_77_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.058    14.494 r  unit/results_reg_r1_0_63_0_6_i_137/O
+                         net (fo=1, unplaced)         0.022    14.516    unit/results_reg_r1_0_63_0_6_i_137_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.289    14.805 r  unit/results_reg_r1_0_63_0_6_i_86/CO[7]
+                         net (fo=1, unplaced)         0.006    14.811    unit/results_reg_r1_0_63_0_6_i_86_n_0
+                         CARRY8 (Prop_CARRY8_CI_CO[4])
+                                                      0.128    14.939 r  unit/results_reg_r1_0_63_0_6_i_51/CO[4]
+                         net (fo=23, unplaced)        0.261    15.200    unit/fits1_in
+                         LUT5 (Prop_LUT5_I1_O)        0.058    15.258 r  unit/results_reg_r1_0_63_0_6_i_12/O
+                         net (fo=1, unplaced)         0.211    15.469    unit/results_reg_r1_0_63_0_6_i_12_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.058    15.527 r  unit/results_reg_r1_0_63_0_6_i_1/O
+                         net (fo=48, unplaced)        0.241    15.768    unit/results_reg_r1_0_63_0_6/DIA
+                         RAMD64E                                      r  unit/results_reg_r1_0_63_0_6/RAMA/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      5.000     5.000 r  
+                                                      0.000     5.000 r  clk_i (IN)
+                         net (fo=2211, unset)         0.059     5.059    unit/results_reg_r1_0_63_0_6/WCLK
+                         RAMD64E                                      r  unit/results_reg_r1_0_63_0_6/RAMA/CLK
+                         clock pessimism              0.000     5.059    
+                         clock uncertainty           -0.035     5.024    
+                         RAMD64E (Setup_RAMD64E_CLK_I)
+                                                     -0.137     4.887    unit/results_reg_r1_0_63_0_6/RAMA
+  -------------------------------------------------------------------
+                         required time                          4.887    
+                         arrival time                         -15.768    
+  -------------------------------------------------------------------
+                         slack                                -10.881    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.050ns  (arrival time - required time)
+  Source:                 unit/input_base_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            unit/input_banks[0].memory_reg_0_63_0_6/RAMA/WADR3
+                            (rising edge-triggered cell RAMD64E clocked by core_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             core_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (core_clk rise@0.000ns - core_clk rise@0.000ns)
+  Data Path Delay:        0.183ns  (logic 0.084ns (45.902%)  route 0.099ns (54.098%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.043ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.057ns
+    Source Clock Delay      (SCD):    0.014ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2211, unset)         0.014     0.014    unit/clk_i
+                         FDRE                                         r  unit/input_base_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.084     0.098 r  unit/input_base_reg[6]/Q
+                         net (fo=279, unplaced)       0.099     0.197    unit/input_banks[0].memory_reg_0_63_0_6/ADDRH3
+                         RAMD64E                                      r  unit/input_banks[0].memory_reg_0_63_0_6/RAMA/WADR3
+  -------------------------------------------------------------------    -------------------
+
+                         (clock core_clk rise edge)
+                                                      0.000     0.000 r  
+                                                      0.000     0.000 r  clk_i (IN)
+                         net (fo=2211, unset)         0.057     0.057    unit/input_banks[0].memory_reg_0_63_0_6/WCLK
+                         RAMD64E                                      r  unit/input_banks[0].memory_reg_0_63_0_6/RAMA/CLK
+                         clock pessimism              0.000     0.057    
+                         RAMD64E (Hold_RAMD64E_CLK_WADR3)
+                                                      0.090     0.147    unit/input_banks[0].memory_reg_0_63_0_6/RAMA
+  -------------------------------------------------------------------
+                         required time                         -0.147    
+                         arrival time                           0.197    
+  -------------------------------------------------------------------
+                         slack                                  0.050    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         core_clk
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { clk_i }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     RAMD64E/CLK  n/a            1.524         5.000       3.476                unit/input_banks[0].memory_reg_0_63_0_6/RAMA/CLK
+Low Pulse Width   Slow    RAMD64E/CLK  n/a            0.762         2.500       1.738                unit/input_banks[0].memory_reg_0_63_0_6/RAMA/CLK
+High Pulse Width  Slow    RAMD64E/CLK  n/a            0.762         2.500       1.738                unit/input_banks[0].memory_reg_0_63_0_6/RAMA/CLK
+
+
+

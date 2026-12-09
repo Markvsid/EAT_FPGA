@@ -1,0 +1,18 @@
+{
+  "command": [
+    "cc",
+    "-O3",
+    "-std=c11",
+    "-shared",
+    "-fPIC",
+    "/workspace/scratch/62d5ecade028/EAT_FPGA/native/dot_i8.c",
+    "-o",
+    "/workspace/scratch/62d5ecade028/EAT_FPGA/native/libeat_dot.so"
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "source_sha256": "fe20bab2ef6f3a6a213258c3abe142291f83ee3946ca63e8af7dad29e3514a4b",
+  "library_sha256": "26752538f82d03bf5b6006289f81e29d26f51bbd53be003ca98f70431e421148",
+  "status": "local_reference_kernel_not_board_benchmark"
+}

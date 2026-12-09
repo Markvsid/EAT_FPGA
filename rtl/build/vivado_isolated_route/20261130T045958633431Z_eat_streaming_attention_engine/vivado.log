@@ -1,0 +1,59 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Nov 29 23:00:04 2026
+# Process ID         : 46956
+# Current directory  : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_isolated_route/20261130T045958633431Z_eat_streaming_attention_engine
+# Command line       : vivado.exe -mode batch -notrace -log C:\Users\Mason\EAT_FPGA\rtl\build\vivado_isolated_route\20261130T045958633431Z_eat_streaming_attention_engine\vivado.log -journal C:\Users\Mason\EAT_FPGA\rtl\build\vivado_isolated_route\20261130T045958633431Z_eat_streaming_attention_engine\vivado.jou -source C:\Users\Mason\EAT_FPGA\rtl\build\vivado_isolated_route\20261130T045958633431Z_eat_streaming_attention_engine\route.tcl
+# Log file           : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_isolated_route/20261130T045958633431Z_eat_streaming_attention_engine/vivado.log
+# Journal file       : C:\Users\Mason\EAT_FPGA\rtl\build\vivado_isolated_route\20261130T045958633431Z_eat_streaming_attention_engine\vivado.jou
+# Running On         : DESKTOP-I7HDINI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i9-13900H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 33962 MB
+# Swap memory        : 81288 MB
+# Total Virtual      : 115251 MB
+# Available Virtual  : 93864 MB
+#-----------------------------------------------------------
+source {C:\Users\Mason\EAT_FPGA\rtl\build\vivado_isolated_route\20261130T045958633431Z_eat_streaming_attention_engine\route.tcl} -notrace
+Command: open_checkpoint C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261130T014037737906Z_eat_streaming_attention_engine/synthesized.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.170 . Memory (MB): peak = 328.871 ; gain = 4.402
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.194 . Memory (MB): peak = 1619.637 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1111 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 4 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'eat_streaming_attention_engine' is not ideal for floorplanning, since the cellview 'eat_streaming_attention_engine' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.078 . Memory (MB): peak = 1619.637 ; gain = 0.000
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 2306.574 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 441 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 41 instances
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 16 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 192 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 192 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:01:46 ; elapsed = 00:02:31 . Memory (MB): peak = 2306.574 ; gain = 1991.656
+Checkpoint part or design differs from verified synthesis
+    while executing
+"error "Checkpoint part or design differs from verified synthesis""
+    invoked from within
+"if {[get_property PART [current_design]] ne $part || [get_property NAME [current_design]] ne $top} {
+  error "Checkpoint part or design differs from v..."
+    (file "C:\Users\Mason\EAT_FPGA\rtl\build\vivado_isolated_route\20261130T045958633431Z_eat_streaming_attention_engine\route.tcl" line 6)
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 23:03:02 2026...

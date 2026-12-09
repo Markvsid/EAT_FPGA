@@ -1,0 +1,203 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sun Nov 29 13:33:42 2026
+# Process ID         : 2228
+# Current directory  : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T193340297184Z_eat_token_compactor
+# Command line       : vivado.exe -mode batch -notrace -log C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T193340297184Z_eat_token_compactor\vivado.log -journal C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T193340297184Z_eat_token_compactor\vivado.jou -source C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T193340297184Z_eat_token_compactor\probe.tcl
+# Log file           : C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T193340297184Z_eat_token_compactor/vivado.log
+# Journal file       : C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T193340297184Z_eat_token_compactor\vivado.jou
+# Running On         : DESKTOP-I7HDINI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i9-13900H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 33962 MB
+# Swap memory        : 81288 MB
+# Total Virtual      : 115251 MB
+# Available Virtual  : 94881 MB
+#-----------------------------------------------------------
+source {C:\Users\Mason\EAT_FPGA\rtl\build\vivado_diagnostics\20261129T193340297184Z_eat_token_compactor\probe.tcl} -notrace
+Inventory valid: 48 entities, 5 packages; ABI2 implementation inventory
+read_vhdl: Time (s): cpu = 00:00:27 ; elapsed = 00:00:24 . Memory (MB): peak = 530.535 ; gain = 220.289
+Command: synth_design -mode out_of_context -top eat_token_compactor -part xck26-sfvc784-2LV-c
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xck26'
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 26000
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 1825.660 ; gain = 210.879
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'eat_token_compactor' [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:42]
+INFO: [Synth 8-638] synthesizing module 'eat_round_divide' [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_round_divide.vhd:29]
+INFO: [Synth 8-256] done synthesizing module 'eat_round_divide' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/arithmetic/eat_round_divide.vhd:29]
+INFO: [Synth 8-256] done synthesizing module 'eat_token_compactor' (0#1) [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:42]
+WARNING: [Synth 8-11357] Potential Runtime issue for 3D-RAM or RAM from Record/Structs for RAM  tokens_reg with 98304 registers
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][inference_id] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:111]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][mode] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:111]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][workload] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:111]
+WARNING: [Synth 8-6014] Unused sequential element decision_reg_reg[ctx][model_bank] was removed.  [C:/Users/Mason/EAT_FPGA/rtl/tokens/eat_token_compactor.vhd:111]
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][7] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][6] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][5] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][4] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][3] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][2] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][1] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[keep][0] driven by constant 1
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[feature_base][8] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port m_data_o[feature_base][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][19] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][18] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][17] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[address][16] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][63] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][62] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][61] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][60] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][59] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][58] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][57] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][56] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][55] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][54] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][53] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][52] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][51] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][50] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][49] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][48] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][47] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][46] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][45] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][44] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][43] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][42] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][41] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][40] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][39] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][38] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][37] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][36] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][35] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][34] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][33] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][32] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][31] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][30] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][29] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][28] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][27] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][26] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][25] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][24] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][23] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][22] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][21] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][20] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][19] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][18] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][17] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][16] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][15] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][14] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][13] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][12] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][11] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][10] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][9] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][8] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][6] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][5] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][4] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][3] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][2] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][1] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_data][0] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][6] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][5] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][4] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][3] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][2] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][1] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_strobe][0] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[write_enable] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][15] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][14] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][13] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][12] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][11] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][10] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][9] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][8] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][7] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][6] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][5] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][4] driven by constant 0
+WARNING: [Synth 8-3917] design eat_token_compactor has port mem_req_o[tag][3] driven by constant 0
+INFO: [Common 17-14] Message 'Synth 8-3917' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:04:16 ; elapsed = 00:04:41 . Memory (MB): peak = 6127.395 ; gain = 4512.613
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:04:42 ; elapsed = 00:05:07 . Memory (MB): peak = 6127.395 ; gain = 4512.613
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:04:42 ; elapsed = 00:05:07 . Memory (MB): peak = 6127.395 ; gain = 4512.613
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:34 ; elapsed = 00:00:35 . Memory (MB): peak = 6127.395 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T193340297184Z_eat_token_compactor/clock.xdc]
+create_clock: Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 6642.496 ; gain = 37.328
+Finished Parsing XDC File [C:/Users/Mason/EAT_FPGA/rtl/build/vivado_diagnostics/20261129T193340297184Z_eat_token_compactor/clock.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.309 . Memory (MB): peak = 6642.496 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+write_xdc: Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 6649.258 ; gain = 6.762
+Constraint Validation Runtime : Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 6649.258 ; gain = 6.762
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:11:52 ; elapsed = 00:11:50 . Memory (MB): peak = 6649.258 ; gain = 5034.477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:11:52 ; elapsed = 00:11:50 . Memory (MB): peak = 6649.258 ; gain = 5034.477
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:11:52 ; elapsed = 00:11:51 . Memory (MB): peak = 6649.258 ; gain = 5034.477
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'phase_reg' in module 'eat_round_divide'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    idle |                              001 |                               00
+                dividing |                              010 |                               01
+           output_result |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'phase_reg' using encoding 'one-hot' in module 'eat_round_divide'
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/summary_reg" of size (depth=128 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "eat_token_compactor/scores_reg" of size (depth=32 x width=24) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 

@@ -1,0 +1,20 @@
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@5ns:(report note): CORE_PROGRESS cycle=0
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@10000005ns:(report note): CORE_PROGRESS cycle=1000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@20000005ns:(report note): CORE_PROGRESS cycle=2000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@30000005ns:(report note): CORE_PROGRESS cycle=3000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@40000005ns:(report note): CORE_PROGRESS cycle=4000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@50000005ns:(report note): CORE_PROGRESS cycle=5000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@60000005ns:(report note): CORE_PROGRESS cycle=6000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@70000005ns:(report note): CORE_PROGRESS cycle=7000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@80000005ns:(report note): CORE_PROGRESS cycle=8000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@90000005ns:(report note): CORE_PROGRESS cycle=9000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@100000005ns:(report note): CORE_PROGRESS cycle=10000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@110000005ns:(report note): CORE_PROGRESS cycle=11000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:29:32:@120000005ns:(report note): CORE_PROGRESS cycle=12000000
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:90:5:@125355885ns:(report note): CORE_COUNTERS bubble=8963716 memory_wait=9773 nonlinear_wait=3273994
+C:\Users\Mason\EAT_FPGA\rtl\tb\tb_encoder_core.vhd:91:5:@125355885ns:(report note): ENCODER_CORE_PASS cycles=12535588 logits=6
+simulation stopped @125355885ns

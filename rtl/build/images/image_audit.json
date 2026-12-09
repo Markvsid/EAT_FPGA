@@ -1,0 +1,224 @@
+{
+  "status": "passed",
+  "models": [
+    {
+      "case": "har_quality_seed17",
+      "family": "independent",
+      "identity": "e9209304ddf85124820ebf888fe4a8b170d1f27d559d1c853ca18e554ef243c4",
+      "exact_parameter_values": 537880,
+      "payload_words": 84327,
+      "status": "passed"
+    },
+    {
+      "case": "har_balanced_seed17",
+      "family": "independent",
+      "identity": "aba3d7c06ee61392e21d1ae703a1526ad971753b2ccefe28d1c194c04d678062",
+      "exact_parameter_values": 538010,
+      "payload_words": 51185,
+      "status": "passed"
+    },
+    {
+      "case": "har_energy_saver_seed17",
+      "family": "independent",
+      "identity": "6eda178339b5efcb48791bca13a8f944c1f6e8417d2d7235bf15ea147d1dd884",
+      "exact_parameter_values": 271502,
+      "payload_words": 30639,
+      "status": "passed"
+    },
+    {
+      "case": "har_quality_seed29",
+      "family": "independent",
+      "identity": "0ff2c05c0c2c2e3f926db21dc2f97d775984614f607a8b947f7f36afcffc38af",
+      "exact_parameter_values": 537100,
+      "payload_words": 84219,
+      "status": "passed"
+    },
+    {
+      "case": "har_balanced_seed29",
+      "family": "independent",
+      "identity": "51b26b30838cb3ac5df0c1cc6343d1d5dc0d1362f2f1e57d5278f27d4710335b",
+      "exact_parameter_values": 537230,
+      "payload_words": 51125,
+      "status": "passed"
+    },
+    {
+      "case": "har_energy_saver_seed29",
+      "family": "independent",
+      "identity": "9f5a6f88ef2502f1bb267542d43622b112080b6f78bdd5f2d09728c362e16d2a",
+      "exact_parameter_values": 271502,
+      "payload_words": 30639,
+      "status": "passed"
+    },
+    {
+      "case": "har_quality_seed43",
+      "family": "independent",
+      "identity": "0d2cfd123f3f7835bb22d0db4240c67539e1c0a898923b7b38333cb574aca77f",
+      "exact_parameter_values": 537100,
+      "payload_words": 84219,
+      "status": "passed"
+    },
+    {
+      "case": "har_balanced_seed43",
+      "family": "independent",
+      "identity": "746a7d2590fb35da7bd63c7a283dedfed25de3dff48224403646c3e11f39a3cf",
+      "exact_parameter_values": 537230,
+      "payload_words": 51125,
+      "status": "passed"
+    },
+    {
+      "case": "har_energy_saver_seed43",
+      "family": "independent",
+      "identity": "a49a30aabada2e01c0263441167102998835cf65e27025ced20bc91ed0c51bed",
+      "exact_parameter_values": 271502,
+      "payload_words": 30639,
+      "status": "passed"
+    },
+    {
+      "case": "speech_quality_seed17",
+      "family": "independent",
+      "identity": "7d4a811aca4a1769b75e597da3388de0266e35e559b82eb560e96c22bcfea456",
+      "exact_parameter_values": 546502,
+      "payload_words": 85445,
+      "status": "passed"
+    },
+    {
+      "case": "speech_balanced_seed17",
+      "family": "independent",
+      "identity": "1e4c05141f2d9481a82fde6e8caea13c590daf5ffad99f1e77de3518f4b66776",
+      "exact_parameter_values": 546632,
+      "payload_words": 51767,
+      "status": "passed"
+    },
+    {
+      "case": "speech_energy_saver_seed17",
+      "family": "independent",
+      "identity": "9916cc08fbc64c46e055ff1951a8a6b1476745bccebaaf8f725b0e3466abc844",
+      "exact_parameter_values": 280904,
+      "payload_words": 31281,
+      "status": "passed"
+    },
+    {
+      "case": "speech_quality_seed29",
+      "family": "independent",
+      "identity": "99c259cd046630b69ce5c8471a083b54a862786568ecc29645ac49cf822aa40e",
+      "exact_parameter_values": 546502,
+      "payload_words": 85445,
+      "status": "passed"
+    },
+    {
+      "case": "speech_balanced_seed29",
+      "family": "independent",
+      "identity": "a25797f14d738fb6c4ba75040c8fe260d306f246dea845e3736fd3191df73315",
+      "exact_parameter_values": 546632,
+      "payload_words": 51767,
+      "status": "passed"
+    },
+    {
+      "case": "speech_energy_saver_seed29",
+      "family": "independent",
+      "identity": "cbdacf15ee89752946846340fce92c228aa6854040662515fc2c54899cad13b7",
+      "exact_parameter_values": 280904,
+      "payload_words": 31281,
+      "status": "passed"
+    },
+    {
+      "case": "speech_quality_seed43",
+      "family": "independent",
+      "identity": "d8d69e378392067f7e901af0256973dc87929a3eb2da7c8a6ed4e604744227e0",
+      "exact_parameter_values": 546502,
+      "payload_words": 85445,
+      "status": "passed"
+    },
+    {
+      "case": "speech_balanced_seed43",
+      "family": "independent",
+      "identity": "1c2b8f8baf9f491786913dfd1387abe0513b1845abff4ac582993e26f7b345f6",
+      "exact_parameter_values": 546632,
+      "payload_words": 51767,
+      "status": "passed"
+    },
+    {
+      "case": "speech_energy_saver_seed43",
+      "family": "independent",
+      "identity": "0266c60ba656917b287c538053e3dac4c36749ef7e0e316eca366de42e22996d",
+      "exact_parameter_values": 280904,
+      "payload_words": 31281,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_quality_seed17",
+      "family": "shared",
+      "identity": "8d3d884d32213f424a6c4d475780c2046443c59783ffc4691455d7eaa3578fe9",
+      "exact_parameter_values": 537100,
+      "payload_words": 84219,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_balanced_seed17",
+      "family": "shared",
+      "identity": "cdcd72cfec9f9837156725fb5ff6d1f9c342a97da13c831199c2a5d45dde2959",
+      "exact_parameter_values": 537230,
+      "payload_words": 51125,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_energy_saver_seed17",
+      "family": "shared",
+      "identity": "9cf1252e741496fb88638e3d090aa25a089c26f3447e560712f91d31a18beb46",
+      "exact_parameter_values": 271502,
+      "payload_words": 30639,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_quality_seed29",
+      "family": "shared",
+      "identity": "6dea16521d855df54bedcc83263e3167e2a9ee9248ee17484c58104ff3e51e1a",
+      "exact_parameter_values": 537100,
+      "payload_words": 84219,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_balanced_seed29",
+      "family": "shared",
+      "identity": "42179909e23ebf06521b50e39d4c175f097c862f62526291a7b7e2a8c595236d",
+      "exact_parameter_values": 537230,
+      "payload_words": 51125,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_energy_saver_seed29",
+      "family": "shared",
+      "identity": "3cdb4f9719be05ca577ab358826a815f34c818bc7ea72c283ee9e114cf0e4bbc",
+      "exact_parameter_values": 271502,
+      "payload_words": 30639,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_quality_seed43",
+      "family": "shared",
+      "identity": "1dc8a39d9a5369f7fb374808a204c2fbe7e21e7c33c86feb3fb9fa4f2c1ff69d",
+      "exact_parameter_values": 537100,
+      "payload_words": 84219,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_balanced_seed43",
+      "family": "shared",
+      "identity": "936e7972c209e976a821e42462927770b3a11a9283bee9bbbe2b7d7014814164",
+      "exact_parameter_values": 537230,
+      "payload_words": 51125,
+      "status": "passed"
+    },
+    {
+      "case": "har_joint_energy_saver_seed43",
+      "family": "shared",
+      "identity": "9023a3cdcfc097c0ae6cb3a5a9eefe14cd2f0f9d9e7d0671b7ab44f90a9fe6ef",
+      "exact_parameter_values": 271502,
+      "payload_words": 30639,
+      "status": "passed"
+    }
+  ],
+  "schema_sha256": "0de3f9bc12274cf457310435f4620d36f852592ffa5aad475e222c9ce4ecd359",
+  "exporter_sha256": "77c9b96b7fc601ac67f47ae83d8de7ac27cbf2a7a6a5e43b3734e79c60bdda8f",
+  "limits": "Host serialization/descriptor audit only; no physical memory placement or whole-RTL equivalence."
+}
