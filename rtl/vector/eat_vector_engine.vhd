@@ -38,7 +38,7 @@ entity eat_vector_engine is
 end entity;
 
 architecture rtl of eat_vector_engine is
-  type phase_t is (IDLE,COLLECT,COLLECT_DRAIN,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
+  type phase_t is (IDLE,COLLECT,COLLECT_DRAIN,PREPARE_ROW,VAR_DIV_START,VAR_DIV_WAIT,RSQRT_REQ,RSQRT_RSP,RSQRT_ODD_WAIT,RSQRT_SCALE,RSQRT_SHIFT,VALUE_PREPARE,VALUE_REQ,VALUE_RSP,
                    NORM_MULTIPLY,NORM_MULTIPLY_WAIT,NORM_ROUND,NORM_GAMMA_MULTIPLY,NORM_GAMMA_WAIT,NORM_GAMMA_ROUND,
                    NORM_SATURATE,NORM_WRITE,KNOT_REQ,KNOT_RSP,KNOT_MULTIPLY,KNOT_MULTIPLY_WAIT,KNOT_ROUND,KNOT_WRITE,EMIT,DONE);
   signal phase : phase_t := IDLE;
@@ -71,6 +71,15 @@ architecture rtl of eat_vector_engine is
   signal norm_result : signed(63 downto 0);
   signal norm_output : state_t;
   signal norm_saturated : boolean;
+
+  -- Per-row coefficient: odd powers scale the rsqrt LUT value by
+  -- 759250125/2**30 (1/sqrt(2) in Q30), then shift by half the power. Split
+  -- over RSQRT_ODD_WAIT/RSQRT_SCALE/RSQRT_SHIFT so the barrel shift does not
+  -- feed the norm multiplier DSP input in the same cycle.
+  signal rsqrt_raw : signed(31 downto 0);
+  signal rsqrt_odd_product : signed(62 downto 0);
+  signal rsqrt_scaled : signed(63 downto 0);
+  signal rsqrt_half_power : integer range -12 to 19 := 0;
 
   -- PWL: frac is in 0..2**C_STATE_FRAC and the knot difference fits
   -- C_STATE_BITS+1 bits, so the interpolation product needs no 64-bit multiply.
@@ -151,6 +160,7 @@ begin
       norm_product<=resize(norm_product_stage,64);
       norm_gamma_stage<=norm_rounded*norm_gamma;
       norm_gamma_product<=resize(norm_gamma_stage,128);
+      rsqrt_odd_product<=rsqrt_raw*to_signed(759250125,31);
       knot_product_stage<=knot_term*knot_frac;
       knot_product<=knot_product_stage;
     end if;
@@ -174,8 +184,7 @@ begin
     m_data_o<=beat;
   end process;
   process(clk_i)
-    variable var_signed,coef,result_value : signed(63 downto 0);
-    variable long_product : signed(127 downto 0);
+    variable var_signed,result_value : signed(63 downto 0);
     variable var_unsigned : unsigned(63 downto 0);
     variable exponent,shift_amount,half_power,index_value,frac : integer;
     variable bad,finished_value,saturation_occurred : boolean;
@@ -229,14 +238,20 @@ begin
             if param_rsp_i.error='1' or param_rsp_i.tag/=request_reg.tag or unsigned(param_rsp_i.data)>2**30 then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             else
-              coef:=signed(param_rsp_i.data);
-              if power mod 2/=0 then
-                long_product:=coef*to_signed(759250125,64);coef:=resize(rshift_even(long_product,30),64);
-              end if;
+              -- The check above bounds the LUT value to 0..2**30.
+              rsqrt_raw<=resize(signed(param_rsp_i.data),32);
               half_power:=power/2;if power<0 and power mod 2/=0 then half_power:=half_power-1;end if;
-              coefficient<=shift_even(coef,half_power);phase<=VALUE_PREPARE;
+              rsqrt_half_power<=half_power;phase<=RSQRT_ODD_WAIT;
             end if;
           end if;
+          when RSQRT_ODD_WAIT => phase<=RSQRT_SCALE;
+          when RSQRT_SCALE =>
+            if power mod 2/=0 then rsqrt_scaled<=resize(rshift_even(rsqrt_odd_product,30),64);
+            else rsqrt_scaled<=resize(rsqrt_raw,64);end if;
+            phase<=RSQRT_SHIFT;
+          when RSQRT_SHIFT =>
+            if G_OPERATION="rmsnorm" then coefficient<=shift_even(rsqrt_scaled,rsqrt_half_power);end if;
+            phase<=VALUE_PREPARE;
           when VALUE_PREPARE =>
             request_reg.tag<=(others=>'0');request_reg.bank<=command.ctx.model_bank;
             if G_OPERATION="rmsnorm" then
