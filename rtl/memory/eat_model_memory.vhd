@@ -43,9 +43,21 @@ architecture rtl of eat_model_memory is
  type read_selection_t is (NO_READ,ULTRA_READ,BLOCK_READ);
  signal read_selection : read_selection_t;
  signal ultra_data,block_data : std_logic_vector(63 downto 0);
+ -- Two in-order stages. Accept: region decode, bounds, profile counts and
+ -- physical address, registered. Access: URAM/BRAM read or byte write and the
+ -- held response. Counts still update at acceptance, so the next request sees
+ -- them; RAM accesses keep request order, so reads after writes see new data.
+ signal advance,a_valid:std_logic:='0';
+ signal a_error,a_ultra:boolean:=false;
+ signal a_write:std_logic:='0';
+ signal a_strobe:std_logic_vector(7 downto 0);
+ signal a_data:std_logic_vector(63 downto 0);
+ signal a_tag:unsigned(15 downto 0);
+ signal a_address:natural range 0 to TOTAL_WORDS-1:=0;
 begin
  assert G_BANKS<=C_MODEL_BANKS and G_WORDS_PER_BANK>=C_IMAGE_PROFILE_WORDS report "Invalid model RAM capacity" severity failure;
- req_ready_o<=(not full or rsp_ready_i) and not rst_i;rsp_valid_o<=full and not rst_i;
+ advance<=not full or rsp_ready_i;
+ req_ready_o<=(not a_valid or advance) and not rst_i;rsp_valid_o<=full and not rst_i;
  with read_selection select rsp_o.data<=
   ultra_data when ULTRA_READ,
   block_data when BLOCK_READ,
@@ -57,12 +69,37 @@ begin
  begin
   if rising_edge(clk_i) then
    if rst_i='1' then
-    full<='0';counts<=(others=>(others=>0));read_selection<=NO_READ;
+    full<='0';a_valid<='0';counts<=(others=>(others=>0));read_selection<=NO_READ;
     rsp_o.tag<=C_MEM_RSP_IDLE.tag;rsp_o.error<=C_MEM_RSP_IDLE.error;
-   elsif req_ready_o='1' then
-    full<=req_valid_i;
+   else
+    if advance='1' then
+     full<=a_valid;
+     if a_valid='1' then
+      read_selection<=NO_READ;rsp_o.tag<=a_tag;rsp_o.error<=flag(a_error);
+      if a_error then null;
+      elsif a_ultra then
+       if a_write='1' then
+        for byte in 0 to 7 loop
+         if a_strobe(byte)='1' then
+          ultra_ram(a_address)(byte*8+7 downto byte*8)<=a_data(byte*8+7 downto byte*8);
+         end if;
+        end loop;
+       else ultra_data<=ultra_ram(a_address);read_selection<=ULTRA_READ;end if;
+      else
+       if a_write='1' then
+        for byte in 0 to 7 loop
+         if a_strobe(byte)='1' then
+          block_ram(a_address)(byte*8+7 downto byte*8)<=a_data(byte*8+7 downto byte*8);
+         end if;
+        end loop;
+       else block_data<=block_ram(a_address);read_selection<=BLOCK_READ;end if;
+      end if;
+     end if;
+    end if;
+    if req_ready_o='1' then
+    a_valid<=req_valid_i;
     if req_valid_i='1' then
-     read_selection<=NO_READ;rsp_o.tag<=req_i.tag;rsp_o.error<='0';
+     a_tag<=req_i.tag;a_write<=req_i.write_enable;a_strobe<=req_i.write_strobe;a_data<=req_i.write_data;
      bank:=to_integer(req_i.address)/C_IMAGE_BANK_WORDS;offset:=to_integer(req_i.address) mod C_IMAGE_BANK_WORDS;
      physical:=0;found:=false;bad:=bank>=G_BANKS;kind:=CONST_PROFILE;relative:=0;kind_index:=0;
      if not bad then
@@ -95,25 +132,10 @@ begin
       elsif req_i.write_strobe/=x"ff" and kind/=CONST_WEIGHT then bad:=true;
       elsif not valid_constant(kind,signed(req_i.write_data)) then bad:=true;end if;
      end if;
-     if bad then rsp_o.error<='1';
-     elsif physical<ULTRA_WORDS then
-      if req_i.write_enable='1' then
-       for byte in 0 to 7 loop
-        if req_i.write_strobe(byte)='1' then
-         ultra_ram(physical)(byte*8+7 downto byte*8)<=req_i.write_data(byte*8+7 downto byte*8);
-        end if;
-       end loop;
-      else ultra_data<=ultra_ram(physical);read_selection<=ULTRA_READ;end if;
-     else
-      physical:=physical-ULTRA_WORDS;
-      if req_i.write_enable='1' then
-       for byte in 0 to 7 loop
-        if req_i.write_strobe(byte)='1' then
-         block_ram(physical)(byte*8+7 downto byte*8)<=req_i.write_data(byte*8+7 downto byte*8);
-        end if;
-       end loop;
-      else block_data<=block_ram(physical);read_selection<=BLOCK_READ;end if;
-     end if;
+     a_error<=bad;
+     if physical<ULTRA_WORDS then a_ultra<=true;a_address<=physical;
+     else a_ultra<=false;a_address<=physical-ULTRA_WORDS;end if;
+    end if;
     end if;
    end if;
   end if;
