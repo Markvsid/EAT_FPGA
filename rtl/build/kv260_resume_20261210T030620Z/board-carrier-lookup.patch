@@ -1,0 +1,23 @@
+diff --git a/board/kv260/build_bitstream.tcl b/board/kv260/build_bitstream.tcl
+index 4a9a542..6f34d1e 100644
+--- a/board/kv260/build_bitstream.tcl
++++ b/board/kv260/build_bitstream.tcl
+@@ -62,13 +62,12 @@ proc latest_board_part {pattern} {
+   return [lindex [lsort -dictionary $parts] end]
+ }
+ set som_part [latest_board_part {*:kv260_som:*}]
+-set carrier_part [latest_board_part {*:kv260_carrier:*}]
+-if {$som_part eq "" || $carrier_part eq ""} {
+-  error "KV260 board files are not installed. In Vivado: Tools > Vivado Store > Boards,\
+-install the Kria KV260 Vision AI Starter Kit (SOM and carrier), then rerun."
++if {$som_part eq "" || [llength [get_boards -quiet *kv260_carrier*]] == 0} {
++  error "KV260 SOM or carrier board files are missing from Vivado's board repository."
+ }
+-lassign [split $carrier_part :] carrier_vendor carrier_name _ carrier_version
+-set carrier_connection "$carrier_vendor:$carrier_name:som240_1_connector:$carrier_version"
++# The carrier has no FPGA board part. Use the connector identifier from
++# Vivado's installed Kria Starter Kit example design.
++set carrier_connection xilinx.com:kv260_carrier:som240_1_connector:*
+ puts "INFO: SOM board part $som_part, carrier connection $carrier_connection"
+ 
+ # -------------------------------------------------------------------- project
