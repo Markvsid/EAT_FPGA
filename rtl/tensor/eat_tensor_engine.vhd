@@ -73,13 +73,15 @@ architecture rtl of eat_tensor_engine is
   -- sequencer-to-phase path goes through the dimension multiplies.
   signal source_words : natural range 0 to C_MAX_TOKENS*C_MAX_REDUCTION := 0;
   signal weight_elements : natural range 0 to C_MAX_MATRIX_COLS*C_MAX_REDUCTION := 0;
-  -- An accepted activation word is shifted and saturated in the next cycle,
-  -- off the RAM response path. The array reads acts only in MAC_STEP, which
-  -- is at least two cycles after the last activation response.
-  signal act_pending : std_logic := '0';
+  -- An accepted activation word is shifted in the next cycle and saturated
+  -- in the one after, off the RAM response path. The array reads acts only
+  -- in MAC_STEP, at least three cycles after the last activation response,
+  -- and responses are at least two cycles apart, so each stage holds one word.
+  signal act_pending,act_shifted_valid : std_logic := '0';
   signal act_raw : signed(C_STATE_BITS-1 downto 0) := (others=>'0');
-  signal act_lane : natural range 0 to C_LANES-1 := 0;
-  signal act_count_saturation : boolean := false;
+  signal act_shifted : signed(74 downto 0) := (others=>'0');
+  signal act_lane,act_shifted_lane : natural range 0 to C_LANES-1 := 0;
+  signal act_count_saturation,act_shifted_count : boolean := false;
 
 begin
   cmd_ready_o<=flag(phase=IDLE) and not rst_i;
@@ -144,13 +146,16 @@ begin
   begin
     if rising_edge(clk_i) then
       saturation_events_o<=(others=>'0');
-      if rst_i='1' then phase<=IDLE;command<=C_MATRIX_CMD_IDLE;status_o<=C_STATUS_IDLE;act_pending<='0';
+      if rst_i='1' then phase<=IDLE;command<=C_MATRIX_CMD_IDLE;status_o<=C_STATUS_IDLE;act_pending<='0';act_shifted_valid<='0';
       else
-        act_pending<='0';
+        act_pending<='0';act_shifted_valid<=act_pending;
         if act_pending='1' then
-          value:=shift_even(resize(act_raw,75),to_integer(command.activation_shift));
-          acts(act_lane)<=sat(value,C_ACT_BITS);
-          if act_count_saturation and not fits(value,C_ACT_BITS) then saturation_events_o<=to_unsigned(1,16);end if;
+          act_shifted<=shift_even(resize(act_raw,75),to_integer(command.activation_shift));
+          act_shifted_lane<=act_lane;act_shifted_count<=act_count_saturation;
+        end if;
+        if act_shifted_valid='1' then
+          acts(act_shifted_lane)<=sat(act_shifted,C_ACT_BITS);
+          if act_shifted_count and not fits(act_shifted,C_ACT_BITS) then saturation_events_o<=to_unsigned(1,16);end if;
         end if;
         case phase is
           when IDLE => if cmd_valid_i='1' then
