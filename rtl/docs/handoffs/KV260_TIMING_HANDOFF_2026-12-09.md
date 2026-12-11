@@ -53,27 +53,35 @@ history at `67c4408`.
 | −0.811 ns | 22 | encoder attention response ← `qkv_storage` |
 | −0.155 ns and smaller | 360 | storage banks ← sequencer |
 
-## In progress, not on this branch
+## Update, 11 December
 
-- **Model-memory counts fix.** This moves the count-write capacity check and
-  `counts` update off the accept cycle, and replaces the 9-deep prefix-sum
-  chain with registered prefix sums. Each count write then takes about 4
-  cycles instead of 2, and only during loading. The draft passes the
-  model-memory benches: bank isolation at small and production depth, plus
-  all four resident images. It has not been through the other suites or
-  synthesis, so it is held back from this branch.
-- **Loaded-platform kernel cycles.** These have not been re-measured against
-  the 3 December comparison: quality on bank 0, balanced on bank 1, and
-  energy-saver on bank 2 run twice.
-- Hosted CI on the latest push had not finished when this was written.
+- **Model-memory counts fix: tested and on `ian/model-memory-count-staging`.**
+  Count writes now take effect over three cycles after acceptance (see
+  [kv260_model_memory_counts_2026_12_11](../../validation/kv260_model_memory_counts_2026_12_11/README.md)).
+  In the standalone 5 ns synthesis of `eat_model_memory`, WNS goes from
+  −1.059 ns (766 failing) to **+0.177 ns (0 failing)**. `check_vhdl`, all 14
+  fast suites, `test_core har_quality_seed17` (13,439,392 cycles, unchanged)
+  and `test_system har_energy_saver_seed17` bank 2 all pass. It has not been
+  through a wrapper synthesis yet.
+- **Loaded-platform kernel cycles re-measured** on the three-fix RTL
+  ([kv260_loaded_cycles_2026_12_11](../../validation/kv260_loaded_cycles_2026_12_11/README.md)).
+  All logits are exact, but every case is 26–27% higher than on 3 December:
+  for example, Quality is 28,303,681 cycles (it was 22,441,272). The core count
+  rose only 7.2%, so look at model-memory read latency first. That cause has
+  not been confirmed.
+- **The board build routed at 100 MHz** (Mason, `395aaba` on
+  `windows/kv260-build-evidence`). Setup is +0.317 ns and hold is +0.010 ns,
+  from `ed09653` plus a carrier board-file lookup patch. 5 ns is still the
+  OOC target.
 
 ## Next steps
 
-1. Finish testing the model-memory counts fix: `check_vhdl`, all fast suites,
-   `test_core`, one `test_system` case, and a standalone 5 ns
-   `--diagnostic-top eat_model_memory` synthesis. Then commit it here.
-2. Sequencer → tensor engine, then `attention_results` → tensor engine.
-3. Re-measure loaded-platform cycles and re-run the wrapper synthesis. It
-   needs about 15 GiB free.
+1. Re-run the wrapper synthesis with the model-memory fix. It needs about
+   15 GiB free, so don't run simulations at the same time.
+2. Sequencer → tensor engine (−3.268 ns), then `attention_results` → tensor
+   engine (−1.770 ns).
+3. Find where the extra loaded-platform cycles come from: bisect between
+   `kv260_followup_2026_12_03` and `a5ae73c`, or count model-memory request
+   latency directly.
 
 After each local test run, restore `rtl/build` (`git restore -- rtl/build`).
