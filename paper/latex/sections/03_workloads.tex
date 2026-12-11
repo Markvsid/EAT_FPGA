@@ -1,33 +1,60 @@
 \section{Workload Characterization}
 \label{sec:workloads}
 \subsection{Human Activity Recognition}
-The UCI Human Activity Recognition Using Smartphones dataset
-\cite{uciHAR} supplies 128-sample windows with nine inertial channels and six
-activity labels. Four-sample patches produce 32 tokens, each embedded from 36
-values to width 128. The study uses sequential sensor channels rather than the
-precomputed feature table. The recorded split contains 5,991 training, 1,361
-validation, and 2,947 official test windows. Validation subjects are held out
-from the official training subjects, and normalization is fitted on training
-data only.
+The UCI Human Activity Recognition Using Smartphones dataset\cite{uciHAR}
+provides six activity classes from sequential inertial measurements. We use nine
+sensor channels per 128-sample window rather than 561 precomputed features.
+Patches of four consecutive samples give 32 tokens;
+each patch contains 36 values before projection to width 128. The protocol has
+5,991 training, 1,361 validation and 2,947 official test windows. Subjects 5, 14,
+19 and 27 form validation from the official training subjects. Training,
+validation and test participants are disjoint. Channel mean and standard
+deviation are fitted on training windows only.
 
 \subsection{Speech Commands}
-The secondary workload uses Speech Commands v0.02 with all 35 named words
-\cite{arxiv180403209}. Official lists define 84,843 training, 9,981 validation,
-and 11,005 test clips. The host frontend converts mono 16 kHz audio into 40
-log-mel channels in 64 frame slots. Two-frame patches again yield 32 tokens.
-Two trailing log-silence frames are valid inputs in the frozen frontend; they
-are not hardware padding. This is a 35-class protocol, not a directly
-comparable 12-class keyword benchmark.
+Speech Commands v0.02 supplies all 35 named-word classes\cite{arxiv180403209}.
+Official lists define 84,843 training, 9,981 validation and 11,005 test clips,
+with speaker identities checked disjoint. The host pads or windows each mono
+16 kHz recording to 16,000 samples. A Hann-window transform uses 512 FFT points,
+a 480-sample window, hop 250 and no centered padding. Forty mel filters span
+20--7,600 Hz; power is floored at $10^{-8}$ before the natural logarithm.
+The resulting 62 frames are followed by two log-silence frames. Two-frame
+patches give 32 tokens of 80 values each.
 
-\subsection{Operator and Memory Demand}
-For token count $N$, width $d$, and feed-forward expansion $r$, a block executes
+The two trailing frames are valid inputs in the frozen frontend and participate
+in training statistics and execution. They are distinct from invalid hardware
+tile lanes. Alternative frontend/padding-mask sensitivity has not been evaluated.
+Mel-channel normalization is fitted on training clips only. This 35-class task
+is not directly comparable with a 12-class keyword benchmark including silence
+and unknown labels.
+
+\subsection{Arithmetic Demand}
+For $N$ tokens, width $d$, and feed-forward expansion $r$, a Transformer block
+requires the following multiply--accumulate (MAC) products:
 \begin{equation}
-  M_{\mathrm{block}} = 4Nd^2 + 2N^2d + 2rNd^2
+ M_{\mathrm{block}}=4Nd^2+2N^2d+2rNd^2.
+\label{eq:macs}
 \end{equation}
-projection, attention, and feed-forward multiply--accumulates. These counts do
-not include normalization, nonlinear functions, selection, division, residual
-addition, or data movement. All effective operation counts must specify
-whether summary construction is included.
-\writingtask{architecture lead}{Add measured activation ranges, operator shares,
-roofline and bandwidth analyses, and physical memory costs. Keep analytical
-sequence sweeps distinct from hardware configurations actually implemented.}
+The first term covers QKV and output projections, the second QK/AV attention,
+and the third the two feed-forward projections. At $N=32$, $d=128$, $r=2$,
+a block uses 4,456,448 MAC products, of which 262,144 (5.88\%) are QK/AV.
+Thus, reducing tokens saves linear-layer work as well as quadratic attention;
+optimizing only the score matrix leaves most arithmetic unchanged.
+\input{tables/operator_counts}
+
+Table~\ref{tab:operators} counts tensor products at each mode's actual shapes.
+It includes the learned scorer only when gating is active. Summary weighting
+uses additional scalar products outside the tensor MAC counter, and summary
+tokens participate in all subsequent blocks and pooling. Normalization,
+exponentials, division, selection, residual additions, address work and transfer
+stalls are excluded. Counting two arithmetic operations per MAC is a convention,
+not a throughput or energy measurement.
+
+\subsection{Storage and Transfer Boundaries}
+The compact resident allocation is three banks of 90,112 64-bit words, or
+2,162,688 bytes, before activation storage and physical mapping overhead.
+Logical image-region gaps are removed by profile-driven addressing. Host model
+loading is a separate phase from the steady kernel. The quantized input frame
+contains 1,152 bytes for HAR or 2,560 for speech; outputs contain six or 35
+32-bit words carrying sign-extended 24-bit logits. These are payload lengths,
+not measured off-chip traffic totals or end-to-end latency.

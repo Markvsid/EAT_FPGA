@@ -1,7 +1,7 @@
 # TRETS LaTeX writing project
 
 **Main document: `main.tex`.** This directory is the canonical editable manuscript
-source. It is a working scaffold, not a finished submission. The older
+source. It is a 17-page results draft, not a finished submission. The older
 `paper/manuscript.md` remains historical drafting material; make new manuscript
 edits here so the group does not maintain two competing papers.
 
@@ -20,7 +20,7 @@ date, publication rights, funding, or author identities have been invented.
 | --- | --- |
 | `main.tex` | Entry point, ACM class/options, journal and section order |
 | `metadata.tex` | Agreed authors, affiliations, correspondence and ORCIDs |
-| `sections/00_abstract.tex` | 150–200-word abstract; current draft has 180 words |
+| `sections/00_abstract.tex` | 150–200-word abstract; current draft has 189 words |
 | `sections/01_*.tex` through `10_*.tex` | Section text following the research plan outline |
 | `references.bib` | Shared bibliography, moved from `paper/references.bib` |
 | `figures/` | Publication figures and accessibility descriptions |
@@ -112,3 +112,41 @@ scientific readiness. Read the current journal portal before submitting.
 - User reference and provenance: [Paper_Template](../../Paper_Template/README.md).
 - ACM class maintainer: <https://github.com/borisveytsman/acmart>.
 - Standard class distribution: <https://ctan.org/pkg/acmart>.
+
+## December 9 results update
+
+The manuscript now includes complete methods and discussion, 12 bibliography
+records, generated tables, an editable architecture diagram, and two vector
+plots. It reports frozen software accuracy and numerical agreement, historical
+software stage/ablation results, shared-HAR storage tradeoffs, robustness,
+versioned RTL coverage/cycles, and three integrated synthesis iterations.
+The latest synthesis evidence is imported from `edcdca8` on
+`ian/rmsnorm-collect-pipeline` (measured RTL `bda8b00`), without merging that
+branch's RTL or large build tree into this paper branch. Synthesis fit and
+negative setup slack are reported together.
+
+`data/evidence_sources.json` records every added snapshot's original path,
+revision and SHA-256. Evidence bytes and original report spacing are preserved
+in Git. `data/synthesis/` contains the archived source reports;
+`manuscript_evidence.py` parses their counts/slack and generates tables.
+Existing historical `rtl_validation.json` remains tied to implementation_v2.
+The December 3 results and latest timing-fix verification are separate
+checkpoints; their logits are not summed as unique examples.
+
+To regenerate the vector figures, install the pinned project dependencies and
+run from repository root:
+
+```sh
+.venv/bin/python paper/latex/scripts/plot_results.py
+```
+
+Plotting needs Matplotlib; portable source checking, table refresh, packaging
+and LaTeX compilation use the Python standard library plus the compiler.
+Import any future snapshot intentionally, update its provenance, regenerate
+tables/figures, and review the resulting numerical diff. No script silently
+fetches a moving branch tip. The old Word/Markdown handoffs remain historical.
+
+Author details are deferred at the user's request. CCS terms, final novelty
+review, routed timing, full-test board accuracy, measured baselines/ablations,
+latency/power/energy, statistical analysis, and final reviews remain required.
+The strict submission check intentionally rejects this internal draft.

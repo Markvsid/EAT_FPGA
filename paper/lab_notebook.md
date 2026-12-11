@@ -551,3 +551,39 @@ the memory guard, source/identity caveats, failed experiments and the controllin
 Word plan's clock/fallback and measurement requirements. Added navigation from
 the root README, laptop guide and progress text. No implementation or numerical
 results changed; command options and repository links were checked locally.
+
+
+## 2026-12-09 — Expanded versioned TRETS results manuscript
+
+Expanded paper/latex/main.tex from the initial six-page scaffold to a 17-page
+results draft, retaining ACM Small/TRETS formatting and the controlling Word
+plan's section structure. The draft contains 11 tables, three figures and 12
+bibliography entries. Author metadata is deferred at the user's request.
+
+Completed the available workload, training/calibration, exact-forward numerical
+method, fixed-point arithmetic, RTS selection, microarchitecture, memory/protocol,
+implementation, evaluation, limitations and conclusion prose. Added historical
+FP32/legacy numerical-stage and paired-seed ablation results, shared HAR/storage
+tradeoffs, robustness, version-separated RTL coverage/cycles, and integrated
+synthesis history. Latest synthesis snapshots come from edcdca8 on
+ian/rmsnorm-collect-pipeline, measured RTL bda8b00; that branch's RTL and large
+build tree were not merged into this manuscript branch. Total LUT usage is
+56.06 percent and worst setup slack remains -3.268 ns at requested 5 ns.
+
+Added hashed source snapshots, deterministic generated tables and vector plots,
+an editable TikZ architecture diagram and figure provenance. Preserved older
+checkpoint boundaries and the uncalibrated cycle-model failure. No training,
+RTL, frozen weights or actual experiment results changed. Rechecked TRETS and
+primary literature records; the final novelty/patent and quantitative prior-work
+review remains a research gate. No board latency/power/energy or achieved Fmax
+was invented. The remaining physical experiments are specified as a protocol.
+
+Source checks verify the 189-word abstract, 12 citation records, table freshness,
+snapshot/figure hashes and included figure files. Original Git objects match
+imported evidence hashes. Tectonic 0.17.0 compiles without unresolved references
+or overfull boxes. All 17 rendered pages were visually inspected, including
+tables, legends and diagrams. The standalone 73-file Overleaf ZIP passed source
+checks and a real compilation after extraction outside the repository. Strict
+submission checks intentionally reject the unfinished measurement/metadata draft.
+Editable sources, small evidence and vector figure PDFs are versioned; the
+generated reading PDF and Overleaf ZIP remain ignored build artifacts.

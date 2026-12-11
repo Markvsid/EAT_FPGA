@@ -1,6 +1,6 @@
 {
   "status": "software_and_functional_rtl_package_target_hardware_gates_incomplete",
-  "parent_git_commit_at_capture": "e66cc7651999d15d68a05db5fff00d80eb7098d7",
+  "parent_git_commit_at_capture": "7aa34e1c5c60aad63edb0ba86b40e87be2d47484",
   "completed_training_runs": 49,
   "completed_independent_integer_comparisons": 18,
   "completed_shared_family_integer_comparisons": 9,
@@ -14,8 +14,8 @@
   "completed_final_release_robustness_settings": 27,
   "files": {
     ".gitattributes": {
-      "bytes": 602,
-      "sha256": "08a31b65b8f4560cfc164f5ac03047c48f92571d916bea61c530788db6e3785f"
+      "bytes": 722,
+      "sha256": "5babec4824606442aece7b6ff52519b1e96cdb5e43beb07ac60a904ef44f187b"
     },
     ".github/workflows/paper-latex.yml": {
       "bytes": 1989,
@@ -8666,8 +8666,8 @@
       "sha256": "23d26cae5767dea4953866d915727602a077300ec04159eea9bfd26c95e06391"
     },
     "paper/lab_notebook.md": {
-      "bytes": 34630,
-      "sha256": "4e598807c91c857e9e7809c8cf2b7bd039fd66e9ee860240df9777ffd972441d"
+      "bytes": 36950,
+      "sha256": "d95aca56b2192139711b81a987923b17da9e0d829a986b80a27c1a8e13f4a3a3"
     },
     "paper/latex/CONTRIBUTING.md": {
       "bytes": 4206,
@@ -8678,16 +8678,68 @@
       "sha256": "7e2754a92b7b5fad7e20d26ebf57d2019ab49deb06a89a1542c1364ef4c7dd22"
     },
     "paper/latex/README.md": {
-      "bytes": 5397,
-      "sha256": "8e1724222520f4782b71455b7f6b3df8d1147c63622ecdb8ebce50181365632e"
+      "bytes": 7430,
+      "sha256": "37ce0b7992900095a6ed3885539c6211e220aafa883ad4b63bbddbfe55766a16"
     },
     "paper/latex/SUBMISSION_CHECKLIST.md": {
-      "bytes": 3003,
-      "sha256": "573c2b6dcc6594f0bf2b15ef4147558dd595d93d48aa9f321f1b044e64e46094"
+      "bytes": 3822,
+      "sha256": "1d4809c373d6c1b201a72689671e36095b36608ae9ec8f81d3ad5726380fec3d"
+    },
+    "paper/latex/data/evidence_sources.json": {
+      "bytes": 7753,
+      "sha256": "5f8897ff0fbf4774a8b043db59478f9dddfe16e673990064b2987937ba5a1194"
+    },
+    "paper/latex/data/figure_provenance.json": {
+      "bytes": 1245,
+      "sha256": "d9f58ea38f7d93f6c84c563e5c06517eebd9c370f1f2c7bd08ae5c889d10f561"
+    },
+    "paper/latex/data/followup/connected_balanced_dec03_results.json": {
+      "bytes": 7578,
+      "sha256": "a99e03bfa14f368ccc56b60f83fea0fa84c7b585fab09b7f33239cbb50f6de51"
+    },
+    "paper/latex/data/followup/connected_quality_dec03_results.json": {
+      "bytes": 7577,
+      "sha256": "6ce88a274ad34fb68e6fc032a9f8b7eb7a3e7d8eb5115c95e864e5423fafd459"
+    },
+    "paper/latex/data/followup/connected_resident_dec03_results.json": {
+      "bytes": 7706,
+      "sha256": "ba3d9992c56302c6df05b158ce72d4c6df9a752b30d6d7428d548fe4d2a5796a"
+    },
+    "paper/latex/data/followup/connected_stress_dec03_results.json": {
+      "bytes": 7491,
+      "sha256": "c87f25332b5b1c3f64574facbb43ed56558105b1c8c57fa80dee2b6bf9995cf1"
+    },
+    "paper/latex/data/followup/current_core_dec03_results.json": {
+      "bytes": 3850,
+      "sha256": "7185170aedccbb1f6e1bf99ebdb172a9d5ad966468db011a90323de433742386"
+    },
+    "paper/latex/data/followup/current_core_stress_dec03_results.json": {
+      "bytes": 3141,
+      "sha256": "096e1587b235a2e6fe914e1dce7f4960be6fba53999da1f6e634a523b8cdb313"
+    },
+    "paper/latex/data/followup_schedule.json": {
+      "bytes": 2748,
+      "sha256": "0e5313c4d09b2222d853b148db9d6009aca6051bc67533ef661e08c2c5659406"
+    },
+    "paper/latex/data/har_config.json": {
+      "bytes": 978,
+      "sha256": "6688524adecce9a7f57c632c5ec227a471d86f9d4f67fa15d3d09cb7b75b06c7"
+    },
+    "paper/latex/data/legacy_per_seed.csv": {
+      "bytes": 15178,
+      "sha256": "4349aa40ef1e84471cda5d17b3d5b230cbb1c596445602dd53bb91e1c0e0ec2b"
+    },
+    "paper/latex/data/per_seed.csv": {
+      "bytes": 7820,
+      "sha256": "42332733d30cecdb787c40ebf8d82a6ba5bbc413acc75e48ed6ed6ed6a5f890b"
     },
     "paper/latex/data/provenance.json": {
       "bytes": 343,
       "sha256": "3c2791dda0c8c8b1bcd85982ee20e9288668dd2204255421eabc835477ca94fd"
+    },
+    "paper/latex/data/robustness.csv": {
+      "bytes": 5362,
+      "sha256": "da4a7ebfa034691be1c9a914fe5fa35b78bb594d585fbaeafc34b95a7dbdeb88"
     },
     "paper/latex/data/rtl_validation.json": {
       "bytes": 2013,
@@ -8697,97 +8749,213 @@
       "bytes": 2070,
       "sha256": "ca9d8ff56d7369a542092725d15d15a69b71e1fa667694ef05559a0deb2d9d56"
     },
+    "paper/latex/data/speech_config.json": {
+      "bytes": 1470,
+      "sha256": "1c6f4bd79a6e8629b09473f5cdddc143a40c793dfd1e21909d661b6e4bb52d4a"
+    },
+    "paper/latex/data/storage.csv": {
+      "bytes": 484,
+      "sha256": "cd5113ae2b15019432f39b0fe1e8e988131a0c3985a3cf58348c07bceb47764f"
+    },
+    "paper/latex/data/synthesis/A/README.md": {
+      "bytes": 6062,
+      "sha256": "72a9cbd85aa6f02786682341e1eaab5f1db758cf5a0b93082097d39d7541b9b4"
+    },
+    "paper/latex/data/synthesis/A/wrapper_core_clock_effective.xdc": {
+      "bytes": 364,
+      "sha256": "66908d12aa9b7170e05609e371c003fb710339c9914601aeef70fe76328646cf"
+    },
+    "paper/latex/data/synthesis/A/wrapper_device_utilization.rpt": {
+      "bytes": 10141,
+      "sha256": "19987080e5e018ed92ae78b10e903c80eca5a6d8bf5843682e20b9a10f7eef6a"
+    },
+    "paper/latex/data/synthesis/A/wrapper_synthesized_timing.rpt": {
+      "bytes": 24816,
+      "sha256": "764f0b6e17ca94c0c3c257d81f213e4bf0655c4525ecfa6aa6ff62611b0fb9c2"
+    },
+    "paper/latex/data/synthesis/B/README.md": {
+      "bytes": 5352,
+      "sha256": "0e3db51ec1915c1194258006cd7f5af8f1bc49ccccc30ad0f8837a6babe7a6d1"
+    },
+    "paper/latex/data/synthesis/B/wrapper_core_clock_effective.xdc": {
+      "bytes": 364,
+      "sha256": "66908d12aa9b7170e05609e371c003fb710339c9914601aeef70fe76328646cf"
+    },
+    "paper/latex/data/synthesis/B/wrapper_device_utilization.rpt": {
+      "bytes": 10107,
+      "sha256": "bf0b486b27da1d1af81a051093d60cb3b5aba19f3d76cb0d9338d253e2be38c0"
+    },
+    "paper/latex/data/synthesis/B/wrapper_synthesized_timing.rpt": {
+      "bytes": 24051,
+      "sha256": "f132725c35c374d894d394c062e95677203cd7596ee8244a015a376c4f87081a"
+    },
+    "paper/latex/data/synthesis/C/README.md": {
+      "bytes": 5839,
+      "sha256": "0cefcb8cb7a7a5d05fcc4f83e6e5d35b62a8fb7127b512f7e213880f86baa5bc"
+    },
+    "paper/latex/data/synthesis/C/wrapper_core_clock_effective.xdc": {
+      "bytes": 364,
+      "sha256": "66908d12aa9b7170e05609e371c003fb710339c9914601aeef70fe76328646cf"
+    },
+    "paper/latex/data/synthesis/C/wrapper_device_utilization.rpt": {
+      "bytes": 10107,
+      "sha256": "9f4316c70b8ed0839a729a5969964f09f74aee8d9c7ea876949355d16572a28e"
+    },
+    "paper/latex/data/synthesis/C/wrapper_synthesized_timing.rpt": {
+      "bytes": 25048,
+      "sha256": "176563082feb02ff01573d073690205cd90deb40b9e777c577362e72231fd65c"
+    },
+    "paper/latex/data/synthesis/latest_handoff.md": {
+      "bytes": 4061,
+      "sha256": "f8723ea51ba68f902bc2dfe067f7d13b4146e04abda140c39c7e612ba8433433"
+    },
+    "paper/latex/data/training_plan.json": {
+      "bytes": 14005,
+      "sha256": "6ef2d2147004c824e02150e8906366b0cba61edebe42746b9c96f384b9e76c2e"
+    },
+    "paper/latex/data/training_selection.json": {
+      "bytes": 1272,
+      "sha256": "b5b27c2e58c425d36ee8e9df57aa12e999a6ec365bf31e321479a5c5e19f4485"
+    },
     "paper/latex/figures/README.md": {
-      "bytes": 739,
-      "sha256": "79cbb07cf70d89a6d560e97801f7ddc6853fd72a67131271febb588ee3dabefd"
+      "bytes": 1130,
+      "sha256": "66dfc8de9ac4f2c884f25fb2793da8d3e48481122d0a3e269713c16dde8e55f4"
+    },
+    "paper/latex/figures/accuracy_macs.pdf": {
+      "bytes": 14644,
+      "sha256": "7549cddab3fc0802916265dc627c1a39923c27c9a5a07da0506af391868f81fc"
+    },
+    "paper/latex/figures/synthesis_progress.pdf": {
+      "bytes": 17339,
+      "sha256": "88195fd4fba403ef00a77187a8c38eac5f9b736c10e057c198ab08eecd2d5553"
     },
     "paper/latex/latexmkrc": {
       "bytes": 105,
       "sha256": "0f52de25d634c770a9a2f93d2491101cee2bdc6b23bfe197b1e2212e2ee6b572"
     },
     "paper/latex/main.tex": {
-      "bytes": 1666,
-      "sha256": "c8b5732595e9d846b6e264539670ded8a44235cac9c1244ff2cbf4c3eab8fd66"
+      "bytes": 1807,
+      "sha256": "05e81d3756f0ece4ba8dbca9d222a1835303d8a37372ec9f5f26f46f02666261"
     },
     "paper/latex/metadata.tex": {
       "bytes": 595,
       "sha256": "2eb391f6d085e2571c7014a15fb268724f2256321323f7b42ee12e98d30a77a7"
     },
     "paper/latex/references.bib": {
-      "bytes": 2779,
-      "sha256": "bdd663ef904c241ea32f71f68c2bd0063010b9363a3a468576e6814e1eab93b8"
+      "bytes": 3521,
+      "sha256": "121f392e3c0d0cfcb7f4e2aabb301453234f0867b36a77e538ba8c0b09695b1a"
     },
     "paper/latex/scripts/build.py": {
       "bytes": 2432,
       "sha256": "a866570742e3c71121f750618b4e77d0d58a57a849fc1cf84638a1e2e991c927"
     },
     "paper/latex/scripts/check_project.py": {
-      "bytes": 3618,
-      "sha256": "8cb261432ffd37b5fe7183c1afd83d3edd0e421c121beb0533247ab0616f73aa"
+      "bytes": 3881,
+      "sha256": "9c3b0b25d2b771dbaa6f9be84d6515fd9bb58b1fd2eda90a22591426ff39a5ff"
     },
     "paper/latex/scripts/evidence.py": {
-      "bytes": 4022,
-      "sha256": "87976158dd6ee426c6ab08606c9e56667bae3978473fe62f2eb6a6c581c69109"
+      "bytes": 4063,
+      "sha256": "eb67c5f4c46fa77c18fcbada6d127b0c6d63e9fd17a9798ce14c698775cf2636"
+    },
+    "paper/latex/scripts/manuscript_evidence.py": {
+      "bytes": 9711,
+      "sha256": "a8bb618db4ba7e1b66f2563b4a8ac9fee16c2c735201556dcbeaca225f6693dc"
     },
     "paper/latex/scripts/package_overleaf.py": {
       "bytes": 1838,
       "sha256": "7dbe1e480e9c0c7368272c7dce38886ef193442b50d26ed9a35c9eeb709d9974"
     },
+    "paper/latex/scripts/plot_results.py": {
+      "bytes": 3589,
+      "sha256": "ae10c68856d03a5798a8b77677ae37e88c56ccfc092d3af3ca08bce21cfde73f"
+    },
     "paper/latex/scripts/refresh_evidence.py": {
-      "bytes": 1125,
-      "sha256": "067c79552574211679b93341aca483b05777cc5a5bc5e351f7f45ba0fa00f589"
+      "bytes": 1296,
+      "sha256": "1d10ac1c86d365ca99fcf1aa15f76cf678f29975cef86f235c3a3fb9b649d446"
     },
     "paper/latex/sections/00_abstract.tex": {
-      "bytes": 1380,
-      "sha256": "bc5ae15260f71e1f1ad99d3412f738c19ddc5bd35caef4ddc775dd4c2eb9697d"
+      "bytes": 1424,
+      "sha256": "1f13a6266b0ff629165249802de3779ad274fdbda727205550f7e6969fbc9578"
     },
     "paper/latex/sections/01_introduction.tex": {
-      "bytes": 1484,
-      "sha256": "f99c440a9d1756aea1f6a26f0f6ba57a13e06be35fbeabe06502e7033f51d148"
+      "bytes": 3226,
+      "sha256": "467904bb2f25537444b255a5b77d3fb57db03a0586e09a6dcefb36175ac99917"
     },
     "paper/latex/sections/02_related_work.tex": {
-      "bytes": 1150,
-      "sha256": "93a7c3c344039badf4e6aef5b635dd0ab2dff2f9f9008f8d3729790eaeadc9b0"
+      "bytes": 3009,
+      "sha256": "490b0af2c05278d326f2f620e7ad234ce05f99539c935d1c5a101d21c3b26caf"
     },
     "paper/latex/sections/03_workloads.tex": {
-      "bytes": 1866,
-      "sha256": "2c1e1281ca92547f714efe271f033ac6207343a65e42b25497ffa42544c8d41a"
+      "bytes": 3501,
+      "sha256": "13b78aa3291c6eafe4aeb55f0878cfdde10263970c65c303367190912d14bc11"
     },
     "paper/latex/sections/04_codesign.tex": {
-      "bytes": 1943,
-      "sha256": "8dab1dd0c16df97d74f50b65a75b060c55aeb04fb17da52bfdf89412d107560e"
+      "bytes": 7631,
+      "sha256": "38bc6f8d9df14e38c020da500fe0e9478928cee5465935a375cd845f02ced6d3"
     },
     "paper/latex/sections/05_microarchitecture.tex": {
-      "bytes": 1550,
-      "sha256": "1473231b260bced92ac718b9a7f73d9a5d22630f5c896afb4427a81131abc740"
+      "bytes": 6675,
+      "sha256": "d0ff6ef9f6c4e4033dcd0aba5856f11ff503d85e6c890f67a2f64ee42c7a42be"
     },
     "paper/latex/sections/06_analytical_model.tex": {
-      "bytes": 922,
-      "sha256": "39b5b9f5b382e1d3546e2109a26eb18418ae82ce911c62c8352435eaf75cea14"
+      "bytes": 2879,
+      "sha256": "bf272336dc5a5b93dd8f1aed41d1b4d54afb66fccd7fa5a3a8c1edb66c549ba3"
     },
     "paper/latex/sections/07_implementation.tex": {
-      "bytes": 1411,
-      "sha256": "6235cdd170a40c2665bd7f97c6c9ba96e614f68e43b83b38df1fd721dfe91814"
+      "bytes": 5235,
+      "sha256": "0d3318b9deb6504f86b4e9d34832cc5ba0bf69d66f9a0e27ba354e919fda8201"
     },
     "paper/latex/sections/08_evaluation.tex": {
-      "bytes": 2457,
-      "sha256": "2e2ec1b15f9275226a041be404ba6e78e93c876466e0b386146628be81b875c7"
+      "bytes": 10121,
+      "sha256": "92e55c1d788a7f19272178979d5dc10b4f59cfe3ad66c870a0b72b98a07986fc"
     },
     "paper/latex/sections/09_limitations.tex": {
-      "bytes": 1064,
-      "sha256": "be1611d92c510787243df05b5f6edd907592e2e0a0cb33d87004c6015efe4346"
+      "bytes": 2123,
+      "sha256": "c3526b875783270ad9e562488a19da5f069047802a45835fcdaeb4732a1f123c"
     },
     "paper/latex/sections/10_conclusion.tex": {
-      "bytes": 602,
-      "sha256": "b8e7d24705020474fbeaacdd4bf763487ccafd9c5930a041fdc2f6d6c1797a34"
+      "bytes": 1042,
+      "sha256": "fadb3b261d805c856b6d98de1045115b7b021e959ead2a98d0cde03b7abaab8f"
+    },
+    "paper/latex/tables/legacy_ablations.tex": {
+      "bytes": 956,
+      "sha256": "1cf051d37488f15460eb2c400365732f3c39b66ac25fd300b74a5cf3cb29d9d1"
+    },
+    "paper/latex/tables/legacy_stages.tex": {
+      "bytes": 1131,
+      "sha256": "dfa2f1e7587087930a2878a6118417dbd1fa74f3fdbfde3dc8d357b2007164e4"
+    },
+    "paper/latex/tables/loaded_cycles.tex": {
+      "bytes": 655,
+      "sha256": "7b2ada894a93f82960b48cca8067f2ae5dca22588f9198f3f74f74ed885b9676"
+    },
+    "paper/latex/tables/operator_counts.tex": {
+      "bytes": 676,
+      "sha256": "e7e5afa3adc793d210a0af3cf974f75388cda52a2b9d7270406127ad4f5689d2"
+    },
+    "paper/latex/tables/robustness.tex": {
+      "bytes": 665,
+      "sha256": "525e6b11db5af167b4c91eb99619b8b4a4c7c969f9f3b0239477af691fb3639f"
     },
     "paper/latex/tables/rtl_coverage.tex": {
-      "bytes": 469,
-      "sha256": "a5beb9e0a96a092267ad52bbbd7dd8736635b120967ab34327307ed4a4eef009"
+      "bytes": 513,
+      "sha256": "930391d2bf019be94f3684ed054b0ff64ac509b5ff3a1f42c2ed347910739fdc"
+    },
+    "paper/latex/tables/shared_accuracy.tex": {
+      "bytes": 480,
+      "sha256": "a27e28c0445652329eb83cd66aac8bcf35489202d609e9e3254a61ba4a5581f2"
     },
     "paper/latex/tables/software_accuracy.tex": {
-      "bytes": 690,
-      "sha256": "4c14b2215f489e957e116ed3628a9c3b0fcc19372e509bfb863041155f7dec8e"
+      "bytes": 687,
+      "sha256": "809eb93b4e9acdd00c4c02b235b1c460d2a85c6046bc43a26860e46a24ad2d40"
+    },
+    "paper/latex/tables/synthesis_progress.tex": {
+      "bytes": 634,
+      "sha256": "dbdea1d5ccbf4803f20629c518607107331503d840251ee698f731b37d2b02d6"
+    },
+    "paper/latex/tables/synthesis_resources.tex": {
+      "bytes": 735,
+      "sha256": "1f6c84921b2455418522f2ead6ccc2482313b6bafdacddee69945ef6152643f8"
     },
     "paper/latex/toolchain.json": {
       "bytes": 858,

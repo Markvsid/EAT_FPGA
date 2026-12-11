@@ -12,3 +12,5 @@ results/**/exports/**/manifest.json -text
 # Archived logs/reports have their own byte hashes; preserve the captured bytes.
 rtl/validation/** -text
 exports/**/manifest.json -text
+# Preserve manuscript evidence snapshots byte-for-byte, including report spacing.
+paper/latex/data/** -text -whitespace

@@ -1,0 +1,18 @@
+{
+  "generator": "scripts/plot_results.py",
+  "generator_sha256": "ae10c68856d03a5798a8b77677ae37e88c56ccfc092d3af3ca08bce21cfde73f",
+  "matplotlib": "3.11.2",
+  "inputs": {
+    "data/software_accuracy.csv": "ca9d8ff56d7369a542092725d15d15a69b71e1fa667694ef05559a0deb2d9d56",
+    "data/synthesis/A/wrapper_device_utilization.rpt": "19987080e5e018ed92ae78b10e903c80eca5a6d8bf5843682e20b9a10f7eef6a",
+    "data/synthesis/A/wrapper_synthesized_timing.rpt": "764f0b6e17ca94c0c3c257d81f213e4bf0655c4525ecfa6aa6ff62611b0fb9c2",
+    "data/synthesis/B/wrapper_device_utilization.rpt": "bf0b486b27da1d1af81a051093d60cb3b5aba19f3d76cb0d9338d253e2be38c0",
+    "data/synthesis/B/wrapper_synthesized_timing.rpt": "f132725c35c374d894d394c062e95677203cd7596ee8244a015a376c4f87081a",
+    "data/synthesis/C/wrapper_device_utilization.rpt": "9f4316c70b8ed0839a729a5969964f09f74aee8d9c7ea876949355d16572a28e",
+    "data/synthesis/C/wrapper_synthesized_timing.rpt": "176563082feb02ff01573d073690205cd90deb40b9e777c577362e72231fd65c"
+  },
+  "outputs": {
+    "figures/accuracy_macs.pdf": "7549cddab3fc0802916265dc627c1a39923c27c9a5a07da0506af391868f81fc",
+    "figures/synthesis_progress.pdf": "88195fd4fba403ef00a77187a8c38eac5f9b736c10e057c198ab08eecd2d5553"
+  }
+}

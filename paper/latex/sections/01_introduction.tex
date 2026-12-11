@@ -1,25 +1,48 @@
 \section{Introduction}
 \label{sec:introduction}
-Short sensor and keyword sequences provide a useful setting for studying
-adaptive Transformer inference on an edge FPGA. Their complete weights can
-potentially reside on chip, while projection and feed-forward layers account
-for much of the arithmetic. Reducing the tokens that reach later layers can
-therefore reduce more than quadratic attention work. Selection, compaction,
-summary construction, and mode control also introduce overhead that must be
-included in a measured comparison.
+Transformers\cite{transformer} provide a common sequence-processing structure for inertial
+sensing and short spoken commands. Both tasks can be expressed as a fixed
+number of input patches followed by attention, feed-forward transformations,
+and classification. Their short sequences make resident model storage plausible
+on an embedded FPGA, but also change the optimization problem: dense feature
+projections can dominate quadratic attention, and fine-grained selection logic
+can erase arithmetic savings through memory transactions and control overhead.
 
-\projectname{} restricts adaptation to three finite execution modes in one
-compact encoder architecture. It combines W8A8 or W4A8 arithmetic, retention of
-chronological groups, a residual summary for each discarded group, and one
-mode-selected depth boundary. This scope follows the controlling research
-plan's Paper 1 subset; it does not implement a trained energy-budget policy,
-head gating, or a general architecture search.
+We investigate a restricted adaptive implementation rather than an unrestricted
+runtime search. \projectname{} supports three legal combinations of weight
+precision, token retention, and execution depth. Quality retains 32 tokens and
+four blocks with eight-bit weights. Balanced uses four-bit weights and reduces
+the sequence to 26 tokens after the first block. Energy-Saver reduces it to
+20 and stops after block two. Discarded temporal groups contribute individual
+weighted summaries, preserving coarse coverage of the original sequence.
+The mode determines the retained count and depth; the input determines which
+groups survive. There is no learned controller predicting an energy budget.
 
-Token removal, merging, and aggregation are established techniques
-\cite{arxiv210602034,arxiv220207800,arxiv221009461,arxiv231201026}.
-The paper must identify a specific technical distinction and measured benefit
-relative to the nearest FPGA work, rather than claim that token summaries or
-runtime modes alone are new.
-\writingtask{technical lead}{Write the final contribution list after the novelty
-review and hardware measurements. State the workload and measurement boundary
-for every performance or energy claim.}
+This paper develops three aspects of that implementation. First, an explicit
+fixed-point forward contract links trainable shadow parameters, exported
+constants, and a separately implemented reference at internal trace points.
+Second, a shared VHDL execution path connects group selection and summaries to
+online attention and a resident-memory peripheral, with exact saved-example
+checks under protocol stalls and recovery scenarios. Third, archived integrated
+synthesis exposes the distinction between arithmetic reduction, resource fit,
+and timing feasibility. The latest synthesized wrapper fits the device resource
+counts but still fails setup timing; the original analytical schedule also
+substantially underpredicts simulated execution cycles.
+
+These are implementation and verification results, not a claim of measured
+energy efficiency. Token sparsification, merging, and aggregation already have
+substantial prior art\cite{arxiv210602034,arxiv220207800,arxiv221009461,arxiv231201026},
+including FPGA implementations\cite{arxiv240314047,arxiv260322867}.
+Our specific experimental object is a small temporal/audio encoder with fixed
+group geometry, a finite mode set, and checked integer semantics. A standalone
+novelty claim for summaries or runtime modes is not justified by those features.
+The eventual accuracy--energy claim must instead be supported by matched
+same-board baselines and mechanism ablations.
+
+The presentation separates three evidence boundaries throughout: software
+classification and numerical equivalence, selected functional RTL simulations,
+and device-specific synthesis estimates. The first two establish behavior at
+their recorded checkpoints. The third establishes a resource candidate and
+identifies timing problems. None substitutes for final placement/routing or
+execution on the board. This separation also preserves unsuccessful iterations
+as evidence for the implementation decisions.

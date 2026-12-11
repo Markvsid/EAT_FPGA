@@ -1,5 +1,6 @@
 """Check portable source, generated evidence and optional submission readiness."""
 import argparse
+from manuscript_evidence import check_snapshots
 import hashlib
 import json
 import re
@@ -25,6 +26,9 @@ def main():
             path = PROJECT / (target if Path(target).suffix else target + '.tex')
             assert path.is_file(), (name, target)
         assert not re.search(r'\\(?:usepackage(?:\[[^]]*\])?\{(?:geometry|fullpage|times)\}|setlength\{\\(?:textwidth|textheight|oddsidemargin))', uncomment(content)), name
+    for content in source.values():
+        for figure in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}', uncomment(content)):
+            assert (PROJECT / figure).is_file(), figure
     keys = re.findall(r'@\w+\s*\{\s*([^,]+),', (PROJECT / 'references.bib').read_text())
     assert len(keys) == len(set(keys)), 'Duplicate bibliography keys'
     for name, content in source.items():
@@ -46,6 +50,7 @@ def main():
         assert hashlib.sha256(original.read_bytes()).hexdigest() == provenance['accuracy_sha256'], 'Snapshot differs from repository evidence'
         for path, expected in summary['source_report_sha256'].items():
             assert hashlib.sha256((REPOSITORY / path).read_bytes()).hexdigest() == expected, path
+    check_snapshots()
     if args.submission:
         editable = '\n'.join(uncomment(s) for s in source.values())
         assert r'\writingtask{' not in editable, 'Writing tasks remain'

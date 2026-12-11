@@ -1,10 +1,16 @@
 \section{Conclusion}
 \label{sec:conclusion}
-\projectname{} provides a verified numerical and functional RTL starting point
-for studying finite precision, token retention, summaries, and depth in compact
-edge Transformers. The remaining central question is whether a physically
-implemented system produces an attributable accuracy--energy benefit against
-fair same-board controls.
-\writingtask{all authors}{Rewrite this section and the abstract around the
-completed measured results. Do not present planned savings, simulated clock
-periods, or the original uncalibrated schedule as board measurements.}
+\projectname{} provides a concrete fixed-point and VHDL implementation for
+studying restricted precision, token retention, summaries and depth in compact
+edge Transformers. The frozen software release reports three-seed accuracy
+for both activity and speech tasks and exact alignment with an independent
+integer reference. Selected core and loaded-platform simulations verify logits
+and protocol behavior at documented revisions. Timing-driven storage and
+pipeline changes produce an integrated synthesis candidate within K26 resource
+counts, while setup violations and additional cycles expose remaining costs.
+
+The current evidence supports a numerical and implementation feasibility study,
+not a completed energy-efficiency claim. The decisive next result is a timed,
+physically integrated board system with full-test correctness and controlled
+latency/energy comparisons. Until those measurements exist, reported accuracy,
+cycle counts and synthesis estimates retain their distinct boundaries.

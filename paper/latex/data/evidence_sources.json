@@ -1,0 +1,147 @@
+{
+  "captured_date": "2026-12-09",
+  "manuscript_status": "working_draft_board_results_pending",
+  "sources": {
+    "per_seed.csv": {
+      "source_path": "results/software_release_v1/per_seed.csv",
+      "git_revision": "7aa34e1",
+      "sha256": "42332733d30cecdb787c40ebf8d82a6ba5bbc413acc75e48ed6ed6ed6a5f890b"
+    },
+    "storage.csv": {
+      "source_path": "results/software_release_v1/storage.csv",
+      "git_revision": "7aa34e1",
+      "sha256": "cd5113ae2b15019432f39b0fe1e8e988131a0c3985a3cf58348c07bceb47764f"
+    },
+    "robustness.csv": {
+      "source_path": "results/software_release_v1/robustness_summary.csv",
+      "git_revision": "7aa34e1",
+      "sha256": "da4a7ebfa034691be1c9a914fe5fa35b78bb594d585fbaeafc34b95a7dbdeb88"
+    },
+    "training_plan.json": {
+      "source_path": "results/alignment_study/training_plan.json",
+      "git_revision": "7aa34e1",
+      "sha256": "6ef2d2147004c824e02150e8906366b0cba61edebe42746b9c96f384b9e76c2e"
+    },
+    "har_config.json": {
+      "source_path": "config/har.json",
+      "git_revision": "7aa34e1",
+      "sha256": "6688524adecce9a7f57c632c5ec227a471d86f9d4f67fa15d3d09cb7b75b06c7"
+    },
+    "speech_config.json": {
+      "source_path": "config/speech.json",
+      "git_revision": "7aa34e1",
+      "sha256": "1c6f4bd79a6e8629b09473f5cdddc143a40c793dfd1e21909d661b6e4bb52d4a"
+    },
+    "followup_schedule.json": {
+      "source_path": "rtl/validation/kv260_followup_2026_12_03/schedule_comparison.json",
+      "git_revision": "7aa34e1",
+      "sha256": "0e5313c4d09b2222d853b148db9d6009aca6051bc67533ef661e08c2c5659406"
+    },
+    "followup/current_core_dec03_results.json": {
+      "source_path": "rtl/validation/kv260_followup_2026_12_03/current_core_dec03_results.json",
+      "git_revision": "e66cc76",
+      "sha256": "7185170aedccbb1f6e1bf99ebdb172a9d5ad966468db011a90323de433742386"
+    },
+    "followup/current_core_stress_dec03_results.json": {
+      "source_path": "rtl/validation/kv260_followup_2026_12_03/current_core_stress_dec03_results.json",
+      "git_revision": "e66cc76",
+      "sha256": "096e1587b235a2e6fe914e1dce7f4960be6fba53999da1f6e634a523b8cdb313"
+    },
+    "followup/connected_resident_dec03_results.json": {
+      "source_path": "rtl/validation/kv260_followup_2026_12_03/connected_resident_dec03_results.json",
+      "git_revision": "e66cc76",
+      "sha256": "ba3d9992c56302c6df05b158ce72d4c6df9a752b30d6d7428d548fe4d2a5796a"
+    },
+    "followup/connected_quality_dec03_results.json": {
+      "source_path": "rtl/validation/kv260_followup_2026_12_03/connected_quality_dec03_results.json",
+      "git_revision": "e66cc76",
+      "sha256": "6ce88a274ad34fb68e6fc032a9f8b7eb7a3e7d8eb5115c95e864e5423fafd459"
+    },
+    "followup/connected_balanced_dec03_results.json": {
+      "source_path": "rtl/validation/kv260_followup_2026_12_03/connected_balanced_dec03_results.json",
+      "git_revision": "e66cc76",
+      "sha256": "a99e03bfa14f368ccc56b60f83fea0fa84c7b585fab09b7f33239cbb50f6de51"
+    },
+    "followup/connected_stress_dec03_results.json": {
+      "source_path": "rtl/validation/kv260_followup_2026_12_03/connected_stress_dec03_results.json",
+      "git_revision": "e66cc76",
+      "sha256": "c87f25332b5b1c3f64574facbb43ed56558105b1c8c57fa80dee2b6bf9995cf1"
+    },
+    "synthesis/A/README.md": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_08/README.md",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "72a9cbd85aa6f02786682341e1eaab5f1db758cf5a0b93082097d39d7541b9b4"
+    },
+    "synthesis/A/wrapper_device_utilization.rpt": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_08/wrapper_device_utilization.rpt",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "19987080e5e018ed92ae78b10e903c80eca5a6d8bf5843682e20b9a10f7eef6a"
+    },
+    "synthesis/A/wrapper_synthesized_timing.rpt": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_08/wrapper_synthesized_timing.rpt",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "764f0b6e17ca94c0c3c257d81f213e4bf0655c4525ecfa6aa6ff62611b0fb9c2"
+    },
+    "synthesis/A/wrapper_core_clock_effective.xdc": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_08/wrapper_core_clock_effective.xdc",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "66908d12aa9b7170e05609e371c003fb710339c9914601aeef70fe76328646cf"
+    },
+    "synthesis/B/README.md": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09/README.md",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "0e3db51ec1915c1194258006cd7f5af8f1bc49ccccc30ad0f8837a6babe7a6d1"
+    },
+    "synthesis/B/wrapper_device_utilization.rpt": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09/wrapper_device_utilization.rpt",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "bf0b486b27da1d1af81a051093d60cb3b5aba19f3d76cb0d9338d253e2be38c0"
+    },
+    "synthesis/B/wrapper_synthesized_timing.rpt": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09/wrapper_synthesized_timing.rpt",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "f132725c35c374d894d394c062e95677203cd7596ee8244a015a376c4f87081a"
+    },
+    "synthesis/B/wrapper_core_clock_effective.xdc": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09/wrapper_core_clock_effective.xdc",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "66908d12aa9b7170e05609e371c003fb710339c9914601aeef70fe76328646cf"
+    },
+    "synthesis/C/README.md": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09_bda8b00/README.md",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "0cefcb8cb7a7a5d05fcc4f83e6e5d35b62a8fb7127b512f7e213880f86baa5bc"
+    },
+    "synthesis/C/wrapper_device_utilization.rpt": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09_bda8b00/wrapper_device_utilization.rpt",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "9f4316c70b8ed0839a729a5969964f09f74aee8d9c7ea876949355d16572a28e"
+    },
+    "synthesis/C/wrapper_synthesized_timing.rpt": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09_bda8b00/wrapper_synthesized_timing.rpt",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "176563082feb02ff01573d073690205cd90deb40b9e777c577362e72231fd65c"
+    },
+    "synthesis/C/wrapper_core_clock_effective.xdc": {
+      "source_path": "rtl/validation/kv260_wrapper_synthesis_2026_12_09_bda8b00/wrapper_core_clock_effective.xdc",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "66908d12aa9b7170e05609e371c003fb710339c9914601aeef70fe76328646cf"
+    },
+    "synthesis/latest_handoff.md": {
+      "source_path": "rtl/docs/handoffs/KV260_TIMING_HANDOFF_2026-12-09.md",
+      "git_revision": "edcdca8277805b519bb4469bd124e83eeb2cd0ff",
+      "sha256": "f8723ea51ba68f902bc2dfe067f7d13b4146e04abda140c39c7e612ba8433433"
+    },
+    "training_selection.json": {
+      "source_path": "results/alignment_study/runs/*/metrics.json",
+      "git_revision": "7aa34e1",
+      "sha256": "b5b27c2e58c425d36ee8e9df57aa12e999a6ec365bf31e321479a5c5e19f4485"
+    },
+    "legacy_per_seed.csv": {
+      "source_path": "results/python_study/per_seed.csv",
+      "git_revision": "7aa34e1",
+      "sha256": "4349aa40ef1e84471cda5d17b3d5b230cbb1c596445602dd53bb91e1c0e0ec2b"
+    }
+  },
+  "controlling_plan_sha256": "bc9efd804279104ab2d89f3b37796bd6f2b72bc0447041f4d454ebd68176910f"
+}
