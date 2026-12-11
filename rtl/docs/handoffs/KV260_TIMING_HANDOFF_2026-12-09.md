@@ -61,8 +61,10 @@ history at `67c4408`.
   In the standalone 5 ns synthesis of `eat_model_memory`, WNS goes from
   −1.059 ns (766 failing) to **+0.177 ns (0 failing)**. `check_vhdl`, all 14
   fast suites, `test_core har_quality_seed17` (13,439,392 cycles, unchanged)
-  and `test_system har_energy_saver_seed17` bank 2 all pass. It has not been
-  through a wrapper synthesis yet.
+  and `test_system har_energy_saver_seed17` bank 2 all pass. In the wrapper
+  ([kv260_wrapper_synthesis_2026_12_11_model_memory](../../validation/kv260_wrapper_synthesis_2026_12_11_model_memory/README.md)),
+  all `model_ram` paths pass. Failing endpoints are 205 (down from 1,220),
+  TNS is −338.4 ns and WNS is −2.842 ns.
 - **Loaded-platform kernel cycles re-measured** on the three-fix RTL
   ([kv260_loaded_cycles_2026_12_11](../../validation/kv260_loaded_cycles_2026_12_11/README.md)).
   All logits are exact, but every case is 26–27% higher than on 3 December:
@@ -76,11 +78,12 @@ history at `67c4408`.
 
 ## Next steps
 
-1. Re-run the wrapper synthesis with the model-memory fix. It needs about
-   15 GiB free, so don't run simulations at the same time.
-2. Sequencer → tensor engine (−3.268 ns), then `attention_results` → tensor
-   engine (−1.770 ns).
-3. Find where the extra loaded-platform cycles come from: bisect between
+1. Sequencer → tensor engine (−2.842 ns, 6 paths). The dimension multiplies
+   and bounds checks run from `cmd_i` in IDLE.
+2. `activation_banks[0]` → tensor engine (−2.649 ns, 121 paths): the
+   activation response's shift, saturation and fit check in ACT_RSP.
+3. `qkv_storage` → encoder attention response (−0.811 ns, 22 paths).
+4. Find where the extra loaded-platform cycles come from: bisect between
    `kv260_followup_2026_12_03` and `a5ae73c`, or count model-memory request
    latency directly.
 
