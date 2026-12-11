@@ -41,7 +41,7 @@ entity eat_tensor_engine is
 end entity;
 
 architecture rtl of eat_tensor_engine is
-  type phase_t is (IDLE,ACT_REQ,ACT_RSP,WEIGHT_REQ,WEIGHT_RSP,MAC_STEP,MAC_RESULT,BIAS_REQ,BIAS_RSP,MULT_REQ,MULT_RSP,SCALE_MULTIPLY,SCALE_WAIT,SCALE_ROUND,SCALE_WRITE,EMIT,DONE);
+  type phase_t is (IDLE,CHECK_PRODUCTS,CHECK_LIMITS,ACT_REQ,ACT_RSP,WEIGHT_REQ,WEIGHT_RSP,MAC_STEP,MAC_RESULT,BIAS_REQ,BIAS_RSP,MULT_REQ,MULT_RSP,SCALE_MULTIPLY,SCALE_WAIT,SCALE_ROUND,SCALE_WRITE,EMIT,DONE);
   signal phase : phase_t := IDLE;
   signal command : matrix_cmd_t;
   signal row_base : natural range 0 to C_MAX_TOKENS-1 := 0;
@@ -69,6 +69,17 @@ architecture rtl of eat_tensor_engine is
   signal result_beat : state_beat_t := C_STATE_BEAT_IDLE;
   signal mem_request : mem_req_t;
   signal param_request : param_req_t;
+  -- Command checks run from the registered command over two cycles, so no
+  -- sequencer-to-phase path goes through the dimension multiplies.
+  signal source_words : natural range 0 to C_MAX_TOKENS*C_MAX_REDUCTION := 0;
+  signal weight_elements : natural range 0 to C_MAX_MATRIX_COLS*C_MAX_REDUCTION := 0;
+  -- An accepted activation word is shifted and saturated in the next cycle,
+  -- off the RAM response path. The array reads acts only in MAC_STEP, which
+  -- is at least two cycles after the last activation response.
+  signal act_pending : std_logic := '0';
+  signal act_raw : signed(C_STATE_BITS-1 downto 0) := (others=>'0');
+  signal act_lane : natural range 0 to C_LANES-1 := 0;
+  signal act_count_saturation : boolean := false;
 
 begin
   cmd_ready_o<=flag(phase=IDLE) and not rst_i;
@@ -133,31 +144,41 @@ begin
   begin
     if rising_edge(clk_i) then
       saturation_events_o<=(others=>'0');
-      if rst_i='1' then phase<=IDLE;command<=C_MATRIX_CMD_IDLE;status_o<=C_STATUS_IDLE;
+      if rst_i='1' then phase<=IDLE;command<=C_MATRIX_CMD_IDLE;status_o<=C_STATUS_IDLE;act_pending<='0';
       else
+        act_pending<='0';
+        if act_pending='1' then
+          value:=shift_even(resize(act_raw,75),to_integer(command.activation_shift));
+          acts(act_lane)<=sat(value,C_ACT_BITS);
+          if act_count_saturation and not fits(value,C_ACT_BITS) then saturation_events_o<=to_unsigned(1,16);end if;
+        end if;
         case phase is
           when IDLE => if cmd_valid_i='1' then
             command<=cmd_i;row_base<=0;col_base<=0;k_index<=0;lane<=0;
             acts<=(others=>(others=>'0'));weights<=(others=>(others=>'0'));
-            status_o<=('1','0','0',ERR_NONE,cmd_i.ctx);
-            end_source:=resize(cmd_i.source_addr,C_MEM_ADDR_BITS+1)+cmd_i.rows*cmd_i.reduction;
-            bits_per_word:=8;if cmd_i.weight_bits=4 then bits_per_word:=16;end if;
-            end_weights:=resize(cmd_i.weight_addr,C_MEM_ADDR_BITS+1)+(cmd_i.columns*cmd_i.reduction+bits_per_word-1)/bits_per_word;
-            if cmd_i.rows=0 or cmd_i.columns=0 or cmd_i.reduction=0 or
-               (cmd_i.weight_bits/=4 and cmd_i.weight_bits/=8) or (to_integer(cmd_i.activation_shift) < -50 or to_integer(cmd_i.activation_shift) > 50) or
-               to_integer(cmd_i.ctx.model_bank)>=C_MODEL_BANKS or
-               end_source>2**C_MEM_ADDR_BITS or end_weights>2**C_MEM_ADDR_BITS or
-               to_integer(cmd_i.bias_addr)+cmd_i.columns>2**C_MEM_ADDR_BITS or to_integer(cmd_i.multiplier_addr)+cmd_i.columns>2**C_MEM_ADDR_BITS then
-              status_o<=('0','1','1',ERR_DIMENSION,cmd_i.ctx);phase<=DONE;
-            else phase<=ACT_REQ;end if;
+            status_o<=('1','0','0',ERR_NONE,cmd_i.ctx);phase<=CHECK_PRODUCTS;
           end if;
+          when CHECK_PRODUCTS =>
+            source_words<=command.rows*command.reduction;
+            weight_elements<=command.columns*command.reduction;
+            phase<=CHECK_LIMITS;
+          when CHECK_LIMITS =>
+            end_source:=resize(command.source_addr,C_MEM_ADDR_BITS+1)+source_words;
+            bits_per_word:=8;if command.weight_bits=4 then bits_per_word:=16;end if;
+            end_weights:=resize(command.weight_addr,C_MEM_ADDR_BITS+1)+(weight_elements+bits_per_word-1)/bits_per_word;
+            if command.rows=0 or command.columns=0 or command.reduction=0 or
+               (command.weight_bits/=4 and command.weight_bits/=8) or (to_integer(command.activation_shift) < -50 or to_integer(command.activation_shift) > 50) or
+               to_integer(command.ctx.model_bank)>=C_MODEL_BANKS or
+               end_source>2**C_MEM_ADDR_BITS or end_weights>2**C_MEM_ADDR_BITS or
+               to_integer(command.bias_addr)+command.columns>2**C_MEM_ADDR_BITS or to_integer(command.multiplier_addr)+command.columns>2**C_MEM_ADDR_BITS then
+              status_o<=('0','1','1',ERR_DIMENSION,command.ctx);phase<=DONE;
+            else phase<=ACT_REQ;end if;
           when ACT_REQ => if mem_req_ready_i='1' then phase<=ACT_RSP;end if;
           when ACT_RSP => if mem_rsp_valid_i='1' then
             if mem_rsp_i.error='1' or mem_rsp_i.tag/=mem_request.tag or not fits(signed(mem_rsp_i.data),C_STATE_BITS) then
               status_o<=('0','1','1',ERR_PROTOCOL,command.ctx);phase<=DONE;
             else
-              value:=shift_even(resize(signed(mem_rsp_i.data),75),to_integer(command.activation_shift));
-              acts(lane)<=sat(value,C_ACT_BITS);if col_base=0 and not fits(value,C_ACT_BITS) then saturation_events_o<=to_unsigned(1,16);end if;
+              act_pending<='1';act_raw<=resize(signed(mem_rsp_i.data),C_STATE_BITS);act_lane<=lane;act_count_saturation<=col_base=0;
               if lane=C_LANES-1 or row_base+lane+1=command.rows then lane<=0;phase<=WEIGHT_REQ;
               else lane<=lane+1;phase<=ACT_REQ;end if;
             end if;
