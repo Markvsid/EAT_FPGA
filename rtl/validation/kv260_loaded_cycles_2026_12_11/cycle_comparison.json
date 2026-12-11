@@ -1,0 +1,76 @@
+{
+ "description": "Loaded AXI/platform kernel cycles re-measured on 11 December 2026 at the timing-fix RTL (sources identical at a5ae73c, edcdca8 and main aa10b89), compared with the 3 December archive.",
+ "rtl_sources_match_tree_at_commit": "aa10b89",
+ "cases": [
+  {
+   "run": "quality",
+   "case": "har_quality_seed17",
+   "bank": 0,
+   "input_pattern": "golden",
+   "inferences": 1,
+   "exact_logits_per_inference": 6,
+   "active_mac_products": 17974016,
+   "boundary_saturations": 0,
+   "kernel_cycles_2026_12_11": [
+    28303681
+   ],
+   "kernel_cycles_2026_12_03": [
+    22441272
+   ],
+   "ratio_first_inference": 1.2612
+  },
+  {
+   "run": "balanced",
+   "case": "har_balanced_seed17",
+   "bank": 1,
+   "input_pattern": "golden",
+   "inferences": 1,
+   "exact_logits_per_inference": 6,
+   "active_mac_products": 15351552,
+   "boundary_saturations": 0,
+   "kernel_cycles_2026_12_11": [
+    26642439
+   ],
+   "kernel_cycles_2026_12_03": [
+    21007779
+   ],
+   "ratio_first_inference": 1.2682
+  },
+  {
+   "run": "repeat",
+   "case": "har_energy_saver_seed17",
+   "bank": 2,
+   "input_pattern": "golden",
+   "inferences": 2,
+   "exact_logits_per_inference": 6,
+   "active_mac_products": 7332608,
+   "boundary_saturations": 0,
+   "kernel_cycles_2026_12_11": [
+    12198568,
+    12198571
+   ],
+   "kernel_cycles_2026_12_03": [
+    9630219,
+    9630218
+   ],
+   "ratio_first_inference": 1.2667
+  },
+  {
+   "run": "stress",
+   "case": "speech_energy_saver_seed17",
+   "bank": 1,
+   "input_pattern": "checkerboard",
+   "inferences": 1,
+   "exact_logits_per_inference": 35,
+   "active_mac_products": 7516544,
+   "boundary_saturations": 320,
+   "kernel_cycles_2026_12_11": [
+    12459267
+   ],
+   "kernel_cycles_2026_12_03": [
+    9838180
+   ],
+   "ratio_first_inference": 1.2664
+  }
+ ]
+}
