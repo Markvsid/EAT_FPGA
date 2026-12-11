@@ -802,6 +802,29 @@ Vivado. Thus the addition establishes an integration plan and executable build
 source, not a validated block design, routed design, working bitstream or board
 inference. No board-build reports are available in the current evidence set.
 
+\paragraph{Update: first routed board build (9 December).}
+After the snapshot described above, a team member ran this build flow in Vivado
+2025.2 for \texttt{xck26-sfvc784-2LV-c}. It used board-design source
+\texttt{ed09653}, whose accelerator RTL is the timing-fix revision synthesized
+in Table~\ref{tab:resources}, together with a small patch to the script's KV260
+carrier board-file lookup. The build record (commit \texttt{395aaba},
+branch \texttt{windows/kv260-build-evidence}, not yet merged) reports that the
+complete PS, DMA and accelerator design routed all 128,567 routable nets with
+no routing errors. At the 100 MHz request, worst setup slack is $+0.317$ ns and
+worst hold slack is $+0.010$ ns, with no failing endpoints and no DRC errors
+during bitstream generation. The exported hardware handoff records a PL clock of
+99.999 MHz. The bitstream and hardware handoff are archived with SHA-256
+identities beginning \texttt{7d908ca0} and \texttt{e84e7bd9}, respectively.
+These values are taken from the build record. The routed timing and utilization
+reports have not yet been archived as frozen evidence, and they are not in
+Table~\ref{tab:readiness} or the evidence checks. This result establishes that
+the design is routable at the 100 MHz board clock, with a thin hold margin. It does
+not close the 5 ns OOC target above. Board programming, host-driven inference,
+board logits and measured latency or power remain pending.
+\writingtask{board-integration authors}{Archive the routed timing/utilization
+reports as evidence, then reconcile this update with the preceding
+not-yet-run statements and the readiness table.}
+
 \begin{table}
 \caption{Evidence readiness at the 11 December writing snapshot. Source availability,
 functional verification and physical measurement are separate milestones.}
