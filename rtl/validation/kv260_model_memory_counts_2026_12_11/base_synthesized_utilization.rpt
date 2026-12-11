@@ -1,0 +1,28 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2.1 (win64) Build 6403652 Thu Mar 19 19:48:24 GMT 2026
+| Date         : Fri Dec 11 14:02:30 2026
+| Host         : [local machine]
+| Command      : report_utilization -hierarchical -file rtl/build/vivado_memory_diagnostics/20261211T200104033121Z_eat_model_memory/synthesized_utilization.rpt
+| Design       : eat_model_memory
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Synthesized
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+--------+------------+------------+---------+------+------+--------+--------+------+------------+
+|     Instance     | Module | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++------------------+--------+------------+------------+---------+------+------+--------+--------+------+------------+
+| eat_model_memory |  (top) |       3874 |       3874 |       0 |    0 | 1787 |     48 |      0 |   60 |          0 |
++------------------+--------+------------+------------+---------+------+------+--------+--------+------+------------+
+
+
