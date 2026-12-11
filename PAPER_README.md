@@ -7,6 +7,11 @@ research-plan sections, the abstract, twelve tables, three figures, and twelve
 BibTeX records are in this one file. The bibliography is embedded in a
 `filecontents*` block; figures use TikZ/PGFPlots rather than external images.
 
+**New collaborators:** follow the
+[paper editing handoff](PAPER_COLLABORATION_HANDOFF.md) for repository access,
+branch/commit/push commands, Windows Python commands, PDF review, pull requests,
+conflict resolution and the coordinated Overleaf transfer.
+
 The controlling scientific instructions remain
 [the Word research plan](Report_Template/FPGA_Energy_Efficient_Transformer_Research_Plan_2-Month_Extended.docx),
 particularly Paper 1 scope in Section 14 and the evidence checklist in Section 17.

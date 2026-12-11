@@ -16,6 +16,9 @@ all three figures; paste the entire file into Overleaf when the group is ready.
 generates an optional paper-only upload ZIP.
 See [group editing instructions](paper/latex/CONTRIBUTING.md) for Git branches,
 pull requests, sharing in Overleaf, and keeping Overleaf edits in Git history.
+New research partners should start with the
+[paper collaboration handoff](PAPER_COLLABORATION_HANDOFF.md) for setup,
+copyable commands, section ownership, conflicts and review.
 The [supplied template PDF](Paper_Template/README.md) is retained with provenance.
 Author details, classification terms and unfinished hardware results remain
 explicit writing tasks; this is not a submission-ready paper.

@@ -6,6 +6,10 @@ Edit [EAT_FPGA_Lite.tex](../../EAT_FPGA_Lite.tex) in
 work. Its embedded bibliography and plots make the file suitable for pasting
 into Overleaf without extra uploads.
 
+For the full setup-to-review walkthrough, including Windows commands and
+conflict recovery, use the
+[root collaboration handoff](../../PAPER_COLLABORATION_HANDOFF.md).
+
 ## Edit through Git
 
 1. Obtain repository write access from its owner, or use a fork and pull request.
