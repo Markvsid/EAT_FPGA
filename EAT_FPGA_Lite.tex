@@ -669,6 +669,23 @@ Without achieved clock and board transfer measurements, neither count can be
 converted into a measured inference time. Diagnostic wait counters overlap,
 so their sum is not a valid decomposition of total cycles.
 
+\paragraph{Update: loaded-peripheral counts after the timing fixes (11 December).}
+The four loaded-peripheral cases of the December 3 checkpoint were re-simulated
+on the timing-fix RTL revision synthesized in Table~\ref{tab:resources}.
+All pass with exact logits, and their active MAC products and boundary saturations
+are unchanged. Kernel counts are 28,303,681 for Quality, 26,642,439 for Balanced,
+12,198,568 and 12,198,571 for two Energy-Saver inferences, and 12,459,267 for the
+Speech Commands Energy-Saver checkerboard stress case. These are 1.26--1.27
+times the December 3 counts, and approximately 42.5, 43.0 and 41.8 times the
+original HAR Quality, Balanced and Energy-Saver estimates. The core count
+rose by 7.2\% over the same changes, so most of the increase lies outside the
+encoder core. Added latency in model-memory parameter reads from the
+registered request and access stages is a plausible cause, but it has not been
+isolated. These results are archived in
+\texttt{rtl/validation/kv260\_loaded\_cycles\_2026\_12\_11}, but they are not
+yet part of the paper's frozen evidence snapshots. Like the earlier counts, they are
+simulated cycles rather than measured latency.
+
 \subsection{Calibration Needed for Final Evaluation}
 A replacement model must explicitly parameterize accepted memory transactions,
 request and response latency, bank conflicts, reuse, scalar/vector read schedules,
