@@ -38,8 +38,10 @@ current repository before making readiness claims.
 
 ## Prepare the manuscript
 
-The canonical writing source is [latex/main.tex](latex/main.tex), with separate
-section files and the shared [bibliography](latex/references.bib).
+The canonical writing source is [EAT_FPGA_Lite.tex](../EAT_FPGA_Lite.tex) at
+repository root. All sections, tables, figures and BibTeX records are embedded
+in that file for direct transfer into Overleaf. Start with the
+[root paper guide](../PAPER_README.md).
 Read the [LaTeX project guide](latex/README.md),
 [collaboration workflow](latex/CONTRIBUTING.md), and
 [submission checklist](latex/SUBMISSION_CHECKLIST.md) before editing.
@@ -51,8 +53,9 @@ a second source to maintain in parallel. Supporting material includes
 [datasets](datasets.md), [related work](related_work.md),
 [numerical alignment](aligned_numerics_results.md),
 [Python test results](python_test_results.md), and
-the prior figures under `figures/`. New manuscript figures belong in
-`latex/figures/`, with their provenance and accessibility descriptions.
+the prior figures under `figures/`. New manuscript figures should remain editable inside the root file, with
+provenance and accessibility descriptions. Numerical plots use the frozen
+`latex/data/` evidence.
 
 Preserve earlier experiment reports as historical evidence. Functional RTL
 simulation does not establish target resource fit, routed timing, board accuracy,

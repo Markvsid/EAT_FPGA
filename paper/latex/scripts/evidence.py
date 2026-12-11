@@ -7,6 +7,11 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 REPOSITORY = PROJECT.parents[1]
+# In the research checkout, edit the root manuscript. In a standalone Overleaf
+# export the same complete source is main.tex beside this project's helpers.
+MANUSCRIPT = REPOSITORY / 'EAT_FPGA_Lite.tex'
+if not MANUSCRIPT.is_file():
+    MANUSCRIPT = PROJECT / 'main.tex'
 ACCURACY_SOURCE = Path('results/software_release_v1/accuracy.csv')
 ARCHIVE = Path('rtl/validation/implementation_v2')
 CORE_REPORTS = [

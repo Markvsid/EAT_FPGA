@@ -8,9 +8,12 @@ The later execution plans propose a reduced scope; they do not supersede the Wor
 ## Write the TRETS paper
 
 The version-controlled manuscript entry point is
-[paper/latex/main.tex](paper/latex/main.tex). The
-[LaTeX project guide](paper/latex/README.md) explains building the ACM Small
-Standard Format draft and generating a paper-only Overleaf upload ZIP.
+[EAT_FPGA_Lite.tex](EAT_FPGA_Lite.tex) at repository root. Start with
+[the paper guide](PAPER_README.md) for current results, remaining work, build
+commands and the single-file workflow. The source embeds the bibliography and
+all three figures; paste the entire file into Overleaf when the group is ready.
+[Supporting tooling](paper/latex/README.md) checks evidence, builds the PDF and
+generates an optional paper-only upload ZIP.
 See [group editing instructions](paper/latex/CONTRIBUTING.md) for Git branches,
 pull requests, sharing in Overleaf, and keeping Overleaf edits in Git history.
 The [supplied template PDF](Paper_Template/README.md) is retained with provenance.

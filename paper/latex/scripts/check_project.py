@@ -1,11 +1,11 @@
 """Check portable source, generated evidence and optional submission readiness."""
 import argparse
 from manuscript_evidence import check_snapshots
+from inline_figures import generated_figures
 import hashlib
 import json
 import re
-from pathlib import Path
-from evidence import PROJECT, REPOSITORY, accuracy_table, rtl_table
+from evidence import PROJECT, REPOSITORY, MANUSCRIPT, accuracy_table, rtl_table
 
 
 def uncomment(text):
@@ -16,27 +16,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--submission', action='store_true', help='Also reject all authoring placeholders and draft-only options')
     args = parser.parse_args()
-    source = {p.relative_to(PROJECT).as_posix(): p.read_text() for p in PROJECT.rglob('*.tex') if 'build' not in p.relative_to(PROJECT).parts}
-    main = source['main.tex']
+    main = MANUSCRIPT.read_text()
+    source = {MANUSCRIPT.name: main}
     class_options = re.search(r'\\documentclass\[([^]]+)\]\{acmart\}', main)
     assert class_options and 'acmsmall' in class_options[1].split(',')
     assert r'\acmJournal{TRETS}' in main
     for name, content in source.items():
-        for target in re.findall(r'\\input\{([^}]+)\}', uncomment(content)):
-            path = PROJECT / (target if Path(target).suffix else target + '.tex')
-            assert path.is_file(), (name, target)
+        assert not re.search(r'\\(?:input|include|includegraphics)\b', uncomment(content)), 'Manuscript must remain self-contained'
         assert not re.search(r'\\(?:usepackage(?:\[[^]]*\])?\{(?:geometry|fullpage|times)\}|setlength\{\\(?:textwidth|textheight|oddsidemargin))', uncomment(content)), name
-    for content in source.values():
-        for figure in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}', uncomment(content)):
-            assert (PROJECT / figure).is_file(), figure
-    keys = re.findall(r'@\w+\s*\{\s*([^,]+),', (PROJECT / 'references.bib').read_text())
+    bibliography = re.search(r'\\begin\{filecontents\*\}\[overwrite\]\{\\jobname-references.bib\}\n(.*?)\\end\{filecontents\*\}', main, re.S)
+    assert bibliography, 'Embedded BibTeX records missing'
+    keys = re.findall(r'@\w+\s*\{\s*([^,]+),', bibliography[1])
     assert len(keys) == len(set(keys)), 'Duplicate bibliography keys'
     for name, content in source.items():
         for cited in re.findall(r'\\cite(?:p|t|author|year|alp|alt)?\*?(?:\[[^]]*\])*\{([^}]+)\}', uncomment(content)):
             for key in cited.split(','):
                 assert key.strip() in keys, (name, key)
-    abstract = uncomment(source['sections/00_abstract.tex'])
-    abstract = re.sub(r'\\(?:begin|end)\{abstract\}', '', abstract)
+    abstract = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', uncomment(main), re.S)[1]
     words = re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", abstract)
     assert 150 <= len(words) <= 200, f'Abstract has {len(words)} words, expected 150–200'
     accuracy = (PROJECT / 'data/software_accuracy.csv').read_text()
@@ -51,12 +47,23 @@ def main():
         for path, expected in summary['source_report_sha256'].items():
             assert hashlib.sha256((REPOSITORY / path).read_bytes()).hexdigest() == expected, path
     check_snapshots()
+    tables = {p.name: p.read_text() for p in (PROJECT / 'tables').glob('*.tex')}
+    for kind, expected in [('TABLE', tables), ('FIGURE', generated_figures())]:
+        matches = re.findall(r'^% BEGIN EVIDENCE ' + kind + r' ([\w.]+)\n(.*?)^% END EVIDENCE ' + kind + r' \1\n', main, re.M | re.S)
+        assert len(matches) == len(expected), 'Missing or duplicate embedded ' + kind
+        assert dict(matches) == expected, 'Stale embedded ' + kind + '; run refresh_evidence.py'
+    board = json.loads((PROJECT / 'data/board_integration.json').read_text())
+    assert board['status'] == 'build_flow_source_only_not_run_in_vivado'
+    for path, expected in board['sources'].items():
+        original = REPOSITORY / path
+        if original.is_file():
+            assert hashlib.sha256(original.read_bytes()).hexdigest() == expected, path
     if args.submission:
         editable = '\n'.join(uncomment(s) for s in source.values())
         assert r'\writingtask{' not in editable, 'Writing tasks remain'
         assert not re.search(r'pending|Internal working draft|nonacm', editable, re.I), 'Draft metadata/content remains'
         assert r'\begin{CCSXML}' in main and r'\ccsdesc' in main, 'Author-approved CCS classification missing'
-    print(json.dumps({'status': 'passed', 'tex_files': len(source), 'abstract_words': len(words),
+    print(json.dumps({'status': 'passed', 'manuscript': str(MANUSCRIPT), 'tex_files': len(source), 'abstract_words': len(words),
                       'bib_entries': len(keys), 'mode': 'submission' if args.submission else 'internal_draft'}))
 
 

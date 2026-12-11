@@ -1,0 +1,13 @@
+{
+  "captured_date": "2026-12-11",
+  "source_revision": "ed096532005e5520bd3c64df2db6fddcdb520e60",
+  "status": "build_flow_source_only_not_run_in_vivado",
+  "default_pl_clock_request_mhz": 100,
+  "routed_results_available": false,
+  "board_results_available": false,
+  "sources": {
+    "board/kv260/README.md": "44079a424e836882765dc5df8c1938429bc13c6ab9b18a6bdafa265aab542d8b",
+    "board/kv260/build_bitstream.tcl": "b44eb3a8fd970bfbdae863ab20afa9cf34345e2da4a1131db998a79b2c246358",
+    "board/kv260/eat_kv260_bd_top.vhd": "c6a248feecaf35a740e30c79ae413c7312c9b9b188eee884aa7efd9cf8c43d39"
+  }
+}

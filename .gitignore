@@ -34,3 +34,18 @@ paper/latex/*.toc
 paper/latex/*.bcf
 paper/latex/*.run.xml
 paper/latex/main.pdf
+
+# Direct root-level LaTeX compilation (the build helper uses ignored staging).
+/EAT_FPGA_Lite.aux
+/EAT_FPGA_Lite.bbl
+/EAT_FPGA_Lite.blg
+/EAT_FPGA_Lite.log
+/EAT_FPGA_Lite.out
+/EAT_FPGA_Lite.fdb_latexmk
+/EAT_FPGA_Lite.fls
+/EAT_FPGA_Lite.synctex.gz
+/EAT_FPGA_Lite.xdv
+/EAT_FPGA_Lite.toc
+/EAT_FPGA_Lite.pdf
+/EAT_FPGA_Lite-references.bib
+/paper/latex/main-references.bib

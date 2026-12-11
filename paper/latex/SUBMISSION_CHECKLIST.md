@@ -7,7 +7,8 @@ The controlling Word research plan remains authoritative for project evidence.
 ## Journal and format
 
 - [ ] Keep the ACM small journal format and select TRETS. Review/remove draft-only
-  `nonacm` and internal writing notes; retain standard class geometry and fonts.
+  `nonacm`, anonymous review settings and internal writing notes as required by
+  the portal; retain standard class geometry and fonts.
 - [ ] Supply the confirmed title, author names/affiliations and correspondence.
   Anonymous referees do not by themselves require anonymous author metadata.
 - [ ] Keep the abstract between 150 and 200 words; rewrite around final results.
@@ -59,3 +60,11 @@ scientific, accessibility, reference or policy review.
 These checks record manuscript content, not passage of the research gates.
 The remaining hardware measurements are described as a protocol rather than
 filled with estimates. Author identities remain deferred.
+
+## December 11 source and board-flow update
+
+- [x] Consolidate the supplied ACM Small template into root `EAT_FPGA_Lite.tex`,
+  with embedded bibliography and editable figures for a one-file Overleaf transfer.
+- [x] Record the new PS/DMA block-design/build source at `ed09653` as unrun.
+- [ ] Validate that board design in Vivado; its default 100 MHz is a requested
+  clock, not a timing result or an achieved board frequency.

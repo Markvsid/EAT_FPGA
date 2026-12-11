@@ -3,6 +3,8 @@ name: TRETS paper LaTeX
 on:
   push:
     paths:
+      - 'EAT_FPGA_Lite.tex'
+      - 'PAPER_README.md'
       - 'paper/latex/**'
       - 'Paper_Template/**'
       - 'results/software_release_v1/accuracy.csv'
@@ -10,6 +12,8 @@ on:
       - '.github/workflows/paper-latex.yml'
   pull_request:
     paths:
+      - 'EAT_FPGA_Lite.tex'
+      - 'PAPER_README.md'
       - 'paper/latex/**'
       - 'Paper_Template/**'
       - 'results/software_release_v1/accuracy.csv'

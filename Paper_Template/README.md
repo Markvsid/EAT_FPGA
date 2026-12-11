@@ -11,7 +11,9 @@ metadata are demonstrations and must not be copied as this paper's metadata.
 The TRETS guide asks for author names and affiliations; anonymity must follow
 the actual submission instructions, not be inferred from the sample.
 
-The working source is [paper/latex/main.tex](../paper/latex/main.tex), using the
+The working source is [EAT_FPGA_Lite.tex](../EAT_FPGA_Lite.tex) at repository root,
+adapted from the additional LaTeX source pasted by the user on 11 December 2026.
+It embeds all sections, tables, figures and BibTeX records. It uses the
 standard `acmart` class and `TRETS` journal identifier. Local compiler/class
 versions are recorded separately from this reference. No custom replacement
 class or PDF-to-LaTeX imitation of ACM styling is used.

@@ -1,0 +1,1260 @@
+%% EAT-FPGA Lite manuscript, adapted from the user-supplied ACM Small template.
+%% Renamed from acmsmall-submission.tex as required by the sample notice.
+%% Canonical editable source: EAT_FPGA_Lite.tex at repository root.
+%% Paste this entire file into Overleaf main.tex; use XeLaTeX.
+%% All sections, tables, plots, and BibTeX records are embedded in this file.
+%% The first LaTeX command is the standard ACM document class.
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+\documentclass[acmsmall,screen,anonymous,review,nonacm]{acmart}
+% anonymous,review preserves the supplied template's draft settings.
+% nonacm suppresses unassigned publication metadata in this internal draft.
+% Recheck TRETS anonymity/rights requirements before submission.
+\AtBeginDocument{\providecommand\BibTeX{{Bib\TeX}}}
+\acmJournal{TRETS}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\citestyle{acmnumeric}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18,paperaxis/.style={width=.45\linewidth,height=4.8cm,
+  label style={font=\footnotesize},tick label style={font=\footnotesize},
+  title style={font=\small},scaled ticks=false}}
+\newcommand{\projectname}{EAT-FPGA Lite}
+\newcommand{\writingtask}[2]{\par\noindent\textit{Writing task (#1): #2}\par}
+
+% Author details are deferred by the research group. No sample identities,
+% ORCIDs, funding, DOI, volume/issue, rights, or acceptance dates are asserted.
+% Replace this placeholder and remove anonymous when the venue requires names.
+\author{Author list pending confirmation}
+\affiliation{\institution{Institution pending confirmation}
+  \city{City pending}\country{Country pending}}
+\renewcommand{\shortauthors}{Authors pending}
+
+% Embedded bibliography: edit records here. LaTeX writes a job-specific .bib
+% at compile time, so pasting this one file into Overleaf is sufficient.
+\begin{filecontents*}[overwrite]{\jobname-references.bib}
+@misc{arxiv240314047,
+  title={Accelerating ViT Inference on FPGA through Static and Dynamic Pruning},
+  author={Dhruv Parikh and Shouyi Li and Bingyi Zhang and Rajgopal Kannan and Carl Busart and Viktor Prasanna},
+  year={2024},
+  eprint={2403.14047},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2403.14047}
+}
+
+@misc{arxiv210602034,
+  title={DynamicViT: Efficient Vision Transformers with Dynamic Token Sparsification},
+  author={Yongming Rao and Wenliang Zhao and Benlin Liu and Jiwen Lu and Jie Zhou and Cho-Jui Hsieh},
+  year={2021},
+  eprint={2106.02034},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2106.02034}
+}
+
+@misc{arxiv180403209,
+  title={Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition},
+  author={Pete Warden},
+  year={2018},
+  eprint={1804.03209},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/1804.03209}
+}
+
+@misc{arxiv231201026,
+  title={Token Fusion: Bridging the Gap between Token Pruning and Token Merging},
+  author={Minchul Kim and Shangqian Gao and Yen-Chang Hsu and Yilin Shen and Hongxia Jin},
+  year={2023},
+  eprint={2312.01026},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2312.01026}
+}
+
+@misc{arxiv220207800,
+  title={Not All Patches are What You Need: Expediting Vision Transformers via Token Reorganizations},
+  author={Youwei Liang and Chongjian Ge and Zhan Tong and Yibing Song and Jue Wang and Pengtao Xie},
+  year={2022},
+  eprint={2202.07800},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2202.07800}
+}
+
+@misc{arxiv221009461,
+  title={Token Merging: Your ViT But Faster},
+  author={Daniel Bolya and Cheng-Yang Fu and Xiaoliang Dai and Peizhao Zhang and Christoph Feichtenhofer and Judy Hoffman},
+  year={2022},
+  eprint={2210.09461},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2210.09461}
+}
+
+@misc{arxiv220514135,
+  title={FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness},
+  author={Tri Dao and Daniel Y. Fu and Stefano Ermon and Atri Rudra and Christopher Ré},
+  year={2022},
+  eprint={2205.14135},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2205.14135}
+}
+
+@misc{arxiv260322867,
+  title={TRINE: A Token-Aware, Runtime-Adaptive FPGA Inference Engine for Multimodal AI},
+  author={Hyunwoo Oh and Hanning Chen and Sanggeon Yun and Yang Ni and Suyeon Jang and Behnam Khaleghi and Fei Wen and Mohsen Imani},
+  year={2026},
+  eprint={2603.22867},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2603.22867}
+}
+
+
+@misc{uciHAR,
+  author = {Jorge Reyes-Ortiz and Davide Anguita and Alessandro Ghio and Luca Oneto and Xavier Parra},
+  title = {Human Activity Recognition Using Smartphones},
+  year = {2013},
+  publisher = {UCI Machine Learning Repository},
+  doi = {10.24432/C54S4K},
+  url = {https://doi.org/10.24432/C54S4K}
+}
+
+@misc{rmsnorm,
+  author={Biao Zhang and Rico Sennrich},
+  title={Root Mean Square Layer Normalization},
+  year={2019},
+  eprint={1910.07467},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/1910.07467}
+}
+
+@misc{adamw,
+  author={Ilya Loshchilov and Frank Hutter},
+  title={Decoupled Weight Decay Regularization},
+  year={2019},
+  eprint={1711.05101},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/1711.05101}
+}
+
+@misc{transformer,
+  author={Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and Aidan N. Gomez and Lukasz Kaiser and Illia Polosukhin},
+  title={Attention Is All You Need},
+  year={2017},
+  eprint={1706.03762},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/1706.03762}
+}
+\end{filecontents*}
+
+\begin{document}
+\title[Adaptive Execution of Compact Edge Transformers]{EAT-FPGA Lite: Adaptive Execution of Compact Edge Transformers}
+\begin{abstract}
+Compact edge Transformers expose a tradeoff between classification quality,
+precision, token count, and execution depth. We describe EAT-FPGA Lite, a
+four-block, width-128 encoder with four attention heads and three finite
+execution modes for activity recognition and speech classification. The design
+combines W8A8 or W4A8 projections, chronological groups of four tokens,
+importance-weighted summaries, and a mode-selected block-two exit. A fixed-point
+training forward is checked against an independent integer reference, while
+VHDL implements tensor operations, online attention, compaction, typed resident
+memory, and a host-controlled peripheral. Three-seed software test accuracy is
+93.474 percent for activity recognition and 92.328 percent for speech in Quality
+mode. At a documented earlier RTL checkpoint, eight complete core and loaded
+peripheral simulations check 106 exact logits. Latest integrated synthesis on
+the K26 device estimates 56.06 percent total LUT use, 61.81 percent block RAM,
+and 93.75 percent UltraRAM. Worst setup slack remains negative at a requested
+5 ns. These results establish numerical correctness for verified cases and
+synthesis resource feasibility, while exposing remaining timing and scheduling
+bottlenecks. Routed feasibility, board correctness, and measured latency and
+energy benefits require subsequent implementation and controlled experiments.
+\end{abstract}
+
+\keywords{FPGA, compact Transformers, fixed-point inference, adaptive execution, token pruning}
+% TODO before submission: select verified CCSXML and ccsdesc terms with ACM's
+% classification tool. The template's all-zero example IDs are not valid terms.
+\maketitle
+
+\noindent\textbf{Internal working draft, 11 December 2026.}
+Author details and CCS terms require confirmation. Software, selected RTL
+simulations and out-of-context synthesis are documented below. A board build
+flow is now present, but routed implementation and board measurements remain
+pending. The synthesis evidence uses RTL revision \texttt{bda8b00}; the unrun
+board-integration flow was added at \texttt{ed09653}. This document is not a
+submission-ready or accepted article.
+
+% =====================================================================
+% Introduction
+% =====================================================================
+\section{Introduction}
+\label{sec:introduction}
+Transformers\cite{transformer} provide a common sequence-processing structure for inertial
+sensing and short spoken commands. Both tasks can be expressed as a fixed
+number of input patches followed by attention, feed-forward transformations,
+and classification. Their short sequences make resident model storage plausible
+on an embedded FPGA, but also change the optimization problem: dense feature
+projections can dominate quadratic attention, and fine-grained selection logic
+can erase arithmetic savings through memory transactions and control overhead.
+
+We investigate a restricted adaptive implementation rather than an unrestricted
+runtime search. \projectname{} supports three legal combinations of weight
+precision, token retention, and execution depth. Quality retains 32 tokens and
+four blocks with eight-bit weights. Balanced uses four-bit weights and reduces
+the sequence to 26 tokens after the first block. Energy-Saver reduces it to
+20 and stops after block two. Discarded temporal groups contribute individual
+weighted summaries, preserving coarse coverage of the original sequence.
+The mode determines the retained count and depth; the input determines which
+groups survive. There is no learned controller predicting an energy budget.
+
+This paper develops three aspects of that implementation. First, an explicit
+fixed-point forward contract links trainable shadow parameters, exported
+constants, and a separately implemented reference at internal trace points.
+Second, a shared VHDL execution path connects group selection and summaries to
+online attention and a resident-memory peripheral, with exact saved-example
+checks under protocol stalls and recovery scenarios. Third, archived integrated
+synthesis exposes the distinction between arithmetic reduction, resource fit,
+and timing feasibility. The latest synthesized wrapper fits the device resource
+counts but still fails setup timing; the original analytical schedule also
+substantially underpredicts simulated execution cycles.
+
+These are implementation and verification results, not a claim of measured
+energy efficiency. Token sparsification, merging, and aggregation already have
+substantial prior art\cite{arxiv210602034,arxiv220207800,arxiv221009461,arxiv231201026},
+including FPGA implementations\cite{arxiv240314047,arxiv260322867}.
+Our specific experimental object is a small temporal/audio encoder with fixed
+group geometry, a finite mode set, and checked integer semantics. A standalone
+novelty claim for summaries or runtime modes is not justified by those features.
+The eventual accuracy--energy claim must instead be supported by matched
+same-board baselines and mechanism ablations.
+
+The presentation separates three evidence boundaries throughout: software
+classification and numerical equivalence, selected functional RTL simulations,
+and device-specific synthesis estimates. The first two establish behavior at
+their recorded checkpoints. The third establishes a resource candidate and
+identifies timing problems. None substitutes for final placement/routing or
+execution on the board. This separation also preserves unsuccessful iterations
+as evidence for the implementation decisions.
+
+% =====================================================================
+% Related Work
+% =====================================================================
+\section{Background and Related Work}
+\label{sec:related-work}
+\subsection{Token Reduction and Aggregation}
+DynamicViT uses learned importance to remove tokens during vision
+inference~\cite{arxiv210602034}. EViT retains informative image tokens
+and fuses others\cite{arxiv220207800}. Token Merging combines token representations,
+while Token Fusion studies a combination of removal and
+aggregation\cite{arxiv221009461,arxiv231201026}. These methods establish that
+reducing the sequence and preserving information through aggregation are
+existing algorithmic strategies. Their vision setting and selection rules
+differ from our chronological groups of four sensor/audio patches.
+
+Our group count is fixed by the mode, and tie handling and output order are
+fully specified. This trades fine-grained selection freedom for a small set of
+regular shapes. It does not establish a universally better pruning policy.
+Useful controls include plain dropping at equal retained-group count and at
+equal total processed sequence length, since a summary consumes later compute.
+
+\subsection{FPGA Adaptive Inference}
+Parikh et al. combine static weight pruning with dynamic token pruning and a
+hardware execution strategy\cite{arxiv240314047}. Their dynamic dropping module
+also aggregates removed token content. Thus, forming a summary inside an FPGA
+is not a first-of-kind claim for the present design. The narrower distinction
+is per-temporal-group summaries in a fixed small encoder; its value must be
+measured against the cost of retaining additional originals or a different
+aggregation policy.
+
+TRINE reports a single-bitstream FPGA engine with runtime execution modes and
+a token selector for heterogeneous multimodal workloads\cite{arxiv260322867}.
+This establishes prior hardware support for adaptive execution and token
+selection. Its workload mix and platforms differ from the present short
+resident-weight HAR/speech configuration. We consequently do not transplant
+its throughput or energy numbers into a direct speedup comparison.
+
+\subsection{Attention Dataflow and Numerical Semantics}
+FlashAttention motivates tiling and online normalization to avoid storing the
+entire attention score matrix\cite{arxiv220514135}. Our attention recurrence
+uses this general strategy with explicitly rounded fixed-point state. It is
+checked against the same tiled integer reference, rather than assumed identical
+to arbitrary floating-point materialized softmax. The deployment question is
+whether this recurrence, regular grouping, and the actual memory schedule
+produce a useful implementation under the K26 resource constraints.
+
+The current literature comparison supports qualitative architectural positioning.
+A final quantitative comparison of prior FPGA work requires original tables,
+consistent operation counts and explicit differences in model, numerical format,
+sequence length, device and measurement boundary. A refreshed literature and
+patent review remains required before asserting the final novelty claim.
+
+% =====================================================================
+% Workloads
+% =====================================================================
+\section{Workload Characterization}
+\label{sec:workloads}
+\subsection{Human Activity Recognition}
+The UCI Human Activity Recognition Using Smartphones dataset\cite{uciHAR}
+provides six activity classes from sequential inertial measurements. We use nine
+sensor channels per 128-sample window rather than 561 precomputed features.
+Patches of four consecutive samples give 32 tokens;
+each patch contains 36 values before projection to width 128. The protocol has
+5,991 training, 1,361 validation and 2,947 official test windows. Subjects 5, 14,
+19 and 27 form validation from the official training subjects. Training,
+validation and test participants are disjoint. Channel mean and standard
+deviation are fitted on training windows only.
+
+\subsection{Speech Commands}
+Speech Commands v0.02 supplies all 35 named-word classes\cite{arxiv180403209}.
+Official lists define 84,843 training, 9,981 validation and 11,005 test clips,
+with speaker identities checked disjoint. The host pads or windows each mono
+16 kHz recording to 16,000 samples. A Hann-window transform uses 512 FFT points,
+a 480-sample window, hop 250 and no centered padding. Forty mel filters span
+20--7,600 Hz; power is floored at $10^{-8}$ before the natural logarithm.
+The resulting 62 frames are followed by two log-silence frames. Two-frame
+patches give 32 tokens of 80 values each.
+
+The two trailing frames are valid inputs in the frozen frontend and participate
+in training statistics and execution. They are distinct from invalid hardware
+tile lanes. Alternative frontend/padding-mask sensitivity has not been evaluated.
+Mel-channel normalization is fitted on training clips only. This 35-class task
+is not directly comparable with a 12-class keyword benchmark including silence
+and unknown labels.
+
+\subsection{Arithmetic Demand}
+For $N$ tokens, width $d$, and feed-forward expansion $r$, a Transformer block
+requires the following multiply--accumulate (MAC) products:
+\begin{equation}
+ M_{\mathrm{block}}=4Nd^2+2N^2d+2rNd^2.
+\label{eq:macs}
+\end{equation}
+The first term covers QKV and output projections, the second QK/AV attention,
+and the third the two feed-forward projections. At $N=32$, $d=128$, $r=2$,
+a block uses 4,456,448 MAC products, of which 262,144 (5.88\%) are QK/AV.
+Thus, reducing tokens saves linear-layer work as well as quadratic attention;
+optimizing only the score matrix leaves most arithmetic unchanged.
+% BEGIN EVIDENCE TABLE operator_counts.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Effective tensor MAC products per inference (millions), including the learned scorer when active. Separate RTS weighted products run outside the tensor counter. Counts exclude nonlinearity, division, selection, scalar additions and transfers; two arithmetic operations per MAC is only a counting convention.}
+\label{tab:operators}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Mode & HAR & Speech & RTS products \\
+\midrule
+Quality & 17.974016 & 18.157952 & 0 \\
+Balanced & 15.351552 & 15.535488 & 1,024 \\
+Energy-Saver & 7.332608 & 7.516544 & 2,048 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE operator_counts.tex
+
+
+Table~\ref{tab:operators} counts tensor products at each mode's actual shapes.
+It includes the learned scorer only when gating is active. Summary weighting
+uses additional scalar products outside the tensor MAC counter, and summary
+tokens participate in all subsequent blocks and pooling. Normalization,
+exponentials, division, selection, residual additions, address work and transfer
+stalls are excluded. Counting two arithmetic operations per MAC is a convention,
+not a throughput or energy measurement.
+
+\subsection{Storage and Transfer Boundaries}
+The compact resident allocation is three banks of 90,112 64-bit words, or
+2,162,688 bytes, before activation storage and physical mapping overhead.
+Logical image-region gaps are removed by profile-driven addressing. Host model
+loading is a separate phase from the steady kernel. The quantized input frame
+contains 1,152 bytes for HAR or 2,560 for speech; outputs contain six or 35
+32-bit words carrying sign-extended 24-bit logits. These are payload lengths,
+not measured off-chip traffic totals or end-to-end latency.
+
+% =====================================================================
+% Codesign
+% =====================================================================
+\section{Algorithm and Hardware Co Design}
+\label{sec:codesign}
+\subsection{Finite Execution Modes}
+The encoder contains four pre-normalized blocks with width 128, four attention
+heads, and feed-forward width 256. Learned absolute positions are added before
+gating. RMSNorm\cite{rmsnorm}, piecewise-linear SiLU, residual addition, mean pooling over
+actual tokens and a classification head form the remaining computation. A
+second head supports the block-two exit. A mode selects an explicit depth,
+rather than a confidence threshold that may exit at arbitrary layers.
+
+\begin{table}
+\caption{Legal mode configurations. Later token counts apply after block one;
+all modes start with 32 tokens and use eight-bit projection activations.}
+\label{tab:modes}\centering
+\begin{tabular}{lccc}\toprule
+Mode & Weight bits & Later tokens & Blocks \\\midrule
+Quality & 8 & 32 & 4 \\
+Balanced & 4 & 26 & 4 \\
+Energy-Saver & 4 & 20 & 2 \\\bottomrule
+\end{tabular}\end{table}
+
+The names identify configurations, not already measured power levels.
+W4A8 reduces encoded weight bytes but does not implement two products per DSP
+or guarantee a twofold throughput improvement. State outside the projection
+operands is wider than eight bits, as specified below.
+
+\subsection{Chronological Groups and Residual Summaries}
+A learned scalar projection scores the 32 token states after block one.
+For group $g$, let $I_g$ contain four consecutive original tokens and $s_i$ be
+its token scores. Selection ranks the integer group sums
+\begin{equation}
+ a_g=\sum_{i\in I_g}s_i,
+\end{equation}
+with the earlier group winning an exact tie. Quality bypasses reduction;
+Balanced retains six groups and Energy-Saver four. Original positions are
+already encoded in the states. Compaction preserves chronological group order
+and the original order inside retained groups.
+
+Every discarded group contributes one Residual Token Summary (RTS). In real
+notation its state is
+\begin{equation}
+ \bar{\mathbf{x}}_g=
+ \frac{\sum_{i\in I_g} (|s_i|+1)\mathbf{x}_i}
+      {\sum_{i\in I_g}(|s_i|+1)}.
+\label{eq:rts}
+\end{equation}
+The integer implementation uses $|s_i|+4096$ for the Q12 importance weights,
+weighted sums at checked widths, division with ties rounded to even, and
+explicit state narrowing.
+This rule uses score magnitude for summary weighting even though group ranking
+uses signed sums. A summary occupies its discarded group's place in the
+compacted temporal sequence. For eight groups and $k$ retained groups,
+\begin{equation}
+ N'=4k+(8-k),
+\end{equation}
+giving 26 and 20 later tokens. Summary weighting/division and subsequent
+processing are included when assessing RTS overhead. Comparing $k$ retained
+groups with and without summaries changes both information and token count;
+equal-total-token controls are needed as well.
+
+\subsection{Training and Checkpoint Selection}
+The study uses seeds 17, 29 and 43. Original FP32 encoders were trained locally
+for 30 epochs; no downloaded pretrained backbone is used. Independent mode
+fine-tuning starts from the corresponding local base checkpoint, with 30 epochs
+for HAR and five for speech. The recorded configuration uses AdamW\cite{adamw}, batch size
+128, learning rate $3\times10^{-4}$, weight decay 0.01, cosine decay, and gradient
+norm clipping at one. The original runs used the Apple MPS backend; their seed
+settings do not by themselves establish bitwise reproducibility across devices.
+
+The original training objective uses the selected classification head. When
+the full-depth head is active and the auxiliary head is present, its
+cross-entropy is added with weight 0.3. The Energy-Saver configuration trains
+its exit prediction directly. Quantizers use straight-through approximations;
+selection uses a retained-feature scorer surrogate rather than an exact
+derivative through ranking. These design choices differ from an energy-aware
+training objective: no measured hardware energy appears in the loss.
+
+A later alignment study introduces the explicit deployment forward without
+changing the frozen calibration. Each independent mode receives three full
+HAR epochs or one speech epoch on CPU, with deterministic algorithms and one
+thread per worker. AdamW learning rate is $3\times10^{-5}$, with batch 128,
+weight decay 0.01, cosine decay and clipping at one. The loss is primary
+cross-entropy only in this stage. Epoch zero is eligible; strictly higher
+validation accuracy replaces it, while ties keep the earlier checkpoint.
+Fourteen of 18 settings retain epoch zero, including all nine HAR settings.
+Thus, the fine-tuning ran but did not generally yield a validation-selected
+weight update. Selected accuracy is nondecreasing by construction and is not
+an unbiased estimate of generalization improvement.
+
+An additional shared HAR family uses one common shadow parameter set per seed
+and uniformly samples the mode per minibatch during 30 total fine-tuning epochs.
+Independent HAR modes receive 30 epochs each, or 90 in aggregate. The shared
+family therefore has a different training budget and checkpoint objective;
+its accuracy difference cannot be attributed to sharing alone. Mode-specific
+quantization encodings and calibration constants remain necessary.
+
+\subsection{Fixed-Point Forward and Calibration}
+Normalized host input is quantized to signed INT8 using a training-calibrated
+power-of-two scale. Every projection uses signed INT8 activation operands and
+signed INT4 or INT8 weights, with per-output-channel weight scales. Linear
+accumulators are signed 40-bit; bias shares that domain. Positive per-channel
+Q24 multipliers convert the accumulated value back to signed 24-bit Q12 state.
+Products are formed at their checked full width before narrowing. Every right
+shift and division uses round-to-nearest, ties-to-even. Saturation is explicit
+at declared state/activation boundaries; other range violations are errors.
+
+RMSNorm forms a rounded integer mean square, adds epsilon 168 in Q24, and uses
+leading-one normalization with a 1,024-entry Q30 reciprocal-square-root table,
+parity correction and Q14 gamma. SiLU is piecewise-linear interpolation at
+integer knots from $-4$ through $4$; below $-4$ the result is zero and above $4$
+it is the input. Its tail discontinuity is part of the approximation, not exact
+SiLU. Exponentials use 4,097 Q20 entries for $\exp(-x)$ at Q8 addresses over
+$[0,16]$; more negative contributions truncate to zero. QKV quantization has
+separately calibrated exponents. NumPy INT64 containers do not imply 64-bit
+storage for every hardware state.
+
+\subsection{Independent Numerical Alignment}
+The aligned training model independently implements these forward operations
+in PyTorch; it does not call the NumPy reference or native integer kernel.
+A custom autograd function returns the exact forward value and supplies a
+floating surrogate gradient. Backward normalization, activation and attention
+are approximate derivatives; exact forward agreement is not a claim of an
+exact derivative through discrete integer arithmetic.
+
+Bounded matrix emulation uses floating GEMM only where exact integer
+representation is proven. INT8 products with at most 256 summands have absolute
+partial-sum bound $2^{22}$, below the FP32 integer limit $2^{24}$. Signed
+24-bit QK over 32 elements is bounded by $2^{51}$, below the FP64 limit
+$2^{53}$. Q20 coefficients times signed 24-bit values over eight keys are
+bounded by $2^{46}$. Range/shape checks and highest FP32 matmul precision are
+required. Other arithmetic uses integer containers. The independent reference
+is integer-only; the PyTorch emulator is neither an integer-only runtime nor
+a hardware speed model.
+
+% =====================================================================
+% Microarchitecture
+% =====================================================================
+\section{Microarchitecture}
+\label{sec:microarchitecture}
+\subsection{Execution Structure}
+The verified accelerator inventory contains 51 VHDL entities and five packages.
+The separate board-integration interface shim is outside this inventory.
+Figure~\ref{fig:architecture} shows the implemented peripheral boundary.
+One $8\times8$ tensor engine serves embedding, QKV/output projections,
+feed-forward transformations, scoring and classification. A sequencer issues
+mode-dependent descriptors. A shared streaming profile checker validates the
+164-word profile in the loader and encoder rather than reevaluating the entire
+structure in one combinational cycle.
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\small},
+ box/.style={draw,rounded corners,align=center,minimum height=9mm,text width=9.5cm},
+ >=Stealth]
+\node[box,dashed] (host) {Host preprocessing; PS/DDR and AXI DMA build flow unverified};
+\node[box,below=of host] (control) {AXI-Lite registers, framed AXI streams, typed loader, bank identity/arming};
+\node[box,below=of control] (memory) {Resident constants: three compact model banks; input store and parameter arbiter};
+\node[box,below=of memory] (engine) {Sequencer and profile checker\\Shared tensor engine; vector operators; online attention; selector and RTS};
+\node[box,below=of engine] (state) {Lane-banked activation/QKV/FFN state; compaction buffers; pooling};
+\node[box,below=of state] (output) {Logit serializer, completion, and coherent counter snapshots};
+\draw[->,dashed] (host)--(control);
+\draw[<->] (control)--(memory);
+\draw[<->] (memory)--(engine);
+\draw[<->] (engine)--(state);
+\draw[->] (state)--(output);
+\end{tikzpicture}
+\caption{Functional organization of the PL peripheral. Solid boxes identify
+implemented RTL functions; the dashed host/system box identifies the integration
+boundary. The arrows summarize functional transfers, not a claimed fully
+parallel physical interconnect.}
+\Description{A vertical block diagram links the unverified host and PS DMA system
+to implemented control and loading, resident model memory, shared compute and
+adaptive control, activation state banks, and serialized logits and counters.}
+\label{fig:architecture}
+\end{figure}
+
+Projection tiles carry lane-valid masks and token/feature metadata. Tensor
+output is tile-major, so consumers scatter by the metadata rather than assuming
+row-major arrival. Registered readers present the needed scalar or vector
+operands. The array's peak parallelism is not sustained utilization: operand
+and parameter requests are serialized in several stages, and normalization,
+pooling, summaries and final attention use iterative division.
+
+\subsection{Online Attention}
+Attention processes eight keys per tile and retains running maximum,
+normalizer and weighted-value state. For a tile $\mathcal{T}$, its ideal
+real-valued recurrence is
+\begin{align}
+ m' &= \max(m,\max_{j\in\mathcal{T}} s_j), &
+ \alpha &= \exp(m-m'),\\
+ p_j &= \exp(s_j-m'), &
+ \ell' &= \alpha\ell+\sum_{j\in\mathcal{T}}p_j,\\
+ \mathbf{u}' &= \alpha\mathbf{u}+\sum_{j\in\mathcal{T}}p_j\mathbf{v}_j.
+\end{align}
+The output is $\mathbf{u}/\ell$. Hardware follows the exported fixed-point
+version: Q20 coefficients, checked Q12 weighted state and specified rounding at
+each rescaling/tile accumulation. This recurrence avoids materializing all
+$N^2$ scores. Its finite-width ordering is part of the numerical contract;
+changing it requires renewed trace-level comparisons.
+
+\subsection{Storage Organization and Collisions}
+Resident constants occupy a compact physical space across three banks. The
+model store maps to 60 UltraRAM blocks and 48 RAMB36 equivalents in isolated
+reports; the latest integrated design uses 89 RAMB36 equivalents overall.
+Raw, QKV, activation, normalization, attention-result and FFN storage are
+explicit lane banks rather than resettable multi-dimensional register arrays.
+There are eight lanes with 24-bit state; production depths are 320 for raw
+input state, 1,536 for QKV, 512 for activation/attention groups, and 1,024 for
+FFN state. The shallow pooled state has a different lifetime and geometry.
+
+Banks expose masked row writes and registered scalar or wide reads according
+to their consumer. X/Y residual operands can be read independently. In-place
+X and FFN processing can overlap an earlier write with a later read. Same-edge
+address collisions must return old data under the specified schedule; reset
+suppresses operations and clears validity rather than clearing all RAM bits.
+Behavioral mask, stall, reset-retention and read-before-write tests do not alone
+prove vendor-primitive behavior at every physical collision.
+
+The recent resident-memory path registers incoming requests and region bases/
+limits to reduce combinational address decoding. A later counts-update proposal
+is outside the measured synthesis revision and is not included in these results.
+Likewise, future bank sharing or speculative overlap is not assumed in the
+reported resource counts.
+
+\subsection{Ready/Valid, Residency and Recovery}
+State changes on accepted transfers; requests and outputs remain stable while
+stalled. The host programs mode, workload/bank and expected opaque model identity,
+loads PROFILE before its declared payload regions, then explicitly arms the bank.
+The identity is constructed by software from manifest bytes and content;
+hardware compares it and does not calculate SHA-256. INT4 values are packed
+low nibble first in two's complement, while output logits are signed 24-bit
+Q12 values sign-extended into 32-bit words and packed into 128-bit beats.
+
+A completed inference snapshot is distinct from an in-flight counter value.
+The host reads its snapshot identifier before split low/high counters. Counter
+events include active MAC products and diagnostic waits, but wait categories
+overlap and must not be summed as disjoint stalls. A malformed stream drains
+through TLAST when possible; missing TLAST requires reset of the peripheral and
+DMA path. Reset retains physical RAM bits but invalidates residency and input
+validity. These semantics are exercised by the loaded-platform tests.
+
+\subsection{Timing-Driven Changes}
+The synthesis history includes registered model-memory decoding, staged tensor
+output scaling, and the shared profile checker. Tensor scaling now separates
+multiply, wait, rounding and write phases. This reduces combinational paths
+but adds cycles. Vector-engine staging similarly separates arithmetic and
+control; clock enables prevent unused wide multiplies from running every
+simulation cycle. Resource and slack improvements therefore cannot be reported
+as automatic latency improvements. The architecture is evaluated at the exact
+source revision associated with each report.
+
+% =====================================================================
+% Analytical Model
+% =====================================================================
+\section{Analytical Performance and Resource Model}
+\label{sec:model}
+\subsection{Counting Boundaries}
+Equation~\ref{eq:macs} gives useful arithmetic counts, not a complete cycle
+prediction. For an $8\times8$ array, a tiled product with dimensions $(M,K,N)$
+has an ideal array-cycle term proportional to
+\begin{equation}
+ C_{\mathrm{array}}=\lceil M/8\rceil\lceil N/8\rceil K,
+\end{equation}
+before startup, partial-tile handling, parameter fetch, requantization and
+output acceptance. Real execution additionally depends on serial operand
+services, response latency, vector passes, iterative division, selection,
+compaction and control. A resource model must account for physical bank depth,
+port replication, fragmentation and lifetimes; logical payload bytes alone
+cannot certify BRAM/UltraRAM fit.
+
+The existing schedule includes operator startup, memory assumptions and finite
+mode shapes, but its assumed overlap and service rates differ from the
+implemented schedule. Consequently it is retained as an unsuccessful initial
+model rather than rescaled into a claimed prediction. The resource migration
+from register arrays to explicit lane memories further demonstrates why a
+payload-only estimate is insufficient for physical implementation.
+
+\subsection{Observed Model Failure}
+At the December 3 checkpoint, the original HAR estimates are 666,439 cycles
+for Quality, 619,003 for Balanced and 291,739 for Energy-Saver. Quality core
+simulation takes 12,535,588 cycles and Energy-Saver 5,269,240, approximately
+18.81 and 18.06 times their estimates. Loaded-peripheral kernel counts are
+22,441,272, 21,007,779 and about 9,630,219 cycles, respectively: approximately
+33.67, 33.94 and 33.01 times the estimates. Core and loaded boundaries differ
+and must not be pooled. These discrepancies fail the controlling plan's
+approximate 10--15\% prediction tolerance by a wide margin.
+
+The latest Quality core count rises further to 13,439,392 following pipeline
+changes. A shorter combinational path and a larger cycle count can coexist.
+Without achieved clock and board transfer measurements, neither count can be
+converted into a measured inference time. Diagnostic wait counters overlap,
+so their sum is not a valid decomposition of total cycles.
+
+\subsection{Calibration Needed for Final Evaluation}
+A replacement model must explicitly parameterize accepted memory transactions,
+request and response latency, bank conflicts, reuse, scalar/vector read schedules,
+array tails, nonlinear/divider iteration and backpressure. It should be fitted
+on declared calibration configurations and evaluated on held-out configurations
+or shapes. Multiplying all original counts by a constant fitted to these
+examples is not independent validation. Analytical sequence sweeps may explore
+unimplemented lengths, provided they remain distinct from configurations
+verified or measured in hardware.
+
+% =====================================================================
+% Implementation
+% =====================================================================
+\section{Implementation and Reproducibility}
+\label{sec:implementation}
+\subsection{Target and Tool Boundaries}
+The target board is the AMD SK-KV260-G Kria KV260 Vision AI Starter Kit.
+Its device part is \texttt{xck26-sfvc784-2LV-c}. Functional verification uses
+GHDL; the latest
+Windows archive records GHDL 6.0.0 with the mcode backend. Device-specific
+integrated synthesis uses Vivado 2025.2.1. The reported top is the single-clock
+\texttt{eat\_platform\_wrapper}, synthesized out of context. It includes the
+AXI peripheral, loader, resident memory, encoder and counters, while the processing system, DDR, MIO, DMA IP and board clocks and resets
+remain external.
+
+The general candidate XDC contains a 6.667 ns clock. The monitored synthesis
+runs explicitly override it to one 5 ns \texttt{core\_clk}; the effective XDC
+is archived with each run. These are requested periods, not achieved Fmax.
+The controlling project plan starts near 200 MHz and requires a recorded
+fallback decision if closure fails. No unsupported false-path or multicycle
+exception is introduced to hide the current failing paths.
+
+\subsection{Resource Feasibility and Timing}
+% BEGIN EVIDENCE TABLE synthesis_resources.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Latest integrated OOC synthesis at requested 5 ns, RTL revision \texttt{bda8b00}, Vivado 2025.2.1. LUTs as logic and memory are subsets of total LUTs. These are synthesis estimates, not routed or board results.}
+\label{tab:resources}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Resource & Used & Available & Use (\%) \\
+\midrule
+Total LUTs & 65,656 & 117,120 & 56.06 \\
+LUTs as logic & 54,760 & 117,120 & 46.76 \\
+LUTs as memory & 10,896 & 57,600 & 18.92 \\
+Registers & 45,419 & 234,240 & 19.39 \\
+RAMB36 equivalents & 89 & 144 & 61.81 \\
+UltraRAM blocks & 60 & 64 & 93.75 \\
+DSP blocks & 93 & 1,248 & 7.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE synthesis_resources.tex
+
+Table~\ref{tab:resources} reports the latest complete integrated synthesis at
+RTL revision \texttt{bda8b00}. The report archive at \texttt{edcdca8} also
+records identical RTL fingerprints at \texttt{a5ae73c}. Total LUT use is
+65,656, including 10,896 LUTs as memory. UltraRAM is the tightest reported
+resource at 60 of 64 blocks. There is headroom in the synthesized LUT, register,
+BRAM and DSP counts, but PS/DMA infrastructure and placement/routing effects
+are outside this result. Resource counts alone do not establish timing or
+routability.
+
+% BEGIN EVIDENCE TABLE synthesis_progress.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Integrated synthesis progression, all requesting 5 ns. Negative setup slack persists. Revisions change architecture and cycle counts; this is an engineering history, not a controlled mechanism ablation.}
+\label{tab:synthesis-progress}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Revision & LUT (\%) & WNS (ns) & TNS (ns) & Failing \\
+\midrule
+\texttt{a0583f0} & 111.46 & -4.561 & -9172.9 & 2,999 \\
+\texttt{f50fc47} & 66.49 & -4.447 & -4469.7 & 1,503 \\
+\texttt{bda8b00} & 56.06 & -3.268 & -818.6 & 1,220 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE synthesis_progress.tex
+
+Table~\ref{tab:synthesis-progress} preserves three completed integration
+iterations. Earlier attempts were terminated by the memory watchdog
+before final reports existed. Explicit lane-bank extraction addressed large
+register-array expansions. Mean-pool per-lane distributed storage and streaming
+profile validation then reduced the integrated logic footprint. The first
+completed run exceeded logic LUT capacity; subsequent runs fit the reported
+resource counts. This history is not a controlled ablation, because several
+changes alter scheduling and storage simultaneously.
+
+The latest run takes about 5 min 49 s overall and records no Vivado errors or
+critical warnings. Its minimum sampled available physical memory is 14,010 MiB.
+The monitored flow retains a 6 GiB low-memory stop, one-second sampling and a
+60-minute wrapper timeout. Absence of a tool error is not a timing acceptance
+criterion: worst setup slack is $-3.268$ ns, total negative slack is
+$-818.592$ ns and 1,220 setup endpoints fail. Synthesis minimum hold slack is
+$+0.027$ ns; routed hold remains unverified.
+
+The worst remaining group is sequencer-to-tensor dimension/control logic
+($-3.268$ ns). Other groups include attention-result storage to tensor input
+($-1.770$ ns), resident-memory counts and region-limit bookkeeping ($-1.398$ ns),
+QKV response logic ($-0.811$ ns), and smaller sequencer-to-storage paths.
+Registered model-memory requests, staged tensor output scaling and streaming
+profile checks removed earlier major failing groups. A draft counts-update
+change is not part of this measured revision.
+
+Earlier isolated attention and compactor routes had nonnegative internal slack
+at 5 ns. Their OOC boundary and absent board I/O delays preclude treating them
+as full-platform or board timing closure. No integrated routed checkpoint,
+bitstream, deployed host driver or achieved board clock is claimed.
+
+\subsection{Board Integration Build Flow}
+A subsequent source addition (\texttt{ed09653}) provides a VHDL-93 interface
+shim and a Vivado block-design/build script for the KV260. The script connects
+the processing system, AXI-Lite control, a simple-mode 128-bit AXI DMA,
+SmartConnect, the accelerator and DDR-facing interfaces on one PL clock.
+Its proposed address map places the accelerator at \texttt{0xA0000000} and
+DMA control at \texttt{0xA0010000}. Model weights are loaded after configuration
+rather than embedded in the bitstream. Accelerator and DMA interrupt outputs
+are connected to the processing system.
+
+The build flow requests 100 MHz by default and provides a block-design-only
+validation mode. This is a proposed board-build clock, distinct from the
+5 ns OOC synthesis constraint above; neither is an achieved board frequency.
+The default build flow checks routed setup and hold timing before producing a
+bitstream and exports hardware handoff and timing/utilization reports. Its
+optional timing-failure override must not be used to establish valid results.
+The repository explicitly records that this flow has not been run through
+Vivado. Thus the addition establishes an integration plan and executable build
+source, not a validated block design, routed design, working bitstream or board
+inference. No board-build reports are available in the current evidence set.
+
+\begin{table}
+\caption{Evidence readiness at the 11 December writing snapshot. Source availability,
+functional verification and physical measurement are separate milestones.}
+\label{tab:readiness}\centering
+\begin{tabular}{p{.25\linewidth}p{.66\linewidth}}
+\toprule
+Milestone & Current evidence \\\midrule
+Software training/test & Frozen three-seed HAR and speech results; independent and shared families. \\
+Integer agreement & Recorded trace/logit agreement; test partitions already observed. \\
+Functional RTL & Selected core and loaded-peripheral checks at explicitly separated revisions. \\
+K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
+Board integration & PS/DMA build source added; not yet validated in Vivado. \\
+Physical implementation & Integrated routed timing and working bitstream pending. \\
+Board correctness & Full-test logits and task accuracy pending. \\
+Measured benefit & Latency, whole-board power/energy, CPU/static RTL baselines and hardware ablations pending. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Versioned Artifact and Reproduction}
+The artifact separates trainable model code, the independent integer reference,
+frozen exports, RTL, test drivers and per-run evidence. Split indices, frontend
+parameters, training/calibration records, checkpoint identities and numeric
+contracts accompany the software results. Reports retain source fingerprints
+and model/input identities. Raw datasets and local tool installations are not
+included in the Overleaf source project.
+
+The manuscript bundles small immutable evidence snapshots with original source
+paths, Git revisions and SHA-256 hashes. Tables are regenerated from these
+snapshots and checked for staleness; the synthesis values are parsed from the
+archived utilization and timing reports rather than hand-copied into tables.
+The paper source can compile independently of the research datasets and RTL
+build directories. All figures are embedded as editable TikZ/PGFPlots code in the single-file
+manuscript. Numerical table and plot blocks are checked against the same frozen
+evidence; no external images or bibliography uploads are needed to compile it.
+
+One cross-platform finding is relevant to reproducibility: source CRLF/LF
+conversion explains historical byte-hash differences. Export identity also
+hashes raw manifest bytes, so CRLF variants reproduce the three differing
+partner image identities without changing numeric constants. New Git attributes
+stabilize RTL source line endings and preserve frozen manifest/evidence bytes.
+Historical records remain unchanged, and checkpoint reuse still requires its
+original exact-byte provenance. A model image and its identity must travel
+together; identities from different byte representations are not interchangeable.
+
+% =====================================================================
+% Evaluation
+% =====================================================================
+\section{Evaluation}
+\label{sec:evaluation}
+\subsection{Protocol and Statistical Unit}
+Classification uses the recorded subject/speaker-disjoint partitions and seeds
+17, 29 and 43. Checkpoints are selected on validation accuracy; normalization
+and calibration are training-only. Final software tables are subsequent
+evaluations on test sets already observed earlier in the project. They are not
+fresh untouched-test evidence. The same examples are reused across modes and
+seeds, enabling paired inspection but not making them independent experimental
+replications.
+
+Accuracy is the fraction of correctly classified examples; macro F1 gives each
+class equal weight. Tables report sample standard deviation across three seeds,
+not a confidence interval over independently acquired deployments. Small
+three-seed differences are not presented as statistically significant. Final
+hardware uncertainty must use independent measurement windows rather than
+adjacent power samples or repeated copies of one saved inference.
+
+\subsection{Classification Accuracy and Arithmetic Agreement}
+% BEGIN EVIDENCE TABLE software_accuracy.tex
+% Generated by scripts/refresh_evidence.py; edit the source evidence instead.
+\begin{table}
+\caption{Frozen software test accuracy (percent), mean $\pm$ sample SD over three seeds. These are subsequent evaluations on previously observed test sets.}
+\label{tab:software-accuracy}
+\centering
+\begin{tabular}{llc}
+\toprule
+Workload & Mode & Accuracy (\%) \\
+\midrule
+HAR & Quality & $93.474 \pm 0.255$ \\
+HAR & Balanced & $93.055 \pm 0.553$ \\
+HAR & Energy-Saver & $93.360 \pm 0.207$ \\
+\midrule
+Speech Commands & Quality & $92.328 \pm 0.103$ \\
+Speech Commands & Balanced & $90.998 \pm 0.247$ \\
+Speech Commands & Energy-Saver & $90.586 \pm 0.518$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE software_accuracy.tex
+
+Table~\ref{tab:software-accuracy} reports the default independent aligned family.
+HAR mode means differ by less than half a percentage point, while speech
+Quality exceeds Balanced by about 1.33 points and Energy-Saver by about 1.74.
+The adaptive speech configurations therefore incur a visible quality tradeoff;
+there is no universal ordering of mode accuracy across tasks.
+Figure~\ref{fig:accuracy-macs} relates those accuracies to effective tensor
+product counts. The horizontal axis is an arithmetic proxy, not measured energy.
+
+\begin{figure}
+\centering
+% BEGIN EVIDENCE FIGURE accuracy_macs
+\begin{tikzpicture}
+\begin{groupplot}[paperaxis,group style={group size=2 by 1,horizontal sep=12mm},
+xmin=6,xmax=19.5,xtick={8,12,16},xlabel={Tensor MACs (millions)},
+ylabel={Test accuracy (\%)},ymajorgrids=true]
+\nextgroupplot[title={(a) Human activity},legend to name=accuracyLegend,legend columns=3,legend style={draw=none,font=\footnotesize}]
+\addplot+[only marks,mark=*,color=blue!65!black,error bars/.cd,y dir=both,y explicit] coordinates {(17.974016,93.473589) +- (0,0.254685)};
+\addlegendentry{Quality}
+\addplot+[only marks,mark=square*,color=orange!80!black,error bars/.cd,y dir=both,y explicit] coordinates {(15.351552,93.055084) +- (0,0.552733)};
+\addlegendentry{Balanced}
+\addplot+[only marks,mark=triangle*,color=green!45!black,error bars/.cd,y dir=both,y explicit] coordinates {(7.332608,93.360480) +- (0,0.207333)};
+\addlegendentry{Energy-Saver}
+\nextgroupplot[title={(b) Speech commands}]
+\addplot+[only marks,mark=*,color=blue!65!black,error bars/.cd,y dir=both,y explicit] coordinates {(18.157952,92.327730) +- (0,0.103339)};
+\addplot+[only marks,mark=square*,color=orange!80!black,error bars/.cd,y dir=both,y explicit] coordinates {(15.535488,90.998031) +- (0,0.246741)};
+\addplot+[only marks,mark=triangle*,color=green!45!black,error bars/.cd,y dir=both,y explicit] coordinates {(7.516544,90.586097) +- (0,0.518185)};
+\end{groupplot}
+\end{tikzpicture}
+\par\ref{accuracyLegend}
+% END EVIDENCE FIGURE accuracy_macs
+
+\caption{Software test accuracy against effective tensor MAC products for the
+three independent modes. Error bars are sample standard deviation over three
+seeds. The count excludes scalar RTS weighting and non-MAC work. These points
+are not an accuracy--energy Pareto result, and the independently trained modes
+do not isolate the causal effect of each mechanism.}
+\Description{Two panels show activity and speech accuracy versus tensor MAC
+products. Quality uses most products; Energy-Saver uses fewest. Speech accuracy
+falls for adaptive modes, while the activity means remain close.}
+\label{fig:accuracy-macs}
+\end{figure}
+
+The independent aligned PyTorch forward and separate integer implementation
+agree exactly at all recorded intermediate trace points, final logits, selected
+groups and summaries for the verified 18 independent and nine shared HAR
+settings. This is a stronger numerical check than agreement in aggregate
+accuracy alone. The initial alignment diagnosis used 32 validation examples
+per independent setting, or 576 comparisons. Before alignment, the legacy
+forward first exceeded one Q12 unit of real error at embedding for 567 examples
+and first RMSNorm for nine. Equal host input quantization did not remove all
+later discrepancies. The explicit aligned contract resolves that comparison;
+it does not retroactively make the original dynamic fake-quantized forward
+numerically identical.
+
+% BEGIN EVIDENCE TABLE legacy_stages.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Historical numerical-stage comparison on previously observed test sets, mean $\pm$ sample SD over three seeds. Mode PyTorch uses the legacy dynamic fake-quantized forward; integer uses its fixed deployment export. The FP32 control has a matched additional fine-tuning budget within each workload. These checkpoints precede alignment; speech values can differ from Table~\ref{tab:software-accuracy}.}
+\label{tab:legacy-stages}
+\centering
+\begin{tabular}{llcc}
+\toprule
+Workload & Mode & Legacy PyTorch & Integer export \\
+\midrule
+HAR & FP32 control & $93.881 \pm 0.829$ & -- \\
+HAR & Quality & $93.541 \pm 0.276$ & $93.474 \pm 0.255$ \\
+HAR & Balanced & $93.236 \pm 0.326$ & $93.055 \pm 0.553$ \\
+HAR & Energy-Saver & $93.541 \pm 0.174$ & $93.360 \pm 0.207$ \\
+Speech & FP32 control & $92.440 \pm 0.244$ & -- \\
+Speech & Quality & $92.340 \pm 0.144$ & $92.379 \pm 0.153$ \\
+Speech & Balanced & $90.986 \pm 0.343$ & $90.986 \pm 0.238$ \\
+Speech & Energy-Saver & $90.638 \pm 0.614$ & $90.616 \pm 0.575$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE legacy_stages.tex
+
+Table~\ref{tab:legacy-stages} retains the earlier numerical-stage comparison,
+including FP32 controls with the original additional fine-tuning budget. Similar
+accuracy does not establish equal predictions: the legacy and fixed integer
+forwards can disagree even when their aggregate accuracies are close. The
+aligned-family results use their validation-selected checkpoints and must not
+be substituted into the legacy comparison as if weights and arithmetic were
+unchanged. In particular, later speech checkpoint selection changes some values.
+
+\subsection{Shared HAR Family and Storage Tradeoff}
+% BEGIN EVIDENCE TABLE shared_accuracy.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Shared HAR family on the previously observed full test partition; mean $\pm$ sample SD over three seeds. Training budgets differ from the independent family.}
+\label{tab:shared}
+\centering
+\begin{tabular}{lc}
+\toprule
+Mode & Accuracy (\%) \\
+\midrule
+Quality & $93.360 \pm 0.604$ \\
+Balanced & $92.919 \pm 1.026$ \\
+Energy-Saver & $92.444 \pm 0.645$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE shared_accuracy.tex
+
+Table~\ref{tab:shared} reports the additional shared HAR family. Its Quality and
+Balanced test means are about 0.11 and 0.14 points below the independent family;
+Energy-Saver is about 0.92 points lower. Deduplicated constant containers average
+approximately 1,245,781 bytes for independent HAR modes and 997,056 for shared,
+a reduction of about 20\%. FP32 shadow parameter bytes fall from 6,474,396 to
+2,158,132 per seed. These are exported/container accounting results, not measured
+physical memory savings. Distinct W8/W4 encodings and mode constants remain,
+and training budgets and selection objectives differ as described in
+Section~\ref{sec:codesign}.
+
+\subsection{Historical Software Ablations}
+% BEGIN EVIDENCE TABLE legacy_ablations.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Historical HAR software ablations using batch-one legacy PyTorch inference on the previously observed test set. Paired accuracy change in percentage points, mean $\pm$ sample SD over three initialization seeds; positive favors destination. These are independently trained comparisons, not board measurements or a causal sharing/RTS isolation.}
+\label{tab:legacy-ablations}
+\centering
+\begin{tabular}{llc}
+\toprule
+From & To & Change (points) \\
+\midrule
+FP32 control & Quality & $-0.339 \pm 0.789$ \\
+Quality & Dense W4 & $+0.396 \pm 0.713$ \\
+Dense W4 & Drop six groups & $-0.724 \pm 0.838$ \\
+Drop six groups & Balanced & $+0.023 \pm 0.340$ \\
+Drop four groups & RTS four groups & $+0.023 \pm 0.813$ \\
+Drop five (20 tokens) & RTS four (20 tokens) & $+0.238 \pm 0.791$ \\
+RTS four groups & Energy-Saver & $+0.147 \pm 0.733$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE legacy_ablations.tex
+
+Table~\ref{tab:legacy-ablations} retains the earlier HAR batch-one legacy
+PyTorch study, separate from the final aligned-family table. The comparisons
+use paired initialization seeds but independently trained configurations.
+Adding RTS at equal retained-group count gives a mean change of only 0.023
+points in both listed controls. At equal total processed length of 20 tokens,
+the mean change is 0.238 points with sample SD 0.791. These results do not
+establish a reliable accuracy gain from summaries. They motivate retaining
+matched-token controls and overhead measurements, rather than assuming that
+aggregation necessarily helps. They also cannot replace the required hardware
+precision/drop/RTS/exit ablations.
+
+\subsection{Robustness and Negative Results}
+% BEGIN EVIDENCE TABLE robustness.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Exploratory robustness on fixed subsets: 120 HAR windows and 350 speech clips, shared across three seeds. Entries are mean accuracy (percent). Perturbation is removal of normalized gyro channels for HAR and 10 dB waveform noise for speech; these are not full-test accuracies.}
+\label{tab:robustness}
+\centering
+\begin{tabular}{llrr}
+\toprule
+Workload & Mode & Clean & Perturbed \\
+\midrule
+HAR & Quality & 92.50 & 84.44 \\
+HAR & Energy-Saver & 91.39 & 79.44 \\
+Speech & Quality & 91.05 & 67.24 \\
+Speech & Energy-Saver & 89.52 & 61.90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE robustness.tex
+
+The predefined exploratory study uses 120 HAR windows (20 per class) and 350
+speech clips (10 per word), shared across families, modes and seeds. HAR
+perturbations include training-standardized Gaussian noise and zeroed normalized
+gyro channels. Speech perturbations add waveform noise at 20 or 10 dB SNR or
+apply amplitude gain 0.5 before the unchanged frontend. Aligned and integer
+implementations remain numerically equal under the verified perturbations.
+
+Table~\ref{tab:robustness} shows that numerical agreement is not robustness:
+missing gyro channels and 10 dB speech noise cause substantial accuracy losses.
+Clean subset accuracy differs from full-test accuracy because the subset is
+small and class balanced. No noise-aware retraining or recovery policy is
+introduced in this evaluation.
+
+\subsection{RTL Verification Across Revisions}
+% BEGIN EVIDENCE TABLE rtl_coverage.tex
+% Generated from archived RTL reports by scripts/refresh_evidence.py.
+\begin{table}
+\caption{Historical RTL checkpoint (implementation\_v2): selected complete-inference simulations. All listed integer logits match. These counts do not establish full-dataset or board equivalence.}
+\label{tab:rtl-coverage}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Boundary & Inferences & Checked logits \\
+\midrule
+Core with simulated services & 10 & 176 \\
+Loaded AXI peripheral & 4 & 53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE rtl_coverage.tex
+
+Table~\ref{tab:rtl-coverage} records the original broad RTL checkpoint:
+ten core inferences verify 176 logits, and four loaded-platform inferences
+verify another 53. A later December 3 checkpoint separately checks three core
+inferences (47 logits) and five loaded-platform inferences (59 logits).
+The latter exercises all three banks/modes, repeat inference and speech
+checkerboard input. These checkpoints overlap in examples and must not be
+summed into a count of unique dataset inputs or attributed to the latest RTL.
+% BEGIN EVIDENCE TABLE loaded_cycles.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{December 3 loaded-platform simulations. Cycles span accepted kernel start through final output acceptance, excluding image/input loading. Speech stress uses checkerboard input; HAR uses saved inputs. A one-cycle repeat difference is retained.}
+\label{tab:loaded-cycles}
+\centering
+\begin{tabular}{lcrc}
+\toprule
+Case & Bank & Kernel cycles & Logits each \\
+\midrule
+HAR Quality & 0 & 22,441,272 & 6 \\
+HAR Balanced & 1 & 21,007,779 & 6 \\
+HAR Energy-Saver & 2 & 9,630,219, 9,630,218 & 6 \\
+Speech stress & 1 & 9,838,180 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE loaded_cycles.tex
+
+
+The latest combined timing-fix RTL passes structural checks for 51 entities
+and five packages, all 14 functional suites, one full HAR Quality core case,
+and a loaded HAR Energy-Saver case. Quality produces six exact logits,
+17,974,016 tensor products and zero saturations in 13,439,392 core cycles.
+This is about 7.2\% more cycles than the December 3 Quality core run; pipelining
+improves combinational paths at a scheduling cost. Hosted RTL checks passed at
+the same RTL revision associated with the latest archived synthesis. The full
+December 3 loaded-cycle matrix has not been remeasured on that source, so
+Table~\ref{tab:loaded-cycles} remains explicitly historical.
+
+\subsection{Integrated Synthesis Progress}
+\begin{figure}
+\centering
+% BEGIN EVIDENCE FIGURE synthesis_progress
+\begin{tikzpicture}
+\begin{groupplot}[paperaxis,group style={group size=2 by 1,horizontal sep=12mm},
+xtick={0,1,2},xticklabels={\texttt{a0583f0},\texttt{f50fc47},\texttt{bda8b00}},tick label style={font=\scriptsize},
+xmin=-0.6,xmax=2.6,xlabel={RTL revision},ymajorgrids=true]
+\nextgroupplot[title={(a) Synthesis resources},ylabel={Total LUT use (\%)},ymin=0,ymax=125]
+\addplot[ybar,bar width=12pt,fill=blue!45,draw=blue!65!black] coordinates {(0,111.46) (1,66.49) (2,56.06)};
+\addplot[dashed,black,sharp plot] coordinates {(-0.6,100) (2.6,100)};
+\nextgroupplot[title={(b) Requested 5 ns},ylabel={Worst setup slack (ns)},ymin=-5.5,ymax=0.5]
+\addplot[ybar,bar width=12pt,fill=green!40!black,draw=green!35!black] coordinates {(0,-4.561) (1,-4.447) (2,-3.268)};
+\addplot[black,sharp plot] coordinates {(-0.6,0) (2.6,0)};
+\end{groupplot}
+\end{tikzpicture}
+% END EVIDENCE FIGURE synthesis_progress
+
+\caption{Three integrated synthesis checkpoints. Total LUT use includes LUTRAM;
+the dashed 100\% line is capacity. Setup slack remains negative against the
+requested 5 ns clock. These multi-change iterations are not mechanism ablations
+or routed performance measurements.}
+\Description{Two panels show total LUT utilization falling from an over-capacity
+first run to below capacity in the next two, and worst setup slack improving
+while remaining negative.}
+\label{fig:synthesis-progress}
+\end{figure}
+Figure~\ref{fig:synthesis-progress} and Tables~\ref{tab:resources}
+and~\ref{tab:synthesis-progress} show that the initial host-memory and logic-fit
+problems have been narrowed to a fitting synthesis candidate with unresolved
+setup paths. UltraRAM utilization remains high. Synthesis is an important
+feasibility step, but neither an achieved Fmax nor a complete implemented
+system. Physical optimization, routing, final system clocks and board execution
+can change the outcome.
+
+\subsection{Required Board Experiments}
+No current table reports measured FPGA latency, watts or joules. The final
+experiment must compare three runtime modes, a separately synthesized dense
+static W8A8 baseline, static W4A8, W4A8 plus dropping, dropping plus RTS, and RTS
+plus early exit. The dense runtime Quality path includes adaptive infrastructure
+and is not interchangeable with a static build. The same-board Cortex-A53 INT8
+baseline is also required.
+
+For each configuration, use batch one, declared clocks and a fixed input order;
+record warm-up count and separate accelerator-only, transfer/preprocessing and
+end-to-end timing. Measure median and p95 latency and acquire timestamped
+whole-board power covering complete inference windows. Instrument identity,
+resolution, sampling rate and calibration belong with the raw traces. At least
+five independent windows are needed for repeat-window uncertainty. Primary
+energy per inference is integrated whole-board energy divided by the number
+of completed inferences; idle-subtracted values are secondary and separately
+labeled. Full-test board logits and class predictions must be checked before
+claiming task accuracy or energy benefits.
+
+\writingtask{measurement and paper leads}{Complete routed resource/timing and
+full-test board results; populate the controlled hardware ablations, CPU
+baseline, accuracy--energy Pareto and uncertainty analysis. Complete the current
+nearest-work/patent review and fair quantitative comparison. These measurements
+cannot be inferred from the software accuracies or synthesis counts above.}
+
+% =====================================================================
+% Limitations
+% =====================================================================
+\section{Limitations and Discussion}
+\label{sec:limitations}
+The strongest current claims are exact software numerical alignment at the
+recorded trace points, selected functional RTL correctness, and device-specific
+synthesis resource estimates. Setup timing still fails at the requested 5 ns,
+and neither complete routed implementation nor board correctness is established.
+The energy-oriented mode names and lower operation counts are not measurements
+of energy savings. The initial analytical schedule remains far outside the
+required prediction tolerance.
+
+The models use short fixed sequences, one device target, and on-chip resident
+weights. A headline claim of reduced external DDR weight traffic is therefore
+not supported. Longer analytical sequence sweeps do not establish implemented
+shape support or generality to large language/vision models. No trained energy
+controller, head gating, INT2/W4A4 mode, structured 2:4 sparsity, or DSP subword
+packing is part of this Lite implementation.
+
+Three seeds provide limited information about training variability. Independent
+and shared families have unequal aggregate fine-tuning budgets, and the earlier
+legacy ablations do not fully isolate training effects. Test sets and robustness
+subsets have already been observed; repeated use does not recreate a pristine
+holdout. A final significance analysis must respect paired examples and seed/
+measurement-window dependence. Missing sensors and strong speech noise remain
+observed failure conditions despite exact arithmetic agreement.
+
+Existing pruning/fusion and adaptive FPGA work limits standalone novelty claims
+for summaries or a mode register. The useful research question is whether the
+specific fixed-group integer implementation provides an attributable benefit
+after selection, summaries, buffering, resident memory and control costs are
+measured against appropriate baselines. A result showing little or no benefit
+must remain in the paper. Vendor RAM behavior, physical constraints, tool-version
+portability and PS/DMA host integration also require evidence beyond behavioral
+simulation and OOC synthesis.
+
+% =====================================================================
+% Conclusion
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+\projectname{} provides a concrete fixed-point and VHDL implementation for
+studying restricted precision, token retention, summaries and depth in compact
+edge Transformers. The frozen software release reports three-seed accuracy
+for both activity and speech tasks and exact alignment with an independent
+integer reference. Selected core and loaded-platform simulations verify logits
+and protocol behavior at documented revisions. Timing-driven storage and
+pipeline changes produce an integrated synthesis candidate within K26 resource
+counts, while setup violations and additional cycles expose remaining costs.
+
+The current evidence supports a numerical and implementation feasibility study,
+not a completed energy-efficiency claim. A PS/DMA board-build flow is present
+but still requires validation. The decisive next result is a timed,
+physically integrated board system with full-test correctness and controlled
+latency/energy comparisons. Until those measurements exist, reported accuracy,
+cycle counts and synthesis estimates retain their distinct boundaries.
+
+\section*{Ethics and Privacy Statement}
+This study reuses public activity and speech datasets and does not report new
+participant recruitment. Sensor and voice inference can expose personal
+behavior; the observed missing-sensor and speech-noise failures limit the
+reliability that can be inferred from clean benchmark accuracy. Dataset terms,
+consent context and deployment-specific privacy and fairness requirements must
+be reviewed before transferring these research models to a deployed system.
+
+% Add verified funding and acknowledgments in the acks environment only after
+% the authors approve them. No sample acknowledgments are retained.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{\jobname-references}
+\end{document}
