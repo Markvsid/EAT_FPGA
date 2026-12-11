@@ -4,7 +4,7 @@ Authority: the controlling Word plan, especially Sections 7.1–7.5, 8, 14.2 and
 14.7–14.8. Integration ABI2 was approved by the user on 2026-10-26. Approval does
 not establish remaining G1/G2 research, board or physical implementation evidence.
 
-The design has 48 functional entities and five packages. Six original skeleton
+The design has 51 functional entities and five packages. Six original skeleton
 boundaries were consolidated into their consumers; see [the mapping](docs/CONSOLIDATED_MODULES.md).
 All logical operations remain implemented. [Verification](docs/VERIFICATION.md)
 distinguishes unit, complete model, platform and physical hardware evidence.
@@ -70,6 +70,8 @@ functional architecture and named regression suites.
 | memory | [eat_parameter_store](memory/eat_parameter_store.vhd) | — |
 | memory | [eat_profile_checker](memory/eat_profile_checker.vhd) | — |
 | memory | [eat_constant_loader](memory/eat_constant_loader.vhd) | eat_profile_checker |
+| memory | [eat_attention_result_bank](memory/eat_attention_result_bank.vhd) | — |
+| memory | [eat_encoder_lane_bank](memory/eat_encoder_lane_bank.vhd) | — |
 | tensor | [eat_activation_quantizer](tensor/eat_activation_quantizer.vhd) | — |
 | tensor | [eat_weight_unpack](tensor/eat_weight_unpack.vhd) | — |
 | tensor | [eat_mac_lane](tensor/eat_mac_lane.vhd) | — |
@@ -95,7 +97,7 @@ functional architecture and named regression suites.
 | host | [eat_dma_descriptor_engine](host/eat_dma_descriptor_engine.vhd) | — |
 | host | [eat_axi_stream_input](host/eat_axi_stream_input.vhd) | — |
 | host | [eat_axi_stream_output](host/eat_axi_stream_output.vhd) | — |
-| top | [eat_encoder_core](top/eat_encoder_core.vhd) | eat_encoder_sequencer, eat_group_scorer, eat_group_selector, eat_mean_pool, eat_position_add, eat_profile_checker, eat_pwl_silu, eat_residual_add, eat_rmsnorm, eat_streaming_attention_engine, eat_tensor_engine, eat_token_compactor |
+| top | [eat_encoder_core](top/eat_encoder_core.vhd) | eat_attention_result_bank, eat_encoder_lane_bank, eat_encoder_sequencer, eat_group_scorer, eat_group_selector, eat_mean_pool, eat_position_add, eat_profile_checker, eat_pwl_silu, eat_residual_add, eat_rmsnorm, eat_streaming_attention_engine, eat_tensor_engine, eat_token_compactor |
 | top | [eat_fpga_top](top/eat_fpga_top.vhd) | eat_axi_ctrl_regs, eat_axi_stream_input, eat_axi_stream_output, eat_constant_loader, eat_dma_descriptor_engine, eat_encoder_core, eat_input_buffer, eat_memory_arbiter, eat_mode_controller, eat_model_memory, eat_parameter_store, eat_performance_counters |
 | platform | [eat_platform_wrapper](platform/eat_platform_wrapper.vhd) | eat_fpga_top, eat_reset_sync |
 
