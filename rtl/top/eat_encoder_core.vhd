@@ -83,6 +83,10 @@ architecture rtl of eat_encoder_core is
   signal layer : layer_index_t;
   signal tokens : token_count_t;
   signal matrix_cmd : matrix_cmd_t;
+  -- rows*reduction of the current matrix command, registered for the tensor
+  -- read check. The tensor engine's first read is at least three cycles after
+  -- it accepts the command, so the one-cycle lag is never observed.
+  signal tensor_read_limit : natural range 0 to C_MAX_TOKENS*C_MAX_REDUCTION := 0;
   signal vector_cmd : vector_cmd_t;
   signal attention_cmd : attention_cmd_t;
   signal gate_cmd : gate_cmd_t;
@@ -531,7 +535,11 @@ begin
     end if;
   end process;
   t_qr<=(not t_rv or t_rr) and flag(phase=RUN) and flag(matrix_stage(stage)) and not rst_i;
-  t_read_legal<=flag(t_q.write_enable/='1' and to_integer(t_q.address)<matrix_cmd.rows*matrix_cmd.reduction);
+  t_read_legal<=flag(t_q.write_enable/='1' and to_integer(t_q.address)<tensor_read_limit);
+  process(clk_i)
+  begin
+    if rising_edge(clk_i) then tensor_read_limit<=matrix_cmd.rows*matrix_cmd.reduction;end if;
+  end process;
   att_write_enable<=a_mv and flag(phase=RUN and stage=ST_ATTENTION);
   att_read_enable<=t_qv and t_qr and t_read_legal and flag(stage=ST_PROJECTION);
   att_read_address<=to_integer(t_q.address) when att_read_enable='1' else 0;
