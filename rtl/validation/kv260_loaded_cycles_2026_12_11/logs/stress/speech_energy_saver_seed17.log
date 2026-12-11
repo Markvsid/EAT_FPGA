@@ -1,0 +1,35 @@
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:1793:7:@0ms:(assertion warning): NUMERIC_STD."=": metavalue detected, returning FALSE
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:2042:7:@0ms:(assertion warning): NUMERIC_STD."/=": metavalue detected, returning TRUE
+../../src/ieee2008/numeric_std-body.vhdl:1890:7:@0ms:(assertion warning): NUMERIC_STD."=": metavalue detected, returning FALSE
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+rtl\tb\tb_platform_system.vhd:29:32:@5ns:(report note): PLATFORM_PROGRESS cycle=0
+rtl\tb\tb_platform_system.vhd:98:22:@13546ns:(report note): TOP_LOADED const_profile words=164
+rtl\tb\tb_platform_system.vhd:98:22:@26156ns:(report note): TOP_LOADED const_profile words=164
+rtl\tb\tb_platform_system.vhd:98:22:@1238516ns:(report note): TOP_LOADED const_weight words=17312
+rtl\tb\tb_platform_system.vhd:98:22:@1375956ns:(report note): TOP_LOADED const_bias words=1956
+rtl\tb\tb_platform_system.vhd:98:22:@1513396ns:(report note): TOP_LOADED const_multiplier words=1956
+rtl\tb\tb_platform_system.vhd:98:22:@1558716ns:(report note): TOP_LOADED const_gamma words=640
+rtl\tb\tb_platform_system.vhd:98:22:@1845956ns:(report note): TOP_LOADED const_position words=4096
+rtl\tb\tb_platform_system.vhd:98:22:@1848366ns:(report note): TOP_LOADED const_shift words=27
+rtl\tb\tb_platform_system.vhd:98:22:@2135676ns:(report note): TOP_LOADED const_exp words=4097
+rtl\tb\tb_platform_system.vhd:98:22:@2207876ns:(report note): TOP_LOADED const_rsqrt words=1024
+rtl\tb\tb_platform_system.vhd:98:22:@2209026ns:(report note): TOP_LOADED const_pwl words=9
+rtl\tb\tb_platform_system.vhd:122:4:@2223526ns:(report note): TOP_INFERENCE_START run=0
+rtl\tb\tb_platform_system.vhd:29:32:@50000005ns:(report note): PLATFORM_PROGRESS cycle=5000000
+rtl\tb\tb_platform_system.vhd:29:32:@100000005ns:(report note): PLATFORM_PROGRESS cycle=10000000
+rtl\tb\tb_platform_system.vhd:128:5:@126816486ns:(report note): TOP_COUNTER event=3 count=10525328
+rtl\tb\tb_platform_system.vhd:128:5:@126816516ns:(report note): TOP_COUNTER event=4 count=6709156
+rtl\tb\tb_platform_system.vhd:128:5:@126816546ns:(report note): TOP_COUNTER event=5 count=1723460
+rtl\tb\tb_platform_system.vhd:132:4:@126816666ns:(report note): TOP_INFERENCE_PASS run=0 cycles=12459267
+rtl\tb\tb_platform_system.vhd:136:3:@126817036ns:(report note): PLATFORM_SYSTEM_PASS inferences=1 logits_per_inference=35
+simulation stopped @126817036ns

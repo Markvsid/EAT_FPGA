@@ -1,0 +1,38 @@
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:1793:7:@0ms:(assertion warning): NUMERIC_STD."=": metavalue detected, returning FALSE
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:2042:7:@0ms:(assertion warning): NUMERIC_STD."/=": metavalue detected, returning TRUE
+../../src/ieee2008/numeric_std-body.vhdl:1890:7:@0ms:(assertion warning): NUMERIC_STD."=": metavalue detected, returning FALSE
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+../../src/ieee2008/numeric_std-body.vhdl:3053:7:@0ms:(assertion warning): NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+rtl\tb\tb_platform_system.vhd:29:32:@5ns:(report note): PLATFORM_PROGRESS cycle=0
+rtl\tb\tb_platform_system.vhd:98:22:@13546ns:(report note): TOP_LOADED const_profile words=164
+rtl\tb\tb_platform_system.vhd:98:22:@26156ns:(report note): TOP_LOADED const_profile words=164
+rtl\tb\tb_platform_system.vhd:98:22:@4667956ns:(report note): TOP_LOADED const_weight words=66304
+rtl\tb\tb_platform_system.vhd:98:22:@4929156ns:(report note): TOP_LOADED const_bias words=3724
+rtl\tb\tb_platform_system.vhd:98:22:@5190356ns:(report note): TOP_LOADED const_multiplier words=3724
+rtl\tb\tb_platform_system.vhd:98:22:@5271516ns:(report note): TOP_LOADED const_gamma words=1152
+rtl\tb\tb_platform_system.vhd:98:22:@5558756ns:(report note): TOP_LOADED const_position words=4096
+rtl\tb\tb_platform_system.vhd:98:22:@5561586ns:(report note): TOP_LOADED const_shift words=33
+rtl\tb\tb_platform_system.vhd:98:22:@5848896ns:(report note): TOP_LOADED const_exp words=4097
+rtl\tb\tb_platform_system.vhd:98:22:@5921096ns:(report note): TOP_LOADED const_rsqrt words=1024
+rtl\tb\tb_platform_system.vhd:98:22:@5922246ns:(report note): TOP_LOADED const_pwl words=9
+rtl\tb\tb_platform_system.vhd:122:4:@5929706ns:(report note): TOP_INFERENCE_START run=0
+rtl\tb\tb_platform_system.vhd:29:32:@50000005ns:(report note): PLATFORM_PROGRESS cycle=5000000
+rtl\tb\tb_platform_system.vhd:29:32:@100000005ns:(report note): PLATFORM_PROGRESS cycle=10000000
+rtl\tb\tb_platform_system.vhd:29:32:@150000005ns:(report note): PLATFORM_PROGRESS cycle=15000000
+rtl\tb\tb_platform_system.vhd:29:32:@200000005ns:(report note): PLATFORM_PROGRESS cycle=20000000
+rtl\tb\tb_platform_system.vhd:29:32:@250000005ns:(report note): PLATFORM_PROGRESS cycle=25000000
+rtl\tb\tb_platform_system.vhd:128:5:@288966806ns:(report note): TOP_COUNTER event=3 count=23554782
+rtl\tb\tb_platform_system.vhd:128:5:@288966836ns:(report note): TOP_COUNTER event=4 count=14873046
+rtl\tb\tb_platform_system.vhd:128:5:@288966866ns:(report note): TOP_COUNTER event=5 count=4425338
+rtl\tb\tb_platform_system.vhd:132:4:@288966986ns:(report note): TOP_INFERENCE_PASS run=0 cycles=28303681
+rtl\tb\tb_platform_system.vhd:136:3:@288967356ns:(report note): PLATFORM_SYSTEM_PASS inferences=1 logits_per_inference=6
+simulation stopped @288967356ns
