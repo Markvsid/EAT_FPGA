@@ -83,12 +83,21 @@ architecture rtl of eat_encoder_core is
   signal layer : layer_index_t;
   signal tokens : token_count_t;
   signal matrix_cmd : matrix_cmd_t;
+  -- rows*reduction of the current matrix command, registered for the tensor
+  -- read check. The tensor engine's first read is at least three cycles after
+  -- it accepts the command, so the one-cycle lag is never observed.
+  signal tensor_read_limit : natural range 0 to C_MAX_TOKENS*C_MAX_REDUCTION := 0;
   signal vector_cmd : vector_cmd_t;
   signal attention_cmd : attention_cmd_t;
   signal gate_cmd : gate_cmd_t;
   signal feed_a,feed_b,feed_scores : std_logic := '0';
   signal reader_a_valid,reader_b_valid:std_logic:='0';
-  signal qkv_read_pending:std_logic:='0';
+  -- QKV reads: the RAM word is registered first (qkv_read_pending), then
+  -- rounded and shifted (qkv_read_staged), then saturated into the response
+  -- (qkv_read_shifted_valid).
+  signal qkv_read_pending,qkv_read_staged,qkv_read_shifted_valid:std_logic:='0';
+  signal qkv_read_word:state_t;
+  signal qkv_read_shifted:wide_t;
   signal qkv_read_data:state_t;signal qkv_read_shift:shift_t;signal qkv_read_tag:unsigned(15 downto 0);
   signal read_a_token,read_b_token,score_token : natural range 0 to C_MAX_TOKENS-1 := 0;
   signal read_a_feature,read_b_feature : natural range 0 to C_MAX_MATRIX_COLS-1 := 0;
@@ -526,7 +535,11 @@ begin
     end if;
   end process;
   t_qr<=(not t_rv or t_rr) and flag(phase=RUN) and flag(matrix_stage(stage)) and not rst_i;
-  t_read_legal<=flag(t_q.write_enable/='1' and to_integer(t_q.address)<matrix_cmd.rows*matrix_cmd.reduction);
+  t_read_legal<=flag(t_q.write_enable/='1' and to_integer(t_q.address)<tensor_read_limit);
+  process(clk_i)
+  begin
+    if rising_edge(clk_i) then tensor_read_limit<=matrix_cmd.rows*matrix_cmd.reduction;end if;
+  end process;
   att_write_enable<=a_mv and flag(phase=RUN and stage=ST_ATTENTION);
   att_read_enable<=t_qv and t_qr and t_read_legal and flag(stage=ST_PROJECTION);
   att_read_address<=to_integer(t_q.address) when att_read_enable='1' else 0;
@@ -649,7 +662,7 @@ begin
     when raw_response_selected='1' else
     (std_logic_vector(resize(activation_scalars(tensor_selected),64)),t_rsp_control.tag,t_rsp_control.error)
     when tensor_bank_selected='1' else t_rsp_control;
-  a_qr<=not qkv_read_pending and (not a_rv or a_rr) and flag(phase=RUN and stage=ST_ATTENTION) and not rst_i;
+  a_qr<=not qkv_read_pending and not qkv_read_staged and not qkv_read_shifted_valid and (not a_rv or a_rr) and flag(phase=RUN and stage=ST_ATTENTION) and not rst_i;
   s_qr<=(not s_rv or s_rr) and flag(phase=RUN and stage=ST_GATE) and not rst_i;
   c_qr<=(not c_rv or c_rr) and flag(phase=RUN and stage=ST_GATE) and not rst_i;
   process(clk_i)
@@ -658,7 +671,7 @@ begin
   begin
     if rising_edge(clk_i) then
       qkv_sat<=(others=>'0');
-      if unit_rst='1' then t_rv<='0';a_rv<='0';s_rv<='0';c_rv<='0';qkv_read_pending<='0';
+      if unit_rst='1' then t_rv<='0';a_rv<='0';s_rv<='0';c_rv<='0';qkv_read_pending<='0';qkv_read_staged<='0';qkv_read_shifted_valid<='0';
       else
         if t_rv='1' and t_rr='1' then t_rv<='0';end if;
         if a_rv='1' and a_rr='1' then a_rv<='0';end if;
@@ -675,10 +688,15 @@ begin
             t_rsp_control.data<=std_logic_vector(resize(pool_mem(bank,word_address),64));
           end if;
         end if;
+        if qkv_read_shifted_valid='1' then
+          a_rsp<=(std_logic_vector(resize(sat(qkv_read_shifted,C_ACT_BITS),64)),qkv_read_tag,'0');a_rv<='1';qkv_read_shifted_valid<='0';
+          if not fits(qkv_read_shifted,C_ACT_BITS) then qkv_sat<=to_unsigned(1,16);end if;
+        end if;
+        if qkv_read_staged='1' then
+          qkv_read_shifted<=rshift_even(resize(qkv_read_word,64),to_integer(qkv_read_shift));qkv_read_shifted_valid<='1';qkv_read_staged<='0';
+        end if;
         if qkv_read_pending='1' then
-          value:=rshift_even(resize(qkv_read_data,64),to_integer(qkv_read_shift));
-          a_rsp<=(std_logic_vector(resize(sat(value,C_ACT_BITS),64)),qkv_read_tag,'0');a_rv<='1';qkv_read_pending<='0';
-          if not fits(value,C_ACT_BITS) then qkv_sat<=to_unsigned(1,16);end if;
+          qkv_read_word<=qkv_read_data;qkv_read_staged<='1';qkv_read_pending<='0';
         end if;
         if a_qv='1' and a_qr='1' then
           if qkv_read_legal='0' then a_rsp<=((others=>'0'),a_q.tag,'1');a_rv<='1';

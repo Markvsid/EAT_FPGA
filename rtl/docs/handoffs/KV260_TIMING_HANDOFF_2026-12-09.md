@@ -53,33 +53,44 @@ history at `67c4408`.
 | −0.811 ns | 22 | encoder attention response ← `qkv_storage` |
 | −0.155 ns and smaller | 360 | storage banks ← sequencer |
 
-## Update, 11 December
+## Update, 11 December: synthesis timing met at 5 ns
 
-- **Model-memory counts fix: tested and on `ian/model-memory-count-staging`.**
-  Count writes now take effect over three cycles after acceptance (see
-  [kv260_model_memory_counts_2026_12_11](../../validation/kv260_model_memory_counts_2026_12_11/README.md)).
-  In the standalone 5 ns synthesis of `eat_model_memory`, WNS goes from
-  −1.059 ns (766 failing) to **+0.177 ns (0 failing)**. `check_vhdl`, all 14
-  fast suites, `test_core har_quality_seed17` (13,439,392 cycles, unchanged)
-  and `test_system har_energy_saver_seed17` bank 2 all pass. It has not been
-  through a wrapper synthesis yet.
-- **Loaded-platform kernel cycles re-measured** on the three-fix RTL
-  ([kv260_loaded_cycles_2026_12_11](../../validation/kv260_loaded_cycles_2026_12_11/README.md)).
-  All logits are exact, but every case is 26–27% higher than on 3 December:
-  for example, Quality is 28,303,681 cycles (it was 22,441,272). The core count
-  rose only 7.2%, so look at model-memory read latency first. That cause has
-  not been confirmed.
+**The integrated wrapper now meets the requested 5 ns in synthesis:** WNS
++0.016 ns, TNS 0, no failing endpoints, WHS +0.025 ns
+([kv260_wrapper_synthesis_2026_12_11_timing_met](../../validation/kv260_wrapper_synthesis_2026_12_11_timing_met/README.md)).
+It is a synthesis estimate with a thin margin, not routed timing.
+
+| Revision | Change | WNS (ns) | TNS (ns) | Failing |
+| --- | --- | ---: | ---: | ---: |
+| `bda8b00` | 9 December baseline | −3.268 | −818.6 | 1,220 |
+| `cccb872` | Staged model-memory count writes (PR #7) | −2.842 | −338.4 | 205 |
+| `3a1556d` | Tensor command checks from the registered command; activation shift stage | −0.778 | −98.9 | 367 |
+| `5080881` | Activation saturation stage; QKV read word and shift stages | −0.413 | −14.3 | 168 |
+| `b5c6743` | Registered tensor read limit | **+0.016** | **0** | **0** |
+
+The last four rows are PR #8, which is stacked on #7.
+
+- Functional checks at `b5c6743`: `check_vhdl`, all 14 fast suites, `test_core
+  har_quality_seed17` (13,537,710 cycles), speech checkerboard stress
+  (12,499,215, 320 saturations) and `har_energy_saver_seed17` bank 2
+  (12,238,536). All logits are exact. Today's changes cost +0.73% core cycles
+  and +0.33% loaded cycles, all from the two QKV read stages.
+- **Loaded-platform kernel cycles were re-measured on the 9 December RTL** (PR #6,
+  [kv260_loaded_cycles_2026_12_11](../../validation/kv260_loaded_cycles_2026_12_11/README.md)).
+  Every case is 26–27% higher than on 3 December, while the core count rose
+  only 7.2%. Model-memory read latency is the likely cause, but it is unconfirmed.
 - **The board build routed at 100 MHz** (Mason, `395aaba` on
   `windows/kv260-build-evidence`). Setup is +0.317 ns and hold is +0.010 ns,
-  from `ed09653` plus a carrier board-file lookup patch. 5 ns is still the
-  OOC target.
+  on older RTL (`ed09653`).
 
 ## Next steps
 
-1. Re-run the wrapper synthesis with the model-memory fix. It needs about
-   15 GiB free, so don't run simulations at the same time.
-2. Sequencer → tensor engine (−3.268 ns), then `attention_results` → tensor
-   engine (−1.770 ns).
+1. Route the full PS/DMA board design with the new RTL. Start at the 100 MHz
+   default, then try a faster PL clock. Synthesis WNS at 5 ns is only
+   +0.016 ns, so expect routing to need margin.
+2. The near-critical paths are tensor `command` → activation-bank enables
+   (+0.016 ns), `model_ram` → arbiter (+0.151 ns) and attention → `qkv_storage`
+   (+0.194 ns).
 3. Find where the extra loaded-platform cycles come from: bisect between
    `kv260_followup_2026_12_03` and `a5ae73c`, or count model-memory request
    latency directly.
