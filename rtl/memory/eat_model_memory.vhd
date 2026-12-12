@@ -77,6 +77,9 @@ architecture rtl of eat_model_memory is
  signal p_clear,u_clear:boolean:=false;
  signal p_bank,u_bank:natural range 0 to G_BANKS-1:=0;
  signal p_index,u_index:natural range 0 to 8:=0;
+ -- The pending count's region capacity, looked up at acceptance from a
+ -- variable index (GHDL synthesis rejects the lookup from the p_index register).
+ signal p_limit:natural range 0 to C_IMAGE_BANK_WORDS:=0;
  signal p_data:std_logic_vector(63 downto 0):=(others=>'0');
  signal u_delta:integer range -C_IMAGE_BANK_WORDS to C_IMAGE_BANK_WORDS:=0;
  -- Per-region physical base and usable length (the count, clipped to the
@@ -183,7 +186,7 @@ begin
         -- Count write or clear: resolved next cycle, so hold it back from
         -- the access stage and pause acceptance until the tables settle.
         a_valid<='0';p_valid<='1';p_clear<=relative=0;p_bank<=bank;p_data<=r_req.write_data;
-        if relative>=16 then p_index<=relative-16;else p_index<=0;end if;
+        if relative>=16 then p_index<=relative-16;p_limit<=region_words(constant_kind_t'val(relative-16));else p_index<=0;p_limit<=0;end if;
         counts_settled<='0';hold<=3;
        end if;
       elsif r_req.write_strobe/=x"ff" and kind/=CONST_WEIGHT then bad:=true;
@@ -201,7 +204,7 @@ begin
      p_valid<='0';a_valid<='1';u_bank<=p_bank;u_index<=p_index;u_clear<=p_clear;
      if p_clear then
       counts(p_bank)<=(others=>0);totals(p_bank)<=C_IMAGE_PROFILE_WORDS;a_error<=false;u_valid<='1';u_delta<=0;
-     elsif unsigned(p_data)>region_words(constant_kind_t'val(p_index)) then a_error<=true;
+     elsif unsigned(p_data)>p_limit then a_error<=true;
      else
       new_length:=to_integer(unsigned(p_data));total:=totals(p_bank)-counts(p_bank)(p_index)+new_length;
       if total>G_WORDS_PER_BANK then a_error<=true;
