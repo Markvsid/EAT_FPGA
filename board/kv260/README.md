@@ -1,9 +1,5 @@
 # KV260 board build
 
-For an SD card using the archived routed 100 MHz build, see
-[the SD-card and first-test instructions](sdcard/README.md). The payload builder
-packages the matching bitstream/HWH, six frozen models and a board smoke test.
-
 This folder turns `eat_platform_wrapper` into something the KV260 can load.
 Nothing in the repository was flashable before: `rtl/` is VHDL source, and
 `rtl/pkg/eat_image_pkg.vhd` is a package compiled *into* the design (it defines

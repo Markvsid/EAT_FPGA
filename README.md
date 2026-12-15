@@ -25,6 +25,11 @@ explicit writing tasks; this is not a submission-ready paper.
 
 ## Start here for the project handoff
 
+For the prepared SD card, boot setup and the first on-board test, use the
+[KV260 SD-card instructions](board/kv260/sdcard/README.md). The package includes
+the archived routed 100 MHz bitstream, matching hardware handoff and six frozen
+model/test cases; newer synthesis-only RTL requires a separate board rebuild.
+
 For the next Windows/Vivado session, start with the
 [December 3 Windows next-steps handoff](rtl/docs/handoffs/KV260_WINDOWS_NEXT_STEPS_2026-12-03.md).
 It gives the verified branch, PowerShell commands, physical-design priorities,
