@@ -1,0 +1,72 @@
+{
+  "pl_clock_hz": 99999999,
+  "dataset_archive_sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+  "results": [
+    {
+      "case": "speech_quality_seed17",
+      "frames": 11005,
+      "logit_comparisons": 385175,
+      "mismatching_logits": 3250,
+      "board_correct": 10170,
+      "board_accuracy": 0.9241253975465697,
+      "reference_correct": 10170,
+      "active_mac_products_min": 18157952,
+      "active_mac_products_max": 18157952,
+      "retained_and_summary_tokens": [
+        32,
+        0
+      ],
+      "kernel_median_ms": 286.5985628659856,
+      "kernel_p95_ms": 286.6163628661636,
+      "host_input_to_logits_median_ms": 287.17287300014505,
+      "host_input_to_logits_p95_ms": 287.37339500003145,
+      "board_log_sha256": "544dcd3a34745b267495a286f97f3e1c2f6e93089a5fa85fb0d82003c4ce5c3f",
+      "input_sha256": "734b7846ad83965bde313a09c2074c065c0a05041c7030c85ae64d60e9bd6d96",
+      "reference_logit_sha256": "1ef45bc55d0b0e6044ac9d936f8b001e30e78853dd1e958e826204029988b4cc"
+    },
+    {
+      "case": "speech_balanced_seed17",
+      "frames": 11005,
+      "logit_comparisons": 385175,
+      "mismatching_logits": 3210,
+      "board_correct": 10030,
+      "board_accuracy": 0.9114039073148569,
+      "reference_correct": 10029,
+      "active_mac_products_min": 15535488,
+      "active_mac_products_max": 15535488,
+      "retained_and_summary_tokens": [
+        24,
+        2
+      ],
+      "kernel_median_ms": 269.8537926985379,
+      "kernel_p95_ms": 269.86891269868914,
+      "host_input_to_logits_median_ms": 270.98966100015787,
+      "host_input_to_logits_p95_ms": 271.1210109998774,
+      "board_log_sha256": "6592a0116d2801ed0ba6f3902465d3fd50cfb5ff36b18661e5b3465a77529136",
+      "input_sha256": "734b7846ad83965bde313a09c2074c065c0a05041c7030c85ae64d60e9bd6d96",
+      "reference_logit_sha256": "f9d0d5cc22ffc1f12d181bd444848dd9086805e98902fff24c5d1c79452adb55"
+    },
+    {
+      "case": "speech_energy_saver_seed17",
+      "frames": 11005,
+      "logit_comparisons": 385175,
+      "mismatching_logits": 3214,
+      "board_correct": 10027,
+      "board_accuracy": 0.9111313039527488,
+      "reference_correct": 10027,
+      "active_mac_products_min": 7516544,
+      "active_mac_products_max": 7516544,
+      "retained_and_summary_tokens": [
+        16,
+        4
+      ],
+      "kernel_median_ms": 124.97413124974132,
+      "kernel_p95_ms": 124.98677124986772,
+      "host_input_to_logits_median_ms": 125.38367400065908,
+      "host_input_to_logits_p95_ms": 125.45976399997016,
+      "board_log_sha256": "ab7f2de4ef2d1df0dc67e3f81748c7ccb904a120d4707d45a4d43c4cd1e51555",
+      "input_sha256": "734b7846ad83965bde313a09c2074c065c0a05041c7030c85ae64d60e9bd6d96",
+      "reference_logit_sha256": "1c4265113f3a454cd26f004630b55eac7afb204cd4ae71e0b16aaad062c5e4d2"
+    }
+  ]
+}
