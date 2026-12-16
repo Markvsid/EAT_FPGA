@@ -8,8 +8,8 @@ cannot replace board measurements.
 | --- | --- |
 | Scope follows Word rather than narrower Markdown | Root README and this checklist |
 | HAR raw-signal pipeline, subject-disjoint splits | `model/data.py`; generated `data/har/manifest.json` |
-| HAR baseline across three seeds | Completed seeds 17, 29, 43; validation 92.261 ± 0.153 percentage points; checkpoints under `results/runs/` |
-| Speech Commands v2 baseline across three seeds | Completed 30-epoch seeds 17, 29, 43; validation 92.856 ± 0.063 percentage points |
+| HAR baseline across three seeds | Completed seeds 17, 29, 43; validation 92.261 Â± 0.153 percentage points; checkpoints under `results/runs/` |
+| Speech Commands v2 baseline across three seeds | Completed 30-epoch seeds 17, 29, 43; validation 92.856 Â± 0.063 percentage points |
 | Current nearest-work and patent audit | Full-text checks for TRINE and 2024 simultaneous pruning; initial patent search recorded; final architecture/submission audits pending |
 | Three validated and frozen modes | Software catalog frozen in `results/software_release_v1/catalog.json`; hardware G2 approval pending |
 | W8A8 and W4A8 QAT quality | Three seeds per mode/workload; fair fine-tuning controls; batch-1 reevaluation; still a provisional training/numeric contract |
@@ -19,13 +19,13 @@ cannot replace board measurements.
 | RTL tensor engine and fixed-point streamed attention | Tensor and streaming-attention blocks pass exact functional regressions; full core integrated; ten saved/stress inferences exact; GHDL full-platform netlist generation passes; Vivado mapping pending |
 | RTL controller, compactor, RTS, nonlinear units, buffers | 50 functional entities, no stubs; core and AXI platform integrated; all nine aggregate counter events connected |
 | Unit, layer, full-model RTL equivalence and backpressure | Exact primitive/subsystem and stall regressions pass; ten full-core and four loaded-platform inferences pass exactly; full-dataset/layer-trace RTL and board equivalence pending |
-| Calibrated cycle model within about 10–15 percent of RTL | Old HAR estimates underpredict by about 17× (core) and 32× (loaded peripheral), with about 94–97% relative error; tolerance fails; see rtl_results.md |
+| Calibrated cycle model within about 10â€“15 percent of RTL | Old HAR estimates underpredict by about 17Ã— (core) and 32Ã— (loaded peripheral), with about 94â€“97% relative error; tolerance fails; see rtl_results.md |
 | KV260 dense and adaptive bitstreams; nonnegative routed slack | The archived 100 MHz image ran all three modes in hardware. The separate [0420fff build](../board/kv260/build-evidence/0420fff/README.md) met routed setup and hold timing. Independent dense and ablation bitstreams remain open. |
 | Accuracy over three seeds per workload and numeric stage | Original full-test study in `python_test_results.md`; validation-selected aligned study in `aligned_numerics_results.md`, with previously observed test disclosure; board stage pending |
 | LUT, FF, DSP, BRAM, URAM, routed Fmax, WNS and per-block costs | Routed utilization and setup/hold reports are archived for the [demo build](../board/kv260/hardware-smoke/RESULTS.md) and [0420fff](../board/kv260/build-evidence/0420fff/README.md). Maximum frequency and separate per-block physical costs remain open. |
 | Board outputs versus integer reference on full test set | [Six-case regression](../board/kv260/hardware-smoke/matrix/README.md): 18 exact hardware inferences and 369 matching logits on the archived bitstream. All 2,947 HAR test windows passed exactly in each seed-17 mode on 0420fff. Full Speech and additional seeds remain open. |
-| Mode and dense/Arm CPU median and p95 latency, watts, joules | Kernel cycles and host input-to-logits medians are recorded for the six [smoke cases](../board/kv260/hardware-smoke/matrix/README.md). Sustained latency distributions, matched dense and Arm CPU baselines, and calibrated whole-board watts and joules remain open. |
-| Board ablations a–e, including precision, dropping, RTS, depth | Pending |
+| Mode and dense/Arm CPU median and p95 latency, watts, joules | Kernel cycles and host input-to-logits medians are recorded for the six [smoke cases](../board/kv260/hardware-smoke/matrix/README.md). Full HAR has sustained kernel and host timing. The six fixture cases have same-board Arm reference median and p95. Full-dataset CPU, matched dense and calibrated whole-board measurements remain open. |
+| Board ablations aâ€“e, including precision, dropping, RTS, depth | Pending |
 | Nonlinear exact/approximate and attention dataflow ablations | FP32 and integer attention tests, LUT/PWL sweeps, RMS candidates and Q16/Q20 sensitivity complete locally; synthesized/board comparisons pending |
 | Pareto, waterfall, sequence sensitivity, utilization figures | Software accuracy, modeled sequence/memory and exponential-error figures exist; measured energy/waterfall/counter figures pending |
 | Raw and normalized prior-FPGA comparison with differences | Pending source verification and comparable results |

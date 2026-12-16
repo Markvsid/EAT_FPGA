@@ -31,3 +31,34 @@ Whole-board input energy requires external instrumentation.
 tar -xzf report-board-0420fff.tar.gz
 python summarize_som_power.py som-power-archived.jsonl
 ```
+
+## Single-core Arm integer reference
+
+The KV260's Cortex-A53 ran the same frozen model and prepared fixture as each
+of the six FPGA smoke cases. The Python/NumPy integer encoder used the native
+Arm C dot-product kernel, with CPU affinity and numerical-library threads
+limited to one core. Each case used three warmups and five windows of ten
+timed predictions. All 300 timed predictions matched all 6,150 reference
+logits. Preprocessing and model construction are outside the timed interval.
+
+| Workload and mode | Arm median (ms) | Arm p95 (ms) | FPGA smoke host median (ms) |
+| --- | ---: | ---: | ---: |
+| HAR Quality | 362.970 | 366.070 | 285.084 |
+| HAR Balanced | 330.075 | 332.842 | 267.772 |
+| HAR Energy-Saver | 158.766 | 161.272 | 123.242 |
+| Speech Quality | 346.151 | 350.784 | 287.160 |
+| Speech Balanced | 322.483 | 325.677 | 270.904 |
+| Speech Energy-Saver | 156.494 | 157.427 | 125.363 |
+
+The FPGA median uses three smoke passes on `0420fff`. The Arm p95 uses
+50 repeats of one fixture per case. These data characterize the existing
+single-core reference implementation and selected fixtures.
+
+To reproduce, put the generated [matrix fixtures](../../../hardware-smoke/matrix/README.md)
+in `~/eat-kv260-matrix`. Make a sibling working directory containing the
+repository's `golden/` and `native/` packages, this directory's
+`kv260-cpu-reference.py`, and the six seed-17 export directories under
+`models/` with their original case names. In that working directory run
+`python3 -m native.build`, then `python3 -u kv260-cpu-reference.py`.
+The [raw timing log](arm-reference.log) and [summary](arm-reference-summary.json)
+can be audited with `python summarize-kv260-cpu.py arm-reference.log ../smoke-results.json`.
