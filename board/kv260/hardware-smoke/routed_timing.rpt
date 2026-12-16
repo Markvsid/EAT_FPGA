@@ -1,0 +1,869 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date              : Wed Dec  9 21:37:50 2026
+| Host: Windows build host
+| Command           : report_timing_summary -delay_type min_max -report_unconstrained -file routed_timing.rpt
+| Design            : eat_kv260_bd_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : C
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze
+  Name    Max Paths  Min Paths
+  ------  ---------  ---------
+  Slow    Yes        Yes
+  Fast    Yes        Yes
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+      0.317        0.000                      0               234131        0.010        0.000                      0               234131        3.500        0.000                       0                 63820
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock     Waveform(ns)       Period(ns)      Frequency(MHz)
+-----     ------------       ----------      --------------
+clk_pl_0  {0.000 5.000}      10.000          100.000
+clk_pl_1  {0.000 5.000}      10.000          100.000
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+clk_pl_0            0.317        0.000                      0               234129        0.010        0.000                      0               234129        3.500        0.000                       0                 63820
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------
+**async_default**  clk_pl_0           clk_pl_0                 7.636        0.000                      0                    2        0.801        0.000                      0                    2
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+(none)                      clk_pl_0
+(none)        clk_pl_0      clk_pl_0
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock
+----------    ----------    --------
+(none)                      clk_pl_0
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.317ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.010ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.317ns  (required time - arrival time)
+  Source:                 eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/banks[1].memory_reg/CLKARDCLK
+                            (rising edge-triggered cell RAMB18E2 clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[5][3]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        9.306ns  (logic 4.230ns (45.454%)  route 5.076ns (54.546%))
+  Logic Levels:           27  (CARRY8=13 LUT4=2 LUT5=6 LUT6=5 MUXF7=1)
+  Clock Path Skew:        -0.290ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.883ns = ( 12.883 - 10.000 )
+    Source Clock Delay      (SCD):    3.365ns
+    Clock Pessimism Removal (CPR):    0.192ns
+  Clock Uncertainty:      0.130ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      3.098ns (routing 1.584ns, distribution 1.514ns)
+  Clock Net Delay (Destination): 2.667ns (routing 1.450ns, distribution 1.217ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       3.098     3.365    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/aclk
+    RAMB18_X0Y82         RAMB18E2                                     r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/banks[1].memory_reg/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB18_X0Y82         RAMB18E2 (Prop_RAMB18E2_L_RAMB180_CLKARDCLK_DOUTBDOUT[3])
+                                                      1.213     4.578 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/banks[1].memory_reg/DOUTBDOUT[3]
+                         net (fo=2, routed)           0.495     5.073    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/banks[1].memory_reg_1[3]
+    SLICE_X26Y195        LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.221     5.294 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/acts[7][7]_i_424/O
+                         net (fo=1, routed)           0.013     5.307    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/acts[7][7]_i_424_n_0
+    SLICE_X26Y195        MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.095     5.402 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[0].bank_memory/acts_reg[7][7]_i_419/O
+                         net (fo=1, routed)           0.948     6.350    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[3].bank_memory/acts[7][7]_i_292_0
+    SLICE_X28Y128        LUT6 (Prop_D6LUT_SLICEM_I3_O)
+                                                      0.056     6.406 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[3].bank_memory/acts[7][7]_i_360/O
+                         net (fo=1, routed)           0.246     6.652    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[3].bank_memory/acts[7][7]_i_360_n_0
+    SLICE_X30Y124        LUT6 (Prop_G6LUT_SLICEL_I0_O)
+                                                      0.082     6.734 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/activation_banks[3].bank_memory/acts[7][7]_i_292/O
+                         net (fo=1, routed)           0.102     6.836    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/attention_results/acts[7][6]_i_454_0
+    SLICE_X30Y123        LUT5 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.082     6.918 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/attention_results/acts[7][7]_i_186/O
+                         net (fo=13, routed)          0.452     7.370    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/t_rsp[data][19]
+    SLICE_X29Y133        LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.083     7.453 f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_358/O
+                         net (fo=1, routed)           0.103     7.556    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_358_n_0
+    SLICE_X29Y133        LUT6 (Prop_H6LUT_SLICEM_I5_O)
+                                                      0.138     7.694 f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_183/O
+                         net (fo=1, routed)           0.108     7.802    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_183_n_0
+    SLICE_X29Y131        LUT6 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.060     7.862 f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_73/O
+                         net (fo=2, routed)           0.159     8.021    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_73_n_0
+    SLICE_X30Y130        LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.150     8.171 f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_26/O
+                         net (fo=4, routed)           0.128     8.299    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_26_n_0
+    SLICE_X30Y132        LUT5 (Prop_C6LUT_SLICEL_I2_O)
+                                                      0.187     8.486 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_24/O
+                         net (fo=1, routed)           0.349     8.835    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_24_n_0
+    SLICE_X32Y132        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281     9.116 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_6/CO[7]
+                         net (fo=1, routed)           0.030     9.146    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_6_n_0
+    SLICE_X32Y133        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.211 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_424/CO[7]
+                         net (fo=1, routed)           0.030     9.241    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_424_n_0
+    SLICE_X32Y134        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.306 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_409/CO[7]
+                         net (fo=1, routed)           0.030     9.336    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_409_n_0
+    SLICE_X32Y135        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.401 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_393/CO[7]
+                         net (fo=1, routed)           0.030     9.431    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_393_n_0
+    SLICE_X32Y136        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.496 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_480/CO[7]
+                         net (fo=1, routed)           0.030     9.526    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_480_n_0
+    SLICE_X32Y137        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.591 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_460/CO[7]
+                         net (fo=1, routed)           0.030     9.621    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_460_n_0
+    SLICE_X32Y138        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.686 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][7]_i_135/CO[7]
+                         net (fo=1, routed)           0.030     9.716    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][7]_i_135_n_0
+    SLICE_X32Y139        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.781 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][7]_i_75/CO[7]
+                         net (fo=1, routed)           0.030     9.811    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][7]_i_75_n_0
+    SLICE_X32Y140        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065     9.876 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][7]_i_43/CO[7]
+                         net (fo=1, routed)           0.030     9.906    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][7]_i_43_n_0
+    SLICE_X32Y141        CARRY8 (Prop_CARRY8_SLICEM_CI_O[2])
+                                                      0.093     9.999 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][7]_i_20/O[2]
+                         net (fo=1, routed)           0.220    10.219    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/plusOp[75]
+    SLICE_X32Y141        LUT4 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.080    10.299 f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][7]_i_9/O
+                         net (fo=2, routed)           0.173    10.472    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][7]_i_9_n_0
+    SLICE_X30Y141        LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.081    10.553 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_4/O
+                         net (fo=51, routed)          0.296    10.849    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_4_n_0
+    SLICE_X29Y136        LUT5 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.225    11.074 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_98/O
+                         net (fo=1, routed)           0.248    11.322    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][6]_i_98_n_0
+    SLICE_X31Y136        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.281    11.603 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_35/CO[7]
+                         net (fo=1, routed)           0.030    11.633    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_35_n_0
+    SLICE_X31Y137        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.065    11.698 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_10/CO[7]
+                         net (fo=1, routed)           0.030    11.728    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_10_n_0
+    SLICE_X31Y138        CARRY8 (Prop_CARRY8_SLICEM_CI_O[6])
+                                                      0.157    11.885 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_3/O[6]
+                         net (fo=7, routed)           0.234    12.119    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[7][6]_i_3_n_9
+    SLICE_X31Y141        LUT4 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.080    12.199 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[7][3]_i_1/O
+                         net (fo=8, routed)           0.472    12.671    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts[0]_705[3]
+    SLICE_X32Y145        FDRE                                         r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[5][3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r
+    PS8_X0Y0             PS8                          0.000    10.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.667    12.883    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/aclk
+    SLICE_X32Y145        FDRE                                         r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[5][3]/C
+                         clock pessimism              0.192    13.075
+                         clock uncertainty           -0.130    12.945
+    SLICE_X32Y145        FDRE (Setup_GFF_SLICEM_C_D)
+                                                      0.043    12.988    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_t/acts_reg[5][3]
+  -------------------------------------------------------------------
+                         required time                         12.988
+                         arrival time                         -12.671
+  -------------------------------------------------------------------
+                         slack                                  0.317
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.010ns  (arrival time - required time)
+  Source:                 eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_sreg/m_vector_i_reg[1073]/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_reg_stall/skid_buffer_reg[1073]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.243ns  (logic 0.115ns (47.325%)  route 0.128ns (52.675%))
+  Logic Levels:           0
+  Clock Path Skew:        0.130ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.394ns
+    Source Clock Delay      (SCD):    3.029ns
+    Clock Pessimism Removal (CPR):    0.234ns
+  Clock Net Delay (Source):      2.813ns (routing 1.450ns, distribution 1.363ns)
+  Clock Net Delay (Destination): 3.127ns (routing 1.584ns, distribution 1.543ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.813     3.029    eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_sreg/aclk
+    SLICE_X17Y2          FDRE                                         r  eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_sreg/m_vector_i_reg[1073]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y2          FDRE (Prop_DFF2_SLICEM_C_Q)
+                                                      0.115     3.144 r  eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_sreg/m_vector_i_reg[1073]/Q
+                         net (fo=2, routed)           0.128     3.272    eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_reg_stall/skid_buffer_reg[1144]_0[15]
+    SLICE_X15Y3          FDRE                                         r  eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_reg_stall/skid_buffer_reg[1073]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       3.127     3.394    eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_reg_stall/aclk
+    SLICE_X15Y3          FDRE                                         r  eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_reg_stall/skid_buffer_reg[1073]/C
+                         clock pessimism             -0.234     3.160
+    SLICE_X15Y3          FDRE (Hold_GFF2_SLICEL_C_D)
+                                                      0.103     3.263    eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_mmu/inst/ar_reg_stall/skid_buffer_reg[1073]
+  -------------------------------------------------------------------
+                         required time                         -3.263
+                         arrival time                           3.272
+  -------------------------------------------------------------------
+                         slack                                  0.010
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP0ACLK  n/a            3.000         10.000      7.000      PS8_X0Y0  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/MAXIGP0ACLK
+High Pulse Width  Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/MAXIGP0ACLK
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        7.636ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.801ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             7.636ns  (required time - arrival time)
+  Source:                 eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]/PRE
+                            (recovery check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        2.117ns  (logic 0.114ns (5.386%)  route 2.003ns (94.614%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.024ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.980ns = ( 12.980 - 10.000 )
+    Source Clock Delay      (SCD):    3.189ns
+    Clock Pessimism Removal (CPR):    0.185ns
+  Clock Uncertainty:      0.130ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.922ns (routing 1.584ns, distribution 1.338ns)
+  Clock Net Delay (Destination): 2.764ns (routing 1.450ns, distribution 1.314ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.922     3.189    eat_kv260_bd_i/rst_pl_clk0/U0/slowest_sync_clk
+    SLICE_X24Y11         FDRE                                         r  eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X24Y11         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.114     3.303 r  eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=6, routed)           2.003     5.306    eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/aresetn
+    SLICE_X41Y127        FDPE                                         f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]/PRE  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r
+    PS8_X0Y0             PS8                          0.000    10.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.764    12.980    eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/aclk
+    SLICE_X41Y127        FDPE                                         r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]/C
+                         clock pessimism              0.185    13.165
+                         clock uncertainty           -0.130    13.035
+    SLICE_X41Y127        FDPE (Recov_HFF2_SLICEM_C_PRE)
+                                                     -0.093    12.942    eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]
+  -------------------------------------------------------------------
+                         required time                         12.942
+                         arrival time                          -5.306
+  -------------------------------------------------------------------
+                         slack                                  7.636
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.801ns  (arrival time - required time)
+  Source:                 eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]/PRE
+                            (removal check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.920ns  (logic 0.083ns (9.019%)  route 0.837ns (90.981%))
+  Logic Levels:           0
+  Clock Path Skew:        0.138ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.028ns
+    Source Clock Delay      (SCD):    1.770ns
+    Clock Pessimism Removal (CPR):    0.121ns
+  Clock Net Delay (Source):      1.619ns (routing 0.886ns, distribution 0.733ns)
+  Clock Net Delay (Destination): 1.841ns (routing 0.971ns, distribution 0.870ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.129     0.129    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.022     0.151 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       1.619     1.770    eat_kv260_bd_i/rst_pl_clk0/U0/slowest_sync_clk
+    SLICE_X24Y11         FDRE                                         r  eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X24Y11         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.083     1.853 r  eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=6, routed)           0.837     2.690    eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/aresetn
+    SLICE_X41Y127        FDPE                                         f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]/PRE  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       1.841     2.028    eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/aclk
+    SLICE_X41Y127        FDPE                                         r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]/C
+                         clock pessimism             -0.121     1.907
+    SLICE_X41Y127        FDPE (Remov_HFF2_SLICEM_C_PRE)
+                                                     -0.018     1.889    eat_kv260_bd_i/eat_accel_0/U0/wrapper/reset_sync/sync_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -1.889
+                         arrival time                           2.690
+  -------------------------------------------------------------------
+                         slack                                  0.801
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  clk_pl_0
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/EMIOGPIOO[95]
+                            (internal pin)
+  Destination:            eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        3.772ns  (logic 0.134ns (3.552%)  route 3.638ns (96.448%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.127ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Destination): 2.641ns (routing 1.450ns, distribution 1.191ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8                          0.000     0.000 f  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/EMIOGPIOO[95]
+                         net (fo=1, routed)           2.532     2.532    eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ext_reset_in
+    SLICE_X18Y29         LUT1 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.134     2.666 r  eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT_i_1/O
+                         net (fo=1, routed)           1.106     3.772    eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/src_in
+    SLICE_X23Y5          FDRE                                         r  eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.641     2.857    eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/dest_clk
+    SLICE_X23Y5          FDRE                                         r  eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/EMIOGPIOO[95]
+                            (internal pin)
+  Destination:            eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        1.546ns  (logic 0.067ns (4.334%)  route 1.479ns (95.666%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.127ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Destination): 1.763ns (routing 0.971ns, distribution 0.792ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS8_X0Y0             PS8                          0.000     0.000 f  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/EMIOGPIOO[95]
+                         net (fo=1, routed)           1.050     1.050    eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ext_reset_in
+    SLICE_X18Y29         LUT1 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.067     1.117 r  eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT_i_1/O
+                         net (fo=1, routed)           0.429     1.546    eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/src_in
+    SLICE_X23Y5          FDRE                                         r  eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       1.763     1.950    eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/dest_clk
+    SLICE_X23Y5          FDRE                                         r  eat_kv260_bd_i/rst_pl_clk0/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Max Delay           130 Endpoints
+Min Delay           130 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 eat_kv260_bd_i/smc_data/inst/clk_map/psr_aclk/U0/ACTIVE_LOW_BSR_OUT_DFF[0].FDRE_BSR_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_transaction_regulator/inst/xpm_cdc_async_rst_inst/arststages_ff_reg[0]/CLR
+                            (recovery check against rising-edge clock clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        2.545ns  (logic 0.116ns (4.558%)  route 2.429ns (95.442%))
+  Logic Levels:           0
+  Clock Path Skew:        -0.124ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.058ns
+    Source Clock Delay      (SCD):    3.182ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.130ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.915ns (routing 1.584ns, distribution 1.331ns)
+  Clock Net Delay (Destination): 2.842ns (routing 1.450ns, distribution 1.392ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.915     3.182    eat_kv260_bd_i/smc_data/inst/clk_map/psr_aclk/U0/aclk
+    SLICE_X31Y1          FDRE                                         r  eat_kv260_bd_i/smc_data/inst/clk_map/psr_aclk/U0/ACTIVE_LOW_BSR_OUT_DFF[0].FDRE_BSR_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X31Y1          FDRE (Prop_DFF_SLICEM_C_Q)
+                                                      0.116     3.298 r  eat_kv260_bd_i/smc_data/inst/clk_map/psr_aclk/U0/ACTIVE_LOW_BSR_OUT_DFF[0].FDRE_BSR_N/Q
+                         net (fo=51, routed)          2.429     5.727    eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_transaction_regulator/inst/xpm_cdc_async_rst_inst/src_arst
+    SLICE_X7Y11          FDCE                                         f  eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_transaction_regulator/inst/xpm_cdc_async_rst_inst/arststages_ff_reg[0]/CLR  (IS_INVERTED)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.842     3.058    eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_transaction_regulator/inst/xpm_cdc_async_rst_inst/dest_clk
+    SLICE_X7Y11          FDCE                                         r  eat_kv260_bd_i/smc_data/inst/s00_entry_pipeline/s00_transaction_regulator/inst/xpm_cdc_async_rst_inst/arststages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            eat_kv260_bd_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.153ns  (logic 0.083ns (54.378%)  route 0.070ns (45.622%))
+  Logic Levels:           0
+  Clock Path Skew:        0.186ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.955ns
+    Source Clock Delay      (SCD):    1.770ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.130ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      1.619ns (routing 0.886ns, distribution 0.733ns)
+  Clock Net Delay (Destination): 1.768ns (routing 0.971ns, distribution 0.797ns)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.129     0.129    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.022     0.151 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       1.619     1.770    eat_kv260_bd_i/rst_pl_clk0/U0/slowest_sync_clk
+    SLICE_X24Y11         FDRE                                         r  eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X24Y11         FDRE (Prop_HFF_SLICEM_C_Q)
+                                                      0.083     1.853 r  eat_kv260_bd_i/rst_pl_clk0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=6, routed)           0.070     1.922    eat_kv260_bd_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/src_rst
+    SLICE_X24Y9          FDRE                                         r  eat_kv260_bd_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       1.768     1.955    eat_kv260_bd_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/dest_clk
+    SLICE_X24Y9          FDRE                                         r  eat_kv260_bd_i/axi_dma_0/U0/I_RST_MODULE/REG_HRD_RST_OUT/syncstages_ff_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:
+  To Clock:  clk_pl_0
+
+Max Delay          5372 Endpoints
+Min Delay          5372 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_A_B_DATA_INST/B2_DATA[3]
+                            (internal pin)
+  Destination:            eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product_reg[2]__0/D
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        2.629ns  (logic 1.810ns (68.847%)  route 0.819ns (31.153%))
+  Logic Levels:           5  (DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1)
+  Clock Uncertainty:      0.127ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Destination): 2.825ns (routing 1.450ns, distribution 1.375ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    DSP48E2_X12Y74       DSP_A_B_DATA                 0.000     0.000 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_A_B_DATA_INST/B2_DATA[3]
+                         net (fo=1, routed)           0.000     0.000    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_A_B_DATA.B2_DATA<3>
+    DSP48E2_X12Y74       DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[3]_B2B1[3])
+                                                      0.097     0.097 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_PREADD_DATA_INST/B2B1[3]
+                         net (fo=1, routed)           0.000     0.097    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_PREADD_DATA.B2B1<3>
+    DSP48E2_X12Y74       DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[3]_U[2])
+                                                      0.773     0.870 f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_MULTIPLIER_INST/U[2]
+                         net (fo=1, routed)           0.000     0.870    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_MULTIPLIER.U<2>
+    DSP48E2_X12Y74       DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[2]_U_DATA[2])
+                                                      0.067     0.937 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_M_DATA_INST/U_DATA[2]
+                         net (fo=1, routed)           0.000     0.937    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_M_DATA.U_DATA<2>
+    DSP48E2_X12Y74       DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[2]_ALU_OUT[2])
+                                                      0.727     1.664 f  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_ALU_INST/ALU_OUT[2]
+                         net (fo=1, routed)           0.000     1.664    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_ALU.ALU_OUT<2>
+    DSP48E2_X12Y74       DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[2]_P[2])
+                                                      0.146     1.810 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0/DSP_OUTPUT_INST/P[2]
+                         net (fo=1, routed)           0.819     2.629    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product0__0_n_103
+    SLICE_X53Y171        FDRE                                         r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product_reg[2]__0/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       2.825     3.041    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/aclk
+    SLICE_X53Y171        FDRE                                         r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/encoder/unit_n/unit/rsqrt_odd_product_reg[2]__0/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/model_ram/ultra_ram_reg_uram_0/CAS_OUT_ADDR_B[19]
+                            (internal pin)
+  Destination:            eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/model_ram/ultra_ram_reg_uram_1/CAS_IN_ADDR_B[19]
+                            (rising edge-triggered cell URAM288 clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Slow Process Corner)
+  Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
+  Logic Levels:           0
+  Clock Uncertainty:      0.127ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.250ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Destination): 3.136ns (routing 1.584ns, distribution 1.552ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    URAM288_X0Y36        URAM288                      0.000     0.000 r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/model_ram/ultra_ram_reg_uram_0/CAS_OUT_ADDR_B[19]
+                         net (fo=1, routed)           0.000     0.000    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/model_ram/ultra_ram_reg_uram_1_Cas_AddrB_1[19]
+    URAM288_X0Y37        URAM288                                      r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/model_ram/ultra_ram_reg_uram_1/CAS_IN_ADDR_B[19]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r
+    PS8_X0Y0             PS8                          0.000     0.000 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  eat_kv260_bd_i/zynq_ultra_ps_e_0/U0/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X1Y1 (CLOCK_ROOT)    net (fo=64314, routed)       3.136     3.403    eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/model_ram/aclk
+    URAM288_X0Y37        URAM288                                      r  eat_kv260_bd_i/eat_accel_0/U0/wrapper/peripheral/model_ram/ultra_ram_reg_uram_1/CLK

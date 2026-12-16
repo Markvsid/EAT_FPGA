@@ -809,15 +809,11 @@ rather than embedded in the bitstream. Accelerator and DMA interrupt outputs
 are connected to the processing system.
 
 The build flow requests 100 MHz by default and provides a block-design-only
-validation mode. This is a proposed board-build clock, distinct from the
-5 ns OOC synthesis constraint above; neither is an achieved board frequency.
-The default build flow checks routed setup and hold timing before producing a
-bitstream and exports hardware handoff and timing/utilization reports. Its
-optional timing-failure override must not be used to establish valid results.
-The repository explicitly records that this flow has not been run through
-Vivado. Thus the addition establishes an integration plan and executable build
-source, not a validated block design, routed design, working bitstream or board
-inference. No board-build reports are available in the current evidence set.
+validation mode. The board-build clock is distinct from the 5 ns OOC synthesis
+constraint above. The default flow checks routed setup and hold timing before
+producing a bitstream and exports hardware handoff and timing/utilization
+reports. A run using the optional timing-failure override cannot establish
+timing closure.
 
 \paragraph{Update: first routed board build (9 December).}
 After the snapshot described above, a team member ran this build flow in Vivado
@@ -832,18 +828,24 @@ worst hold slack is $+0.010$ ns, with no failing endpoints and no DRC errors
 during bitstream generation. The exported hardware handoff records a PL clock of
 99.999 MHz. The bitstream and hardware handoff are archived with SHA-256
 identities beginning \texttt{7d908ca0} and \texttt{e84e7bd9}, respectively.
-These values are taken from the build record. The routed timing and utilization
-reports have not yet been archived as frozen evidence, and they are not in
-Table~\ref{tab:readiness} or the evidence checks. This result establishes that
-the design is routable at the 100 MHz board clock, with a thin hold margin. It does
-not close the 5 ns OOC target above. Board programming, host-driven inference,
-board logits and measured latency or power remain pending.
-\writingtask{board-integration authors}{Archive the routed timing/utilization
-reports as evidence, then reconcile this update with the preceding
-not-yet-run statements and the readiness table.}
+The routed timing, utilization, and route-status reports are archived in
+\texttt{board/kv260/hardware-smoke}. The 100 MHz board build met routed
+setup and hold timing, with a 0.010 ns hold margin. The 5 ns OOC timing
+target remains open.
+
+\paragraph{Update: on-board inference smoke test (15 December).}
+We loaded the archived 100 MHz build (\texttt{395aaba}) through Linux on a
+KV260 running Ubuntu 22.04.4. The host loaded the model and input over AXI DMA
+and collected six logits for the \texttt{har\_quality\_seed17} reference
+vector. Two recorded runs each matched all six integer reference logits
+exactly and reported 28{,}303{,}677 kernel cycles. The Linux clock framework
+reported 99{,}999{,}999 Hz for the fabric clock, corresponding to approximately
+283.04 ms of kernel execution. The reproduction files and console results are
+in \texttt{board/kv260/hardware-smoke}. Full-dataset board accuracy, end-to-end
+host latency, and board power or energy remain pending.
 
 \begin{table}
-\caption{Evidence readiness at the 11 December writing snapshot. Source availability,
+\caption{Evidence readiness through the 15 December board smoke test. Source availability,
 functional verification and physical measurement are separate milestones.}
 \label{tab:readiness}\centering
 \begin{tabular}{p{.25\linewidth}p{.66\linewidth}}
@@ -853,10 +855,10 @@ Software training/test & Frozen three-seed HAR and speech results; independent a
 Integer agreement & Recorded trace/logit agreement; test partitions already observed. \\
 Functional RTL & Selected core and loaded-peripheral checks at explicitly separated revisions. \\
 K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
-Board integration & PS/DMA build source added; not yet validated in Vivado. \\
-Physical implementation & Integrated routed timing and working bitstream pending. \\
-Board correctness & Full-test logits and task accuracy pending. \\
-Measured benefit & Latency, whole-board power/energy, CPU/static RTL baselines and hardware ablations pending. \\
+Board integration & PS/DMA board build routed and loaded through Linux at 100 MHz. \\
+Physical implementation & Archived 100 MHz bitstream met routed setup and hold timing. \\
+Board correctness & Six exact logits on one HAR Quality vector in two board runs; full-test accuracy pending. \\
+Measured benefit & Kernel cycles recorded for one vector; end-to-end latency, power/energy and comparative measurements pending. \\
 \bottomrule
 \end{tabular}
 \end{table}
