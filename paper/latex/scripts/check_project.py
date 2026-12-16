@@ -5,7 +5,15 @@ from inline_figures import generated_figures
 import hashlib
 import json
 import re
+import subprocess
 from evidence import PROJECT, REPOSITORY, MANUSCRIPT, accuracy_table, rtl_table
+
+
+def git_file(revision, path):
+    """Return a file's bytes at a commit; needs full history (fetch-depth: 0 in CI)."""
+    result = subprocess.run(['git', '-C', str(REPOSITORY), 'show', f'{revision}:{path}'], capture_output=True)
+    assert result.returncode == 0, f'{path} at {revision} is unavailable; fetch full history'
+    return result.stdout
 
 
 def uncomment(text):
@@ -54,10 +62,11 @@ def main():
         assert dict(matches) == expected, 'Stale embedded ' + kind + '; run refresh_evidence.py'
     board = json.loads((PROJECT / 'data/board_integration.json').read_text())
     assert board['status'] == 'build_flow_source_only_not_run_in_vivado'
+    # A dated snapshot: its hashes describe the files at its own source revision,
+    # so later edits to board/kv260 do not invalidate it.
     for path, expected in board['sources'].items():
-        original = REPOSITORY / path
-        if original.is_file():
-            assert hashlib.sha256(original.read_bytes()).hexdigest() == expected, path
+        recorded = git_file(board['source_revision'], path)
+        assert hashlib.sha256(recorded).hexdigest() == expected, path
     if args.submission:
         editable = '\n'.join(uncomment(s) for s in source.values())
         assert r'\writingtask{' not in editable, 'Writing tasks remain'
