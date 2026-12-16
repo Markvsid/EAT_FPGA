@@ -183,8 +183,8 @@ energy benefits require subsequent implementation and controlled experiments.
 \noindent\textbf{Internal working draft, 11 December 2026.}
 Author details and CCS terms require confirmation. Software, selected RTL
 simulations and out-of-context synthesis are documented below. A board build
-flow is now present, but routed implementation and board measurements remain
-pending. The synthesis evidence uses RTL revision \texttt{bda8b00}; the unrun
+flow has produced routed 100 MHz bitstreams. Selected on-board inference
+checks and kernel timings are available for the archived image. The synthesis evidence uses RTL revision \texttt{bda8b00}; the unrun
 board-integration flow was added at \texttt{ed09653}. This document is not a
 submission-ready or accepted article.
 
@@ -843,6 +843,14 @@ reported 99{,}999{,}999 Hz for the fabric clock, corresponding to approximately
 283.04 ms of kernel execution. The reproduction files and console results are
 in \texttt{board/kv260/hardware-smoke}. Full-dataset board accuracy, end-to-end
 host latency, and board power or energy remain pending.
+
+\paragraph{Update: later timing-closure build (15 December).}
+The subsequent source revision \texttt{0420fff} also routed at a requested
+100 MHz, with $+0.856$ ns worst setup slack, $+0.010$ ns worst hold slack,
+and zero failing endpoints. Vivado fully routed all 129{,}032 routable
+nets. The bitstream and reports are in
+\texttt{board/kv260/build-evidence/0420fff}. The regression below used the
+archived \texttt{395aaba} image.
 
 \paragraph{Update: six-case board regression (15 December).}
 On the same archived build and at the same PL clock, we exercised one

@@ -20,11 +20,11 @@ cannot replace board measurements.
 | RTL controller, compactor, RTS, nonlinear units, buffers | 50 functional entities, no stubs; core and AXI platform integrated; all nine aggregate counter events connected |
 | Unit, layer, full-model RTL equivalence and backpressure | Exact primitive/subsystem and stall regressions pass; ten full-core and four loaded-platform inferences pass exactly; full-dataset/layer-trace RTL and board equivalence pending |
 | Calibrated cycle model within about 10–15 percent of RTL | Old HAR estimates underpredict by about 17× (core) and 32× (loaded peripheral), with about 94–97% relative error; tolerance fails; see rtl_results.md |
-| KV260 dense and adaptive bitstreams; nonnegative routed slack | Partner reports Vivado 2025.2 isolated mapping/routing; integrated synthesis stopped at memory guard; integrated fit/timing and board execution remain open |
+| KV260 dense and adaptive bitstreams; nonnegative routed slack | The archived 100 MHz image ran all three modes in hardware. The separate [0420fff build](../board/kv260/build-evidence/0420fff/README.md) met routed setup and hold timing. Independent dense and ablation bitstreams remain open. |
 | Accuracy over three seeds per workload and numeric stage | Original full-test study in `python_test_results.md`; validation-selected aligned study in `aligned_numerics_results.md`, with previously observed test disclosure; board stage pending |
-| LUT, FF, DSP, BRAM, URAM, routed Fmax, WNS and per-block costs | Pending implementation |
-| Board outputs versus integer reference on full test set | Pending |
-| Mode and dense/Arm CPU median and p95 latency, watts, joules | Board and power harness missing |
+| LUT, FF, DSP, BRAM, URAM, routed Fmax, WNS and per-block costs | Routed utilization and setup/hold reports are archived for the [demo build](../board/kv260/hardware-smoke/RESULTS.md) and [0420fff](../board/kv260/build-evidence/0420fff/README.md). Maximum frequency and separate per-block physical costs remain open. |
+| Board outputs versus integer reference on full test set | [Six-case regression](../board/kv260/hardware-smoke/matrix/README.md): 18 exact hardware inferences and 369 matching logits on the archived bitstream. Full held-out board partitions remain open. |
+| Mode and dense/Arm CPU median and p95 latency, watts, joules | Kernel cycles and host input-to-logits medians are recorded for the six [smoke cases](../board/kv260/hardware-smoke/matrix/README.md). Sustained latency distributions, matched dense and Arm CPU baselines, and calibrated whole-board watts and joules remain open. |
 | Board ablations a–e, including precision, dropping, RTS, depth | Pending |
 | Nonlinear exact/approximate and attention dataflow ablations | FP32 and integer attention tests, LUT/PWL sweeps, RMS candidates and Q16/Q20 sensitivity complete locally; synthesized/board comparisons pending |
 | Pareto, waterfall, sequence sensitivity, utilization figures | Software accuracy, modeled sequence/memory and exponential-error figures exist; measured energy/waterfall/counter figures pending |
