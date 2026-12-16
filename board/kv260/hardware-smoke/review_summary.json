@@ -1,0 +1,133 @@
+{
+  "status": "review_of_archived_physical_board_results_not_a_new_board_run",
+  "source_branch": "mason/kv260-hardware-results",
+  "source_commit": "333bded199e7846cd106fe119f844fa30bb9b2c2",
+  "bitstream_commit": "395aaba186a36a287ee2ada5cc7db814d452b288",
+  "board_design_source": "ed096532005e5520bd3c64df2db6fddcdb520e60 plus carrier lookup patch",
+  "cases": 1,
+  "reported_runs": 2,
+  "exact_logits_checked_total": 12,
+  "mode": "HAR Quality seed 17",
+  "bank": 0,
+  "fabric_clock_hz_reported": 99999999,
+  "runs": [
+    {
+      "run": 1,
+      "logits": [
+        -12257,
+        -10602,
+        -16288,
+        2821,
+        27439,
+        -10878
+      ],
+      "kernel_cycles": 28303677,
+      "kernel_ms_derived": 283.03677283036774
+    },
+    {
+      "run": 2,
+      "logits": [
+        -12257,
+        -10602,
+        -16288,
+        2821,
+        27439,
+        -10878
+      ],
+      "kernel_cycles": 28303677,
+      "kernel_ms_derived": 283.03677283036774
+    }
+  ],
+  "predicted_class_index": 4,
+  "predicted_class_name": "STANDING",
+  "frozen_test_label_index": 4,
+  "reference_fixture_test_index": 0,
+  "input_bytes": 1152,
+  "model_packets": 10,
+  "matching_rtl_simulation_cycles": 28303681,
+  "board_minus_simulated_cycles": -4,
+  "timing": {
+    "wns_ns": 0.317,
+    "tns_ns": 0.0,
+    "setup_failing_endpoints": 0,
+    "whs_ns": 0.01,
+    "ths_ns": 0.0,
+    "hold_failing_endpoints": 0,
+    "clock_period_ns": 10.0,
+    "source_design_state": "Routed"
+  },
+  "resources_routed_full_board_design": {
+    "lut": {
+      "used": 68603,
+      "available": 117120,
+      "percent": 58.57
+    },
+    "ff": {
+      "used": 50948,
+      "available": 234240,
+      "percent": 21.75
+    },
+    "bram_tiles": {
+      "used": 94,
+      "available": 144,
+      "percent": 65.28
+    },
+    "uram": {
+      "used": 60,
+      "available": 64,
+      "percent": 93.75
+    },
+    "dsp": {
+      "used": 93,
+      "available": 1248,
+      "percent": 7.45
+    },
+    "occupied_clb": {
+      "used": 13315,
+      "available": 14640,
+      "percent": 90.95
+    }
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "zip_sha_matches_record": "passed",
+    "raw_input_matches_frozen_golden": "passed",
+    "logits_match_frozen_golden": "passed",
+    "model_memory_matches_crlf_manifest_export": "passed",
+    "same_underlying_payload_numeric_values": "passed"
+  },
+  "identity_provenance": {
+    "archived_crlf_identity": "e9209304ddf85124820ebf888fe4a8b170d1f27d559d1c853ca18e554ef243c4",
+    "current_lf_identity": "580ff31c284a15cce2b7e8be604b36019ed362c13637b0b2cf96aa4ae0f359bf",
+    "different_model_words_vs_lf_export": [
+      130080,
+      130081,
+      130082,
+      130083,
+      130084,
+      130085,
+      130086,
+      130087
+    ],
+    "explanation": "Only profile words 32..39 differ; all archived words reproduce exactly with CRLF manifest bytes. Do not interchange identities."
+  },
+  "known_gaps": [
+    "Only one unique HAR Quality input on one model seed, repeated twice",
+    "Full raw board logs and Linux clock/overlay dumps are not archived; RESULTS.md contains console excerpts",
+    "No full-dataset board accuracy, other modes/workloads, controlled end-to-end latency or power/energy",
+    "Routed build is older RTL, not the later 200 MHz synthesis candidate",
+    "Existing manuscript source checker fails on stale board/kv260/README.md hash in frozen board_integration.json"
+  ],
+  "source_sha256": {
+    "RESULTS.md": "a6208fe7f2abceafaad72951c161d4892faca5d24acb3d7b50f45a1b7bb3f5fa",
+    "README.md": "56500fb856ac9802d59be3ca6759ea4d10211b789145a64e46ccb76a86b4eeaf",
+    "route_status.rpt": "06cb320afb300baf243b77a85cd2c8f28f23898486a482bf78a42f804e737abc",
+    "routed_timing.rpt": "9162a0539a39c6de544436666aa0fa0dcd9db7ef60e92a4afbc822d82b034747",
+    "routed_utilization.rpt": "7375ca5aed99511dd4ef11768d1109380a3fc867138dad8aa0a04ac20a771ae4",
+    "kv260_smoke_coherent.py": "d4ed7b9c4c19a12c08f6cc1c16eaa9041ed8836caecc2aa65f8554039c18d552",
+    "eat_dma_buffer.c": "29da04fc757b0ea7afb25a607e840ff95503ae4981df47067d193e142d3e6a4c",
+    "eat_mmio.c": "0e084a0849efb9cc1f7e159be9176132868933f92071f8d9291f94181fd51c74",
+    "eat_kv260.dts": "f11c04dc5e88866e93fff3643fff5ba8815e081bbe0fa1af03f07e46f98224b8",
+    "har-quality-seed17-fixture.zip": "a053a0d061c1009eb3f527214b02ee512d4075400caf6b2618bab6a7170c8dae"
+  }
+}
