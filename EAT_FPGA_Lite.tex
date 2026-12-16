@@ -849,8 +849,11 @@ The subsequent source revision \texttt{0420fff} also routed at a requested
 100 MHz, with $+0.856$ ns worst setup slack, $+0.010$ ns worst hold slack,
 and zero failing endpoints. Vivado fully routed all 129{,}032 routable
 nets. The bitstream and reports are in
-\texttt{board/kv260/build-evidence/0420fff}. The regression below used the
-archived \texttt{395aaba} image.
+\texttt{board/kv260/build-evidence/0420fff}. The newer image also passed
+three rounds of the same six reference vectors, matching 369 logits exactly.
+The six kernel times ranged from 122.39 to 286.60 ms at the observed
+100 MHz clock. The archived \texttt{395aaba} results below are reported
+for their own revision.
 
 \paragraph{Update: six-case board regression (15 December).}
 On the same archived build and at the same PL clock, we exercised one

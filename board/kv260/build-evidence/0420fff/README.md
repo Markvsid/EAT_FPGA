@@ -23,12 +23,26 @@ Generate the Linux image with Vivado Bootgen 2025.2 and a BIF containing
 bootgen -arch zynqmp -image eat_kv260.bif -process_bitstream bin -w on
 ```
 
-The Linux FPGA manager loaded this image in slot 0. A read through JTAG
-returned ABI version `0x00020000`, numeric version `0x00000002`, and
-DMA status `0x00000001` (halted at reset). The serial shell stopped responding
-after that probe. No inference results are attributed to this revision
-until an on-board regression passes. The [existing regression](../../hardware-smoke/matrix/README.md)
-uses the archived 100 MHz image.
+The Linux FPGA manager loaded this image in slot 0. The ABI and numeric
+version read back as `0x00020000` and `0x00000002`. The first debugger probe
+was followed by an unresponsive serial shell and the board was restarted.
+After recovery, the normal Linux loading path completed three rounds of all
+six smoke cases. All 369 logits matched the frozen integer reference.
+
+| Case | Exact logits per run | Archived cycles | 0420fff cycles | 0420fff kernel ms | 0420fff host input-to-logits median ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| har_quality_seed17 | 6 | 28,303,677 | 28,402,017 | 284.020 | 285.084 |
+| har_balanced_seed17 | 6 | 26,642,426 | 26,726,944 | 267.269 | 267.772 |
+| har_energy_saver_seed17 | 6 | 12,198,568 | 12,238,526 | 122.385 | 123.242 |
+| speech_quality_seed17 | 35 | 28,561,404 | 28,659,744 | 286.597 | 287.160 |
+| speech_balanced_seed17 | 35 | 26,901,861 | 26,986,379 | 269.864 | 270.904 |
+| speech_energy_saver_seed17 | 35 | 12,458,331 | 12,498,289 | 124.983 | 125.363 |
+
+Both images ran at approximately 100 MHz. The cycle count was identical
+across the three rounds of each case. The host interval covers input DMA
+through output readback and excludes model loading. See the
+[run-level results](smoke-results.json) and the
+[archived-image regression](../../hardware-smoke/matrix/README.md).
 
 The reports omit the build hostname and absolute workspace paths and
 normalize trailing whitespace.
