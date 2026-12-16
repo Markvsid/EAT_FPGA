@@ -873,8 +873,17 @@ the frozen reference exactly. Quality, Balanced, and Energy-Saver
 correctly classified 2{,}755, 2{,}761, and 2{,}758 windows, respectively
 (93.48\%, 93.69\%, and 93.59\%). The median host input-to-logit
 times were 285.00, 267.74, and 123.20 ms, with p95 times of
-285.20, 267.93, and 123.27 ms, respectively. Speech board agreement
-covers the selected reference vectors described above.
+285.20, 267.93, and 123.27 ms, respectively.
+
+\paragraph{Full Speech held-out partition on the KV260.}
+Each seed-17 mode processed all 11{,}005 official Speech Commands v0.02
+test clips. The FPGA matched all 1{,}155{,}525 logits from a new integer
+reference computed from the exact prepared int8 inputs sent to the
+board. Quality, Balanced, and Energy-Saver board accuracy was
+92.41\%, 91.14\%, and 91.11\%, respectively.
+The archived study's frozen logits differ on a subset of clips.
+The comparison logs and fresh reference audit are preserved in
+\path{board/kv260/build-evidence/0420fff/report/speech}.
 
 \paragraph{Arm and SOM measurements.}
 The single-core Cortex-A53 Python/NumPy integer reference used the native
@@ -891,7 +900,7 @@ Whole-board input energy requires an external meter. Raw records and
 per-case medians are in \path{board/kv260/build-evidence/0420fff/report}.
 
 \begin{table}
-\caption{Evidence readiness through the 15 December board measurements. Source availability,
+\caption{Evidence readiness through the 15--16 December board measurements. Source availability,
 functional verification and physical measurement are separate milestones.}
 \label{tab:readiness}\centering
 \begin{tabular}{p{.25\linewidth}p{.66\linewidth}}
@@ -903,7 +912,7 @@ Functional RTL & Selected core and loaded-peripheral checks at explicitly separa
 K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
 Board integration & PS/DMA board build routed and loaded through Linux at 100 MHz. \\
 Routed timing & Archived 100 MHz bitstream met routed setup and hold timing. \\
-Board correctness & Exact full-test HAR logits in all seed-17 modes; Speech smoke cases passed. \\
+Board correctness & Full HAR and Speech test partitions pass same-input integer comparison in all seed-17 modes. \\
 Measured benefit & Full HAR timing, six-case Arm reference and SOM rail telemetry; whole-board energy and controlled baselines pending. \\
 \bottomrule
 \end{tabular}
