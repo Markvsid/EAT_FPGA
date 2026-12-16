@@ -98,7 +98,7 @@
 
 @misc{arxiv220514135,
   title={FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness},
-  author={Tri Dao and Daniel Y. Fu and Stefano Ermon and Atri Rudra and Christopher RÃƒÂ©},
+  author={Tri Dao and Daniel Y. Fu and Stefano Ermon and Atri Rudra and Christopher Ré},
   year={2022},
   eprint={2205.14135},
   archivePrefix={arXiv},
@@ -876,7 +876,7 @@ times were 285.00, 267.74, and 123.20 ms, with p95 times of
 285.20, 267.93, and 123.27 ms, respectively. Speech board agreement
 covers the selected reference vectors described above.
 
-\paragraph{Same-board Arm reference and SOM rail measurements.}
+\paragraph{Arm and SOM measurements.}
 The single-core Cortex-A53 Python/NumPy integer reference used the native
 C dot-product kernel and reproduced all 6{,}150 logits in 300 timed
 predictions. Each case repeated one prepared fixture 50 times. Across
@@ -902,7 +902,7 @@ Integer agreement & Recorded trace/logit agreement; test partitions already obse
 Functional RTL & Selected core and loaded-peripheral checks at explicitly separated revisions. \\
 K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
 Board integration & PS/DMA board build routed and loaded through Linux at 100 MHz. \\
-Physical implementation & Archived 100 MHz bitstream met routed setup and hold timing. \\
+Routed timing & Archived 100 MHz bitstream met routed setup and hold timing. \\
 Board correctness & Exact full-test HAR logits in all seed-17 modes; Speech smoke cases passed. \\
 Measured benefit & Full HAR timing, six-case Arm reference and SOM rail telemetry; whole-board energy and controlled baselines pending. \\
 \bottomrule
