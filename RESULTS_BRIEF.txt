@@ -1,0 +1,27 @@
+EAT-FPGA Lite: numerical results in brief
+Results through December 16, 2026
+
+The KV260 processed 2,947 activity examples and 11,005 speech clips in each
+mode: 41,856 predictions total, using one training seed.
+
+Mode           Activity accuracy   Speech accuracy   Typical FPGA compute time
+Quality        93.48%              92.41%            284 ms / 287 ms
+Balanced       93.69%              91.14%            267 ms / 270 ms
+Energy-Saver   93.59%              91.11%            122 ms / 125 ms
+
+Times show activity / speech medians and exclude preprocessing, data transfer
+and model loading.
+
+Meaning: Energy-Saver runs about 2.3 times faster than Quality. Activity
+accuracy changes little in this seed; speech loses about 1.30 percentage points.
+The same-input audits report all 1,208,571 class scores matching the software
+reference. Exact calculation does not mean every predicted class is correct.
+
+On an older build, measured module energy fell from about 904 to 392 mJ per
+activity prediction and 911 to 399 mJ per speech prediction: roughly 56-57%
+less energy. This covers the module supply rail and repeated examples, not
+whole-board energy or the newer full-test build.
+
+The FPGA was 1.19-1.29 times faster than the existing single-core CPU reference
+on saved examples. Whole-board energy, optimized baselines and additional
+training seeds remain to be tested.
