@@ -3,7 +3,7 @@
 **Edit [EAT_FPGA_Lite.tex](EAT_FPGA_Lite.tex) at repository root.** This is the
 canonical manuscript, adapted from the ACM Small Standard Format source supplied
 on 11 December 2026. It replaces the previous modular writing source. All ten
-research-plan sections, the abstract, twelve tables, three figures, and twelve
+research-plan sections, the abstract, results tables, three figures, and twelve
 BibTeX records are in this one file. The bibliography is embedded in a
 `filecontents*` block; figures use TikZ/PGFPlots rather than external images.
 
@@ -68,33 +68,34 @@ calibration, alignment, independent/shared training budgets, historical
 ablations and robustness. Test partitions were already observed earlier;
 these are not fresh untouched-test results.
 
-Selected RTL simulations and cycle counts are separated by revision. The latest
-archived combined timing-fix RTL verifies HAR Quality's six exact logits in
-13,439,392 core cycles, with 17,974,016 tensor MAC products and zero saturations.
-The December 3 loaded-platform matrix remains historical, not reattributed to
-the latest implementation.
+Selected RTL simulations remain separated by revision. The latest OOC synthesis
+(`b5c6743`, Vivado 2025.2.1) uses 65,521 LUTs, 46,241 registers, 89 BRAM
+equivalents, 60 UltraRAM and 93 DSPs. At requested 5 ns, WNS is +0.016 ns,
+TNS zero and no setup endpoints fail. This is synthesis only.
 
-Latest integrated K26 OOC synthesis (`bda8b00`, Vivado 2025.2.1) uses 65,656 LUTs
-(56.06%), 45,419 registers (19.39%), 89 BRAM equivalents (61.81%), 60 UltraRAM
-blocks (93.75%) and 93 DSPs (7.45%). At requested 5 ns, setup WNS is −3.268 ns,
-TNS −818.592 ns and 1,220 endpoints fail. Resource fit is not timing closure.
-The separate PS/DMA board-build flow (`ed09653`) requests 100 MHz by default
-but is explicitly unrun in Vivado; no achieved board frequency is reported.
+The older complete PS/DMA build (`395aaba`, source `ed09653`) meets routed
+100 MHz timing (setup +0.317 ns, hold +0.010 ns). On KV260, six workload/mode
+cases passed three rounds: 18 inferences and 369 exact logit comparisons.
+HAR kernel times are 283.037 / 266.424 / 121.986 ms for Quality / Balanced /
+Energy-Saver; speech times are 285.614 / 269.019 / 124.583 ms.
+Host input-to-logits and model-load medians are separately reported in the paper.
+These tests cover two unique input tensors, not full-dataset board accuracy.
+Raw measurements: [board matrix](board/kv260/hardware-smoke/matrix/README.md).
+Paper provenance: [December 15 snapshot](paper/latex/data/physical_results_2026_12_15.json).
+Historical frozen snapshots retain their original date and scope.
 
 ## Work still required
 
-- Validate the new block design, complete integrated placement/routing and archive
-  setup/hold/resource reports at an explicitly chosen clock.
-- Generate and load a timing-clean bitstream, complete host/DMA bring-up, and check
-  full-test board predictions against the integer reference.
-- Measure batch-one kernel/end-to-end median and p95 latency, whole-board power,
-  energy per inference and uncertainty over independent windows.
-- Evaluate dense static W8A8, static W4A8 and the required dropping/RTS/exit hardware
-  ablations, plus the same-board Cortex-A53 INT8 baseline.
-- Replace the inaccurate initial cycle model with a calibrated model evaluated on
-  held-out configurations; complete fair prior-work comparisons and novelty review.
-- Finalize authors/CCS/rights and other submission reviews. No measured energy or
-  throughput advantage, completed board system or final novelty is asserted.
+- Route and test newer RTL at the chosen target clock; do not transfer the
+  100 MHz board results to the newer synthesis revision.
+- Run full-test board predictions against the integer reference in every mode.
+- Measure batch-one end-to-end median/p95 latency, whole-board power, energy
+  per inference and uncertainty over independent measurement windows.
+- Evaluate dense static W8A8, static W4A8 and dropping/RTS/exit ablations,
+  plus the same-board Cortex-A53 INT8 baseline.
+- Calibrate the inaccurate cycle model and complete fair prior-work comparisons.
+- Finalize authors/CCS/rights and submission review. Energy efficiency remains
+  unmeasured.
 
 ## Evidence and tooling
 

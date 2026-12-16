@@ -5,6 +5,12 @@ Reviewed from `mason/kv260-hardware-results`, commit
 This review checks the archived evidence; it is not a new board execution.
 Machine-readable values and source hashes are in [review_summary.json](review_summary.json).
 
+> Historical review of the first two runs. The later [six-case matrix](matrix/README.md)
+> extends coverage to both workloads and all three modes in three rounds
+> (18 inferences, 369 exact logits, two unique input tensors). Its host timing
+> measurements supersede the initial absence of host intervals below. The
+> paper provenance checker was repaired on main in `f7a1673`.
+
 ## Main finding
 
 The project has reached its first demonstrated on-board inference milestone:

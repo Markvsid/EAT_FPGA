@@ -67,6 +67,22 @@ def main():
     for path, expected in board['sources'].items():
         recorded = git_file(board['source_revision'], path)
         assert hashlib.sha256(recorded).hexdigest() == expected, path
+    physical = json.loads((PROJECT / 'data/physical_results_2026_12_15.json').read_text())
+    for path, expected in physical['source_sha256'].items():
+        assert hashlib.sha256((REPOSITORY / path).read_bytes()).hexdigest() == expected, path
+    matrix = json.loads((REPOSITORY / 'board/kv260/hardware-smoke/matrix/board-results.json').read_text())
+    assert len(matrix['runs']) == physical['runs'] == 18
+    assert sum(len(r['logits']) for r in matrix['runs']) == physical['logit_comparisons'] == 369
+    assert len({r['input_sha256'] for r in matrix['runs']}) == physical['unique_input_hashes'] == 2
+    import statistics
+    for case in {r['case'] for r in matrix['runs']}:
+        runs = [r for r in matrix['runs'] if r['case'] == case]
+        assert len(runs) == 3 and len({r['kernel_cycles'] for r in runs}) == 1
+        cells = (f"{runs[0]['kernel_cycles']:,} & "
+                 f"{runs[0]['kernel_cycles']/matrix['pl_clock_hz']*1000:.3f} & "
+                 f"{statistics.median(r['host_input_to_logits_seconds'] for r in runs)*1000:.3f} & "
+                 f"{statistics.median(r['model_load_seconds'] for r in runs)*1000:.3f}")
+        assert cells in main, f'Stale physical results row: {case}'
     if args.submission:
         editable = '\n'.join(uncomment(s) for s in source.values())
         assert r'\writingtask{' not in editable, 'Writing tasks remain'

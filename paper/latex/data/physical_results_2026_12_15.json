@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "board_results_available": true,
+  "matrix_source_revision": "c81ce4f",
+  "board_build_revision": "395aaba186a36a287ee2ada5cc7db814d452b288",
+  "latest_synthesis_source": "b5c6743",
+  "unique_input_hashes": 2,
+  "runs": 18,
+  "logit_comparisons": 369,
+  "full_test_board_accuracy_available": false,
+  "power_energy_available": false,
+  "source_sha256": {
+    "board/kv260/hardware-smoke/matrix/board-results.json": "c01cb6b4a1cdda0493b5b3fc751bb8e66c1f717fad9f71a7ffc515d0f74b9677",
+    "board/kv260/hardware-smoke/routed_timing.rpt": "9162a0539a39c6de544436666aa0fa0dcd9db7ef60e92a4afbc822d82b034747",
+    "board/kv260/hardware-smoke/routed_utilization.rpt": "7375ca5aed99511dd4ef11768d1109380a3fc867138dad8aa0a04ac20a771ae4",
+    "rtl/validation/kv260_wrapper_synthesis_2026_12_11_timing_met/README.md": "a4bdfcae45db5a3ce81670244901f7293af92abab6d12bf11d4d37ee43c41c06",
+    "rtl/validation/kv260_wrapper_synthesis_2026_12_11_timing_met/wrapper_synthesized_timing.rpt": "cf0c7c809009c647d9d24189534a71d5062add7c974896af358fc95b09120677",
+    "rtl/validation/kv260_wrapper_synthesis_2026_12_11_timing_met/wrapper_synthesized_utilization.rpt": "ae919a1f56a15acabf8989d5cf7177d5839179e5b5ac7f640e80b2c13463dddf",
+    "rtl/validation/kv260_wrapper_synthesis_2026_12_11_timing_met/wrapper_device_utilization.rpt": "97e3db13a61529ee0e155b384cd53c21cd3f254950ce25f157d933754a98d229"
+  }
+}

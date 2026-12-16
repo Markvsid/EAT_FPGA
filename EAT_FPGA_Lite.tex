@@ -158,21 +158,19 @@
 Compact edge Transformers expose a tradeoff between classification quality,
 precision, token count, and execution depth. We describe EAT-FPGA Lite, a
 four-block, width-128 encoder with four attention heads and three finite
-execution modes for activity recognition and speech classification. The design
-combines W8A8 or W4A8 projections, chronological groups of four tokens,
-importance-weighted summaries, and a mode-selected block-two exit. A fixed-point
-training forward is checked against an independent integer reference, while
-VHDL implements tensor operations, online attention, compaction, typed resident
-memory, and a host-controlled peripheral. Three-seed software test accuracy is
+execution modes for activity recognition and speech classification. The design combines mixed-precision projections, token summaries, and early
+exit. Fixed-point training is checked against an independent integer reference;
+VHDL implements the encoder and host peripheral. Three-seed software test accuracy is
 93.474 percent for activity recognition and 92.328 percent for speech in Quality
-mode. At a documented earlier RTL checkpoint, eight complete core and loaded
-peripheral simulations check 106 exact logits. Latest integrated synthesis on
-the K26 device estimates 56.06 percent total LUT use, 61.81 percent block RAM,
-and 93.75 percent UltraRAM. Worst setup slack remains negative at a requested
-5 ns. These results establish numerical correctness for verified cases and
-synthesis resource feasibility, while exposing remaining timing and scheduling
-bottlenecks. Routed feasibility, board correctness, and measured latency and
-energy benefits require subsequent implementation and controlled experiments.
+mode. Earlier RTL simulations check 106 exact logits. The latest integrated K26 synthesis fits device resources and meets the requested
+5 ns constraint with 0.016 ns setup slack; this is not routed timing. A separate
+older full-system build meets routed timing at 100 MHz. On a physical KV260,
+six workload/mode cases repeated three times produce 369 exact integer logit
+comparisons. Kernel times range from 121.99 to 285.61 ms at the reported
+99,999,999 Hz clock. Host input-to-logits intervals and model-loading times
+are recorded separately. These results establish execution of selected inputs
+on the target device. Full-test on-device accuracy, controlled baselines,
+and measured power and energy remain necessary to establish efficiency benefits.
 \end{abstract}
 
 \keywords{FPGA, compact Transformers, fixed-point inference, adaptive execution, token pruning}
@@ -180,12 +178,13 @@ energy benefits require subsequent implementation and controlled experiments.
 % classification tool. The template's all-zero example IDs are not valid terms.
 \maketitle
 
-\noindent\textbf{Internal working draft, 11 December 2026.}
-Author details and CCS terms require confirmation. Software, selected RTL
-simulations and out-of-context synthesis are documented below. A board build
-flow is now present, but routed implementation and board measurements remain
-pending. The synthesis evidence uses RTL revision \texttt{bda8b00}; the unrun
-board-integration flow was added at \texttt{ed09653}. This document is not a
+\noindent\textbf{Internal working draft, 15 December 2026.}
+Author details and CCS terms require confirmation. This draft includes frozen
+software results, revision-specific RTL simulations, 5 ns OOC synthesis at
+\texttt{b5c6743}, and physical KV260 results using the older 100 MHz build
+\texttt{395aaba} (source \texttt{ed09653}). These are distinct implementations;
+the newer RTL has not been routed or measured on the board. Full-test board
+accuracy and power/energy experiments remain outstanding. This is not a
 submission-ready or accepted article.
 
 % =====================================================================
@@ -219,7 +218,8 @@ online attention and a resident-memory peripheral, with exact saved-example
 checks under protocol stalls and recovery scenarios. Third, archived integrated
 synthesis exposes the distinction between arithmetic reduction, resource fit,
 and timing feasibility. The latest synthesized wrapper fits the device resource
-counts but still fails setup timing; the original analytical schedule also
+counts and meets 5 ns in synthesis; an older full-system build runs on the
+KV260 at 100 MHz. The original analytical schedule still
 substantially underpredicts simulated execution cycles.
 
 These are implementation and verification results, not a claim of measured
@@ -232,13 +232,12 @@ novelty claim for summaries or runtime modes is not justified by those features.
 The eventual accuracy--energy claim must instead be supported by matched
 same-board baselines and mechanism ablations.
 
-The presentation separates three evidence boundaries throughout: software
-classification and numerical equivalence, selected functional RTL simulations,
-and device-specific synthesis estimates. The first two establish behavior at
-their recorded checkpoints. The third establishes a resource candidate and
-identifies timing problems. None substitutes for final placement/routing or
-execution on the board. This separation also preserves unsuccessful iterations
-as evidence for the implementation decisions.
+The presentation separates software classification and numerical equivalence,
+selected RTL simulations, synthesis estimates, and physical board measurements.
+Each applies to its recorded source revision and test coverage. The board
+regression establishes selected-input execution, while full-test accuracy and
+energy measurements remain outstanding. Historical failures are retained as
+evidence for implementation decisions.
 
 % =====================================================================
 % Related Work
@@ -682,7 +681,7 @@ rose by 7.2\% over the same changes, so most of the increase lies outside the
 encoder core. Added latency in model-memory parameter reads from the
 registered request and access stages is a plausible cause, but it has not been
 isolated. These results are archived in
-\texttt{rtl/validation/kv260\_loaded\_cycles\_2026\_12\_11}, but they are not
+\path{rtl/validation/kv260_loaded_cycles_2026_12_11}, but they are not
 yet part of the paper's frozen evidence snapshots. Like the earlier counts, they are
 simulated cycles rather than measured latency.
 
@@ -722,7 +721,7 @@ exception is introduced to hide the current failing paths.
 % BEGIN EVIDENCE TABLE synthesis_resources.tex
 % Generated by scripts/refresh_evidence.py from hashed snapshots.
 \begin{table}
-\caption{Latest integrated OOC synthesis at requested 5 ns, RTL revision \texttt{bda8b00}, Vivado 2025.2.1. LUTs as logic and memory are subsets of total LUTs. These are synthesis estimates, not routed or board results.}
+\caption{Historical integrated OOC synthesis at requested 5 ns, RTL revision \texttt{bda8b00}, Vivado 2025.2.1. LUTs as logic and memory are subsets of total LUTs. These are synthesis estimates, not routed or board results.}
 \label{tab:resources}
 \centering
 \begin{tabular}{lrrr}
@@ -741,7 +740,7 @@ DSP blocks & 93 & 1,248 & 7.45 \\
 \end{table}
 % END EVIDENCE TABLE synthesis_resources.tex
 
-Table~\ref{tab:resources} reports the latest complete integrated synthesis at
+Table~\ref{tab:resources} reports the 9 December integrated synthesis snapshot at
 RTL revision \texttt{bda8b00}. The report archive at \texttt{edcdca8} also
 records identical RTL fingerprints at \texttt{a5ae73c}. Total LUT use is
 65,656, including 10,896 LUTs as memory. UltraRAM is the tightest reported
@@ -753,7 +752,7 @@ routability.
 % BEGIN EVIDENCE TABLE synthesis_progress.tex
 % Generated by scripts/refresh_evidence.py from hashed snapshots.
 \begin{table}
-\caption{Integrated synthesis progression, all requesting 5 ns. Negative setup slack persists. Revisions change architecture and cycle counts; this is an engineering history, not a controlled mechanism ablation.}
+\caption{Historical integrated synthesis progression through 9 December, all requesting 5 ns. These runs failed setup timing. Revisions change architecture and cycle counts; this is an engineering history, not a controlled mechanism ablation.}
 \label{tab:synthesis-progress}
 \centering
 \begin{tabular}{lrrrr}
@@ -777,15 +776,15 @@ completed run exceeded logic LUT capacity; subsequent runs fit the reported
 resource counts. This history is not a controlled ablation, because several
 changes alter scheduling and storage simultaneously.
 
-The latest run takes about 5 min 49 s overall and records no Vivado errors or
+The 9 December run takes about 5 min 49 s overall and records no Vivado errors or
 critical warnings. Its minimum sampled available physical memory is 14,010 MiB.
 The monitored flow retains a 6 GiB low-memory stop, one-second sampling and a
 60-minute wrapper timeout. Absence of a tool error is not a timing acceptance
 criterion: worst setup slack is $-3.268$ ns, total negative slack is
 $-818.592$ ns and 1,220 setup endpoints fail. Synthesis minimum hold slack is
-$+0.027$ ns; routed hold remains unverified.
+$+0.027$ ns; routed hold for this OOC boundary was not measured.
 
-The worst remaining group is sequencer-to-tensor dimension/control logic
+At that checkpoint the worst group is sequencer-to-tensor dimension/control logic
 ($-3.268$ ns). Other groups include attention-result storage to tensor input
 ($-1.770$ ns), resident-memory counts and region-limit bookkeeping ($-1.398$ ns),
 QKV response logic ($-0.811$ ns), and smaller sequencer-to-storage paths.
@@ -795,8 +794,8 @@ change is not part of this measured revision.
 
 Earlier isolated attention and compactor routes had nonnegative internal slack
 at 5 ns. Their OOC boundary and absent board I/O delays preclude treating them
-as full-platform or board timing closure. No integrated routed checkpoint,
-bitstream, deployed host driver or achieved board clock is claimed.
+as full-platform or board timing closure. The subsequent full-system route and physical measurements below use a separate
+100 MHz build and do not establish 5 ns full-platform timing closure.
 
 \subsection{Board Integration Build Flow}
 A subsequent source addition (\texttt{ed09653}) provides a VHDL-93 interface
@@ -830,8 +829,8 @@ during bitstream generation. The exported hardware handoff records a PL clock of
 identities beginning \texttt{7d908ca0} and \texttt{e84e7bd9}, respectively.
 The routed timing, utilization, and route-status reports are archived in
 \texttt{board/kv260/hardware-smoke}. The 100 MHz board build met routed
-setup and hold timing, with a 0.010 ns hold margin. The 5 ns OOC timing
-target remains open.
+setup and hold timing, with a 0.010 ns hold margin. The 5 ns
+full-system target remains open; newer OOC synthesis meets 5 ns as reported below.
 
 \paragraph{Update: on-board inference smoke test (15 December).}
 We loaded the archived 100 MHz build (\texttt{395aaba}) through Linux on a
@@ -841,8 +840,8 @@ vector. Two recorded runs each matched all six integer reference logits
 exactly and reported 28{,}303{,}677 kernel cycles. The Linux clock framework
 reported 99{,}999{,}999 Hz for the fabric clock, corresponding to approximately
 283.04 ms of kernel execution. The reproduction files and console results are
-in \texttt{board/kv260/hardware-smoke}. Full-dataset board accuracy, end-to-end
-host latency, and board power or energy remain pending.
+in \texttt{board/kv260/hardware-smoke}. Full-dataset board accuracy, complete preprocessing-to-output latency, and
+board power or energy remain pending; later host transfer intervals follow below.
 
 \paragraph{Update: six-case board regression (15 December).}
 On the same archived build and at the same PL clock, we exercised one
@@ -854,6 +853,89 @@ the kernel cycle counts. Approximate HAR kernel times were 283.04,
 were 285.61, 269.02, and 124.58 ms. The run-level results and host-side
 timing intervals are archived in \texttt{board/kv260/hardware-smoke/matrix}.
 
+
+\begin{table}
+\caption{Physical KV260 results, older 100 MHz build, seed 17. Each row uses
+one saved input repeated three times; all logits match. Host and load columns
+are medians of three runs, in milliseconds.}
+\label{tab:board-matrix}\centering
+\begin{tabular}{lrrrr}
+\toprule
+Case & Kernel cycles & Kernel ms & Host ms & Load ms \\
+\midrule
+HAR Quality & 28,303,677 & 283.037 & 284.067 & 13.731 \\
+HAR Balanced & 26,642,426 & 266.424 & 266.757 & 11.383 \\
+HAR Energy-Saver & 12,198,568 & 121.986 & 123.276 & 10.170 \\
+Speech Quality & 28,561,404 & 285.614 & 286.226 & 13.733 \\
+Speech Balanced & 26,901,861 & 269.019 & 269.953 & 11.375 \\
+Speech Energy-Saver & 12,458,331 & 124.583 & 125.436 & 10.168 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The kernel interval uses hardware cycles divided by 99,999,999 Hz. Host time
+spans input DMA through output readback; it excludes model loading,
+preprocessing and presentation. Load time includes model DMA and arming;
+each run reloads its model. Three repeats are insufficient for a reliable
+p95 estimate or population-level uncertainty. There are two unique input
+hashes across the six cases, not eighteen independent test examples.
+Energy-Saver kernel time is 56.90\% lower than Quality for this HAR input
+and 56.38\% lower for this Speech input. These are within-build timing
+comparisons of mode configurations, not isolated mechanism effects or energy
+savings. No sustained-throughput claim follows from these sequential runs.
+
+\begin{table}
+\caption{Routed full PS/DMA system at 100 MHz, older source \texttt{ed09653}.
+These resources include infrastructure omitted from OOC synthesis.}
+\label{tab:routed-resources}\centering
+\begin{tabular}{lrrr}
+\toprule
+Resource & Used & Available & Use (\%) \\
+\midrule
+LUT & 68,603 & 117,120 & 58.57 \\
+Registers & 50,948 & 234,240 & 21.75 \\
+BRAM tile equivalents & 94 & 144 & 65.28 \\
+UltraRAM & 60 & 64 & 93.75 \\
+DSP & 93 & 1,248 & 7.45 \\
+Occupied CLBs & 13,315 & 14,640 & 90.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The routed reports record zero failing setup/hold endpoints, setup slack
+$+0.317$ ns and hold slack $+0.010$ ns. UltraRAM capacity and occupied CLBs
+leave limited placement headroom. The timing report states that
+\texttt{report\_methodology} was not run; this is not a complete methodology signoff.
+
+\paragraph{Latest OOC synthesis and functional checks (11 December).}
+Revision \texttt{b5c6743} registers the tensor read limit after earlier
+model-memory, activation and QKV pipeline changes. Its Vivado 2025.2.1
+reports are archived under \texttt{rtl/validation/} in the
+\path{kv260_wrapper_synthesis_2026_12_11_timing_met} directory.
+All 56 recorded source hashes match the run record.
+\begin{table}
+\caption{Latest integrated OOC synthesis, \texttt{b5c6743}, requested 5 ns.
+Synthesis estimates do not establish a routed or achieved 200 MHz clock.}
+\label{tab:latest-synth}\centering
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Total LUT (logic + memory) & 65,521 (55.94\%) \\
+Registers & 46,241 (19.74\%) \\
+BRAM equivalents & 89 (61.81\%) \\
+UltraRAM & 60 (93.75\%) \\
+DSP & 93 (7.45\%) \\
+Setup WNS / TNS / failing & $+0.016$ ns / 0 / 0 \\
+Minimum hold slack & $+0.025$ ns \\
+\bottomrule
+\end{tabular}
+\end{table}
+The archived GHDL record reports 51 entities and five packages elaborated,
+14 fast suites passed, and exact logits for HAR Quality core inference
+(13,537,710 cycles), loaded HAR Energy-Saver (12,238,536 cycles), and
+loaded Speech Energy-Saver checkerboard stress (12,499,215 cycles,
+320 saturations). These counts belong to newer RTL and must not be paired
+with the older board build's measured clock to imply measured performance.
+
 \begin{table}
 \caption{Evidence readiness through the 15 December board smoke test. Source availability,
 functional verification and physical measurement are separate milestones.}
@@ -864,7 +946,7 @@ Milestone & Current evidence \\\midrule
 Software training/test & Frozen three-seed HAR and speech results; independent and shared families. \\
 Integer agreement & Recorded trace/logit agreement; test partitions already observed. \\
 Functional RTL & Selected core and loaded-peripheral checks at explicitly separated revisions. \\
-K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
+K26 OOC synthesis & Resource fit; latest revision meets requested 5 ns in synthesis only. \\
 Board integration & PS/DMA board build routed and loaded through Linux at 100 MHz. \\
 Physical implementation & Archived 100 MHz bitstream met routed setup and hold timing. \\
 Board correctness & Six HAR/Speech mode cases passed in three board rounds; full-test accuracy pending. \\
@@ -1023,8 +1105,8 @@ Speech & Energy-Saver & $90.638 \pm 0.614$ & $90.616 \pm 0.575$ \\
 Table~\ref{tab:legacy-stages} retains the earlier numerical-stage comparison,
 including FP32 controls with the original additional fine-tuning budget. Similar
 accuracy does not establish equal predictions: the legacy and fixed integer
-forwards can disagree even when their aggregate accuracies are close. The
-aligned-family results use their validation-selected checkpoints and must not
+forwards can disagree even when their aggregate accuracies are close. Results for the
+aligned family use their validation-selected checkpoints and must not
 be substituted into the legacy comparison as if weights and arithmetic were
 unchanged. In particular, later speech checkpoint selection changes some values.
 
@@ -1169,13 +1251,13 @@ Speech stress & 1 & 9,838,180 & 35 \\
 % END EVIDENCE TABLE loaded_cycles.tex
 
 
-The latest combined timing-fix RTL passes structural checks for 51 entities
+The earlier combined timing-fix RTL (\texttt{bda8b00}) passes structural checks for 51 entities
 and five packages, all 14 functional suites, one full HAR Quality core case,
 and a loaded HAR Energy-Saver case. Quality produces six exact logits,
 17,974,016 tensor products and zero saturations in 13,439,392 core cycles.
 This is about 7.2\% more cycles than the December 3 Quality core run; pipelining
 improves combinational paths at a scheduling cost. Hosted RTL checks passed at
-the same RTL revision associated with the latest archived synthesis. The full
+the same RTL revision associated with the historical synthesis snapshot. The full
 December 3 loaded-cycle matrix has not been remeasured on that source, so
 Table~\ref{tab:loaded-cycles} remains explicitly historical.
 
@@ -1207,15 +1289,16 @@ while remaining negative.}
 \label{fig:synthesis-progress}
 \end{figure}
 Figure~\ref{fig:synthesis-progress} and Tables~\ref{tab:resources}
-and~\ref{tab:synthesis-progress} show that the initial host-memory and logic-fit
-problems have been narrowed to a fitting synthesis candidate with unresolved
-setup paths. UltraRAM utilization remains high. Synthesis is an important
+and~\ref{tab:synthesis-progress} preserve the earlier host-memory, logic-fit
+and timing problems. Subsequent pipelining meets the 5 ns synthesis constraint
+in Table~\ref{tab:latest-synth}; Table~\ref{tab:board-matrix} uses older RTL. UltraRAM utilization remains high. Synthesis is an important
 feasibility step, but neither an achieved Fmax nor a complete implemented
 system. Physical optimization, routing, final system clocks and board execution
 can change the outcome.
 
 \subsection{Required Board Experiments}
-No current table reports measured FPGA latency, watts or joules. The final
+Table~\ref{tab:board-matrix} reports measured kernel and limited host latency;
+no table reports measured watts or joules. The final
 experiment must compare three runtime modes, a separately synthesized dense
 static W8A8 baseline, static W4A8, W4A8 plus dropping, dropping plus RTS, and RTS
 plus early exit. The dense runtime Quality path includes adaptive infrastructure
@@ -1233,7 +1316,7 @@ of completed inferences; idle-subtracted values are secondary and separately
 labeled. Full-test board logits and class predictions must be checked before
 claiming task accuracy or energy benefits.
 
-\writingtask{measurement and paper leads}{Complete routed resource/timing and
+\writingtask{measurement and paper leads}{Route the newer RTL at the target clock and collect
 full-test board results; populate the controlled hardware ablations, CPU
 baseline, accuracy--energy Pareto and uncertainty analysis. Complete the current
 nearest-work/patent review and fair quantitative comparison. These measurements
@@ -1244,10 +1327,12 @@ cannot be inferred from the software accuracies or synthesis counts above.}
 % =====================================================================
 \section{Limitations and Discussion}
 \label{sec:limitations}
-The strongest current claims are exact software numerical alignment at the
-recorded trace points, selected functional RTL correctness, and device-specific
-synthesis resource estimates. Setup timing still fails at the requested 5 ns,
-and neither complete routed implementation nor board correctness is established.
+The current evidence establishes exact software numerical alignment at recorded
+trace points, selected functional RTL correctness, a 5 ns synthesis timing pass
+for newer RTL, and routed 100 MHz operation of an older build on six saved
+workload/mode cases. The board cases cover only two distinct input tensors,
+one per workload, repeated across modes and rounds. They do not establish
+full-test board accuracy or 200 MHz full-system timing closure.
 The energy-oriented mode names and lower operation counts are not measurements
 of energy savings. The initial analytical schedule remains far outside the
 required prediction tolerance.
@@ -1288,13 +1373,16 @@ for both activity and speech tasks and exact alignment with an independent
 integer reference. Selected core and loaded-platform simulations verify logits
 and protocol behavior at documented revisions. Timing-driven storage and
 pipeline changes produce an integrated synthesis candidate within K26 resource
-counts, while setup violations and additional cycles expose remaining costs.
+counts and with positive setup slack at a requested 5 ns; route validation of
+that revision remains necessary. An older complete PS/DMA design meets routed
+timing at 100 MHz and executes six saved workload/mode cases in three rounds,
+with all 369 logit comparisons exact.
 
 The current evidence supports a numerical and implementation feasibility study,
-not a completed energy-efficiency claim. A PS/DMA board-build flow is present
-but still requires validation. The decisive next result is a timed,
-physically integrated board system with full-test correctness and controlled
-latency/energy comparisons. Until those measurements exist, reported accuracy,
+not a completed energy-efficiency claim. The physical board results establish limited
+input correctness and kernel timing, with model loading and host transfer
+intervals reported separately. The decisive next experiments are full-test
+board correctness and controlled latency/energy comparisons. Until those measurements exist, reported accuracy,
 cycle counts and synthesis estimates retain their distinct boundaries.
 
 \section*{Ethics and Privacy Statement}
