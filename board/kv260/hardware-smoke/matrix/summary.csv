@@ -1,0 +1,7 @@
+Case,Bank,Exact logits per run,Kernel cycles,Kernel ms,Host input-to-logits median ms,Model load median ms
+har_quality_seed17,0,6,28303677,283.037,284.067,13.731
+har_balanced_seed17,1,6,26642426,266.424,266.757,11.383
+har_energy_saver_seed17,2,6,12198568,121.986,123.276,10.170
+speech_quality_seed17,0,35,28561404,285.614,286.226,13.733
+speech_balanced_seed17,1,35,26901861,269.019,269.953,11.375
+speech_energy_saver_seed17,2,35,12458331,124.583,125.436,10.168

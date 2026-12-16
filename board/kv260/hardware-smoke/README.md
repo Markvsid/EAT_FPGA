@@ -54,3 +54,11 @@ sudo python3 -u kv260_smoke_coherent.py
 The test uses bank 0 and assumes exclusive access to EAT and its DMA.
 Skip insmod for a repeat run if /dev/eat_dma_buffer already exists.
 After rebooting, check the active overlay and reload the module.
+
+## One-command demo after board preparation
+
+After installing the firmware package and building the helper and MMIO library
+above, run `sudo bash ~/eat-kv260-bringup/run-demo.sh` from the serial console.
+This script loads EAT if the starter-kit overlay is active, loads the helper
+module as needed, and runs the original HAR Quality test. We verified it after
+restoring the starter-kit overlay and removing the helper module.
