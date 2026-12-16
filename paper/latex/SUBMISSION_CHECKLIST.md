@@ -27,11 +27,15 @@ The controlling Word research plan remains authoritative for project evidence.
 ## Project evidence still required
 
 - [ ] Complete the current novelty/nearest-work and patent review.
-- [ ] Demonstrate target resource feasibility and post-route timing at a recorded
-  clock; archive per-block costs, particularly RTS and mode control.
-- [ ] Establish board correctness on the full test sets and report accuracy across
-  three seeds per mode/workload with consistent numerical-stage comparisons.
-- [ ] Measure all modes, dense static RTL and the same-board Cortex-A53 baseline.
+- [x] Demonstrate full-system resource feasibility and post-route timing at 100 MHz.
+- [ ] Archive controlled per-block costs, particularly RTS and mode control.
+- [x] Establish full-test board correctness and accuracy for both workloads in all
+  seed-17 modes, retaining the original Speech discrepancy and same-input audit.
+- [ ] Repeat board tests across additional seeds and archive complete Speech replay
+  input/reference arrays and the preparation root cause.
+- [x] Measure full-partition FPGA latency in all modes and a six-fixture single-core
+  Cortex-A53 reference comparison.
+- [ ] Measure dense static RTL and a fair optimized CPU baseline.
 - [ ] Measure board ablations (a)–(e) for precision, dropping, RTS and early exit.
 - [ ] Report declared accelerator/end-to-end boundaries, median/p95 latency,
   whole-board watts/joules and repeat-window uncertainty with raw traces.
@@ -53,18 +57,23 @@ scientific, accessibility, reference or policy review.
 - [x] Training/calibration, independent fixed-point forward and gradient limits.
 - [x] Historical numerical-stage and paired-seed software ablation results.
 - [x] Version-separated core/loaded simulation coverage, counters and cycles.
-- [x] Three integrated synthesis checkpoints, latest resources and failing timing.
+- [x] Historical synthesis progression, latest 5 ns synthesis pass, and routed
+  100 MHz full-system resources and timing.
+- [x] Full HAR/Speech board accuracy, kernel medians and host median/p95 latency.
+- [x] Older-build SOM-rail power/energy across five repeated-fixture windows per case.
+- [x] Same-board single-core Arm fixture comparison with matched class scores.
 - [x] Hashed source snapshots, generated tables and two reproducible vector plots.
 - [x] Explicit negative results, previously observed-test disclosure and limits.
 
 These checks record manuscript content, not passage of the research gates.
-The remaining hardware measurements are described as a protocol rather than
-filled with estimates. Author identities remain deferred.
+Whole-board energy, controlled baselines and ablations remain described as a
+protocol. SOM energy has a narrower rail/build/input boundary. Author identities
+remain deferred.
 
 ## December 11 source and board-flow update
 
 - [x] Consolidate the supplied ACM Small template into root `EAT_FPGA_Lite.tex`,
   with embedded bibliography and editable figures for a one-file Overleaf transfer.
 - [x] Record the new PS/DMA block-design/build source at `ed09653` as unrun.
-- [ ] Validate that board design in Vivado; its default 100 MHz is a requested
-  clock, not a timing result or an achieved board frequency.
+- [x] Subsequent dated evidence validates complete 100 MHz routes and physical
+  operation. Preserve the December 11 source-only snapshot as historical.

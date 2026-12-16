@@ -16,6 +16,8 @@ wrapper that includes the root file; the build helper stages a complete copy.
 | Path | Purpose |
 | --- | --- |
 | `data/` | Frozen numerical evidence, provenance and original synthesis reports |
+| `data/physical_2026_12_16/` | Dated full-test, CPU, rail-power and implementation snapshots with source hashes |
+| `scripts/physical_evidence.py` | Generates current physical result tables and checks source provenance |
 | `data/board_integration.json` | 11 December snapshot: unrun status of the PS/DMA build flow and its source hashes at `source_revision` |
 | `tables/` | Generated reference tables checked against the root's embedded blocks |
 | `scripts/inline_figures.py` | Deterministic PGFPlots code from frozen accuracy/synthesis data |

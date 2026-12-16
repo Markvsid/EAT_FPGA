@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-16",
+  "evidence_revision": "da1fcca",
+  "board_source": "0420fff",
+  "power_build": "395aaba",
+  "latest_synthesis_source": "b5c6743",
+  "board_seed": 17,
+  "board_clock_hz": 99999999,
+  "test_partitions_previously_observed": true,
+  "whole_board_energy_available": false,
+  "speech_same_input_audit": "published_full_comparison_summary; raw board logs archived; full replay input/reference arrays not in these paper snapshots",
+  "snapshots": {
+    "har.json": {
+      "source": "board/kv260/build-evidence/0420fff/report/har-holdout-summary.json",
+      "sha256": "6663e3d25bfc39ca9e58d0137240147ff2a1de58c86d6df20973539ae1cfa248"
+    },
+    "speech.json": {
+      "source": "board/kv260/build-evidence/0420fff/report/speech/speech-holdout-summary.json",
+      "sha256": "ee4d23e46db284ce9f9f23fe6681ac81babe8958a11f5fea628eb61ddb555d67"
+    },
+    "speech_audit.json": {
+      "source": "board/kv260/build-evidence/0420fff/report/speech/speech-same-input-full-audit.json",
+      "sha256": "59e4216f0834800d51267e6c8af36e482bfb5f291b549916f1d6869cc211c98f"
+    },
+    "speech_replay.json": {
+      "source": "board/kv260/build-evidence/0420fff/report/speech/speech-replay-summary.json",
+      "sha256": "2c57fe9ba779478b9384be45086f55e76c9a5ed84d3a29bdbb43115bb269eeeb"
+    },
+    "power.json": {
+      "source": "board/kv260/build-evidence/0420fff/report/som-power-summary.json",
+      "sha256": "1cd089fd2fb4d13c2f31945fb8a7bfb07a7d1b3c6f51ea27faac8cfef3aa1174"
+    },
+    "arm.json": {
+      "source": "board/kv260/build-evidence/0420fff/report/arm-reference-summary.json",
+      "sha256": "160c6618014baddfa04260514294f6e825b831b45be042db7b51e76c450e0abb"
+    },
+    "board_timing.rpt": {
+      "source": "board/kv260/build-evidence/0420fff/routed_timing.rpt",
+      "sha256": "7012217e98cfe52284b79969b8f15a3f895b51bd8fed9b375b5afc8c8b2c6c42"
+    },
+    "board_utilization.rpt": {
+      "source": "board/kv260/build-evidence/0420fff/routed_utilization.rpt",
+      "sha256": "04e8ee744921b3cd93198dab84c426294ed92372e83bc9d7ce6aea67ede42301"
+    },
+    "synthesis_timing.rpt": {
+      "source": "rtl/validation/kv260_wrapper_synthesis_2026_12_11_timing_met/wrapper_synthesized_timing.rpt",
+      "sha256": "cf0c7c809009c647d9d24189534a71d5062add7c974896af358fc95b09120677"
+    },
+    "synthesis_utilization.rpt": {
+      "source": "rtl/validation/kv260_wrapper_synthesis_2026_12_11_timing_met/wrapper_device_utilization.rpt",
+      "sha256": "97e3db13a61529ee0e155b384cd53c21cd3f254950ce25f157d933754a98d229"
+    }
+  },
+  "additional_source_sha256": {
+    "board/kv260/build-evidence/0420fff/report/report-board-0420fff.tar.gz": "37bbbce3cbd7a7dc78d2e3a7be97ee12eefaaaebdd20855b9d8b7e9497a40a69",
+    "board/kv260/build-evidence/0420fff/report/speech/speech-board-final-0420fff.tar.gz": "cb7974e31706293260325d988e03c6f48512d9ca7252d67ac0ab9d60091c00a7",
+    "board/kv260/build-evidence/0420fff/report/arm-reference.log": "f882cf9711aca24b18d9e30d312cce6d988b247ab2e142cf1843db62a59434da",
+    "board/kv260/build-evidence/0420fff/smoke-results.json": "c88ecb86d04da33948067263e47d463254bb2248ae55d0ce3b8670cd34556641",
+    "board/kv260/build-evidence/0420fff/report/summarize_som_power.py": "a67d73dddc190d4d212cc6170845907b50d5c2e666804a119555395340b8c5a6",
+    "rtl/validation/kv260_wrapper_synthesis_2026_12_11_timing_met/README.md": "a4bdfcae45db5a3ce81670244901f7293af92abab6d12bf11d4d37ee43c41c06",
+    "rtl/validation/windows_report_2026_12_15/README.md": "97d31d7ee14471c9a2a4fa17c59d4ebabdd7ee539df4b188aa9a3de4810ca603"
+  }
+}

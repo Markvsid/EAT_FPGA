@@ -1,0 +1,67 @@
+{
+  "cpu": {
+    "kernel": "5.15.0-1027-xilinx-zynqmp",
+    "machine": "aarch64",
+    "cpu_affinity": [
+      0
+    ],
+    "numpy": "1.21.5",
+    "threads": 1,
+    "warmup_per_case": 3,
+    "windows": 5,
+    "inferences_per_window": 10,
+    "window_gap_seconds": 1,
+    "model_load_included": false,
+    "native_compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0"
+  },
+  "fixture_comparison": [
+    {
+      "case": "har_quality_seed17",
+      "arm_inferences": 50,
+      "arm_exact_logit_comparisons": 300,
+      "arm_median_ms": 362.9696855,
+      "arm_p95_ms": 366.070061,
+      "fpga_smoke_median_host_input_to_logits_ms": 285.08367199998474
+    },
+    {
+      "case": "har_balanced_seed17",
+      "arm_inferences": 50,
+      "arm_exact_logit_comparisons": 300,
+      "arm_median_ms": 330.0748615,
+      "arm_p95_ms": 332.841759,
+      "fpga_smoke_median_host_input_to_logits_ms": 267.77169800001843
+    },
+    {
+      "case": "har_energy_saver_seed17",
+      "arm_inferences": 50,
+      "arm_exact_logit_comparisons": 300,
+      "arm_median_ms": 158.766018,
+      "arm_p95_ms": 161.271793,
+      "fpga_smoke_median_host_input_to_logits_ms": 123.24192300002323
+    },
+    {
+      "case": "speech_quality_seed17",
+      "arm_inferences": 50,
+      "arm_exact_logit_comparisons": 1750,
+      "arm_median_ms": 346.150732,
+      "arm_p95_ms": 350.784099,
+      "fpga_smoke_median_host_input_to_logits_ms": 287.1595419999835
+    },
+    {
+      "case": "speech_balanced_seed17",
+      "arm_inferences": 50,
+      "arm_exact_logit_comparisons": 1750,
+      "arm_median_ms": 322.4832705,
+      "arm_p95_ms": 325.677027,
+      "fpga_smoke_median_host_input_to_logits_ms": 270.903938999993
+    },
+    {
+      "case": "speech_energy_saver_seed17",
+      "arm_inferences": 50,
+      "arm_exact_logit_comparisons": 1750,
+      "arm_median_ms": 156.494265,
+      "arm_p95_ms": 157.427394,
+      "fpga_smoke_median_host_input_to_logits_ms": 125.36288399999762
+    }
+  ]
+}

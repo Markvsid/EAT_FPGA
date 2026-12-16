@@ -44,8 +44,8 @@ def generated_tables():
     result['shared_accuracy.tex']=table('Shared HAR family on the previously observed full test partition; mean $\\pm$ sample SD over three seeds. Training budgets differ from the independent family.', 'tab:shared', 'lc', 'Mode & Accuracy (\\%)', [f"{title} & ${float(shared[mode]['accuracy_percent']):.3f} \\pm {float(shared[mode]['accuracy_sd_points']):.3f}$" for mode,title in [('quality','Quality'),('balanced','Balanced'),('energy_saver','Energy-Saver')]])
     latest=synthesis()[-1]
     labels=[('lut','Total LUTs'),('logic','LUTs as logic'),('lutram','LUTs as memory'),('ff','Registers'),('bram','RAMB36 equivalents'),('uram','UltraRAM blocks'),('dsp','DSP blocks')]
-    result['synthesis_resources.tex']=table('Latest integrated OOC synthesis at requested 5 ns, RTL revision \\texttt{bda8b00}, Vivado 2025.2.1. LUTs as logic and memory are subsets of total LUTs. These are synthesis estimates, not routed or board results.', 'tab:resources', 'lrrr', 'Resource & Used & Available & Use (\\%)', [f"{label} & {latest['resources'][key]['used']:,} & {latest['resources'][key]['capacity']:,} & {latest['resources'][key]['percent']:.2f}" for key,label in labels])
-    result['synthesis_progress.tex']=table('Integrated synthesis progression, all requesting 5 ns. Negative setup slack persists. Revisions change architecture and cycle counts; this is an engineering history, not a controlled mechanism ablation.', 'tab:synthesis-progress','lrrrr', 'Revision & LUT (\\%) & WNS (ns) & TNS (ns) & Failing', [f"\\texttt{{{r['revision']}}} & {r['resources']['lut']['percent']:.2f} & {r['wns']:.3f} & {r['tns']:.1f} & {r['failing_endpoints']:,}" for r in synthesis()])
+    result['synthesis_resources.tex']=table('Historical 9 December OOC synthesis at requested 5 ns, RTL revision \\texttt{bda8b00}, Vivado 2025.2.1. LUTs as logic and memory are subsets of total LUTs. These are synthesis estimates, not routed or board results.', 'tab:resources', 'lrrr', 'Resource & Used & Available & Use (\\%)', [f"{label} & {latest['resources'][key]['used']:,} & {latest['resources'][key]['capacity']:,} & {latest['resources'][key]['percent']:.2f}" for key,label in labels])
+    result['synthesis_progress.tex']=table('Historical synthesis progression through 9 December, all requesting 5 ns. These runs failed setup timing. Revisions change architecture and cycle counts; this is an engineering history, not a controlled mechanism ablation.', 'tab:synthesis-progress','lrrrr', 'Revision & LUT (\\%) & WNS (ns) & TNS (ns) & Failing', [f"\\texttt{{{r['revision']}}} & {r['resources']['lut']['percent']:.2f} & {r['wns']:.3f} & {r['tns']:.1f} & {r['failing_endpoints']:,}" for r in synthesis()])
     records=[]
     for name in ['connected_quality_dec03','connected_balanced_dec03','connected_resident_dec03','connected_stress_dec03']:
         records += json.loads((PROJECT/'data/followup'/f'{name}_results.json').read_text())['cases']
@@ -82,10 +82,14 @@ def generated_tables():
                 cells.append(f"${statistics.mean(vals):.3f} \\pm {statistics.stdev(vals):.3f}$" if vals else '--')
             body.append(f"{label} & {title} & "+' & '.join(cells))
     result['legacy_stages.tex']=table('Historical numerical-stage comparison on previously observed test sets, mean $\\pm$ sample SD over three seeds. Mode PyTorch uses the legacy dynamic fake-quantized forward; integer uses its fixed deployment export. The FP32 control has a matched additional fine-tuning budget within each workload. These checkpoints precede alignment; speech values can differ from Table~\\ref{tab:software-accuracy}.', 'tab:legacy-stages','llcc','Workload & Mode & Legacy PyTorch & Integer export',body)
+    from physical_evidence import tables
+    result.update(tables(table))
     return result
 
 
 def check_snapshots():
+    from physical_evidence import check_physical_snapshots
+    check_physical_snapshots()
     sources=json.loads((PROJECT/'data/evidence_sources.json').read_text())
     for name,entry in sources['sources'].items():
         assert hashlib.sha256((PROJECT/'data'/name).read_bytes()).hexdigest()==entry['sha256'], name

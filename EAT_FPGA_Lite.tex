@@ -155,24 +155,23 @@
 \begin{document}
 \title[Adaptive Execution of Compact Edge Transformers]{EAT-FPGA Lite: Adaptive Execution of Compact Edge Transformers}
 \begin{abstract}
-Compact edge Transformers expose a tradeoff between classification quality,
-precision, token count, and execution depth. We describe EAT-FPGA Lite, a
-four-block, width-128 encoder with four attention heads and three finite
-execution modes for activity recognition and speech classification. The design
-combines W8A8 or W4A8 projections, chronological groups of four tokens,
-importance-weighted summaries, and a mode-selected block-two exit. A fixed-point
-training forward is checked against an independent integer reference, while
-VHDL implements tensor operations, online attention, compaction, typed resident
-memory, and a host-controlled peripheral. Three-seed software test accuracy is
-93.474 percent for activity recognition and 92.328 percent for speech in Quality
-mode. At a documented earlier RTL checkpoint, eight complete core and loaded
-peripheral simulations check 106 exact logits. Latest integrated synthesis on
-the K26 device estimates 56.06 percent total LUT use, 61.81 percent block RAM,
-and 93.75 percent UltraRAM. Worst setup slack remains negative at a requested
-5 ns. These results establish numerical correctness for verified cases and
-synthesis resource feasibility, while exposing remaining timing and scheduling
-bottlenecks. Routed feasibility, board correctness, and measured latency and
-energy benefits require subsequent implementation and controlled experiments.
+Compact edge Transformers trade classification accuracy against precision,
+token count and execution depth. EAT-FPGA Lite implements a four-block,
+width-128 encoder with three finite execution modes in VHDL for activity
+recognition and 35-class speech classification. Mixed-precision projections,
+group selection, residual summaries and a block-two exit share a resident-memory
+execution path. On a physical KV260 at approximately 100 MHz, each seed-17 mode
+processes all 2,947 activity windows and 11,005 speech clips. The recorded
+same-input audits match 1,208,571 integer class scores across 41,856 inferences.
+Quality achieves 93.48 percent activity accuracy and 92.41 percent speech
+accuracy. Energy-Saver reduces median kernel time by 56.91 and 56.39 percent,
+respectively, while speech accuracy falls by 1.30 percentage points. A separate
+older-build fixture experiment measures 56--57 percent lower system-on-module
+rail energy, with mean power near 3.18 W. Against the existing single-core Arm
+integer reference, fixture host latency improves by 1.19--1.29 times. These
+results establish full-partition execution for one seed and measured mode
+tradeoffs. Calibrated whole-board energy, optimized CPU comparisons and
+controlled hardware ablations remain necessary for a broader efficiency claim.
 \end{abstract}
 
 \keywords{FPGA, compact Transformers, fixed-point inference, adaptive execution, token pruning}
@@ -180,12 +179,13 @@ energy benefits require subsequent implementation and controlled experiments.
 % classification tool. The template's all-zero example IDs are not valid terms.
 \maketitle
 
-\noindent\textbf{Internal working draft, 11 December 2026.}
-Author details and CCS terms require confirmation. Software, selected RTL
-simulations and out-of-context synthesis are documented below. A board build
-flow has produced routed 100 MHz bitstreams. Selected on-board inference
-checks and kernel timings are available for the archived image. The synthesis evidence uses RTL revision \texttt{bda8b00}; the unrun
-board-integration flow was added at \texttt{ed09653}. This document is not a
+\noindent\textbf{Internal working draft, 16 December 2026.}
+Author details and CCS terms require confirmation. Full-test board accuracy and
+latency use source \texttt{0420fff} at approximately 100 MHz. SOM-rail energy
+uses the older build \texttt{395aaba}; 5 ns OOC synthesis uses source
+\texttt{b5c6743}. These evidence boundaries are distinct. Full-test board
+results cover seed 17; earlier software means cover three seeds. Whole-board
+energy and controlled baselines remain outstanding. This is not a
 submission-ready or accepted article.
 
 % =====================================================================
@@ -219,11 +219,13 @@ online attention and a resident-memory peripheral, with exact saved-example
 checks under protocol stalls and recovery scenarios. Third, archived integrated
 synthesis exposes the distinction between arithmetic reduction, resource fit,
 and timing feasibility. The latest synthesized wrapper fits the device resource
-counts but still fails setup timing; the original analytical schedule also
-substantially underpredicts simulated execution cycles.
+counts and meets a 5 ns synthesis constraint. A full PS/DMA implementation
+routes and executes at 100 MHz. Full-partition board tests now establish
+same-input numerical agreement for both tasks at seed 17; the original
+analytical schedule still substantially underpredicts execution cycles.
 
-These are implementation and verification results, not a claim of measured
-energy efficiency. Token sparsification, merging, and aggregation already have
+The current measurements support restricted mode tradeoffs, while a general
+energy-efficiency claim still requires controlled whole-board comparisons. Token sparsification, merging, and aggregation already have
 substantial prior art\cite{arxiv210602034,arxiv220207800,arxiv221009461,arxiv231201026},
 including FPGA implementations\cite{arxiv240314047,arxiv260322867}.
 Our specific experimental object is a small temporal/audio encoder with fixed
@@ -232,13 +234,12 @@ novelty claim for summaries or runtime modes is not justified by those features.
 The eventual accuracy--energy claim must instead be supported by matched
 same-board baselines and mechanism ablations.
 
-The presentation separates three evidence boundaries throughout: software
-classification and numerical equivalence, selected functional RTL simulations,
-and device-specific synthesis estimates. The first two establish behavior at
-their recorded checkpoints. The third establishes a resource candidate and
-identifies timing problems. None substitutes for final placement/routing or
-execution on the board. This separation also preserves unsuccessful iterations
-as evidence for the implementation decisions.
+The evaluation separates software accuracy, functional RTL simulation, OOC
+synthesis estimates, and physical board measurements. The full-test accuracy
+and latency build differs from the older SOM-rail energy build. A separately
+recorded same-input Speech audit preserves discrepancies against the original
+frozen study instead of silently replacing its outputs. This separation retains
+unsuccessful iterations and limits each conclusion to its measured boundary.
 
 % =====================================================================
 % Related Work
@@ -530,7 +531,7 @@ structure in one combinational cycle.
 \begin{tikzpicture}[node distance=5mm, every node/.style={font=\small},
  box/.style={draw,rounded corners,align=center,minimum height=9mm,text width=9.5cm},
  >=Stealth]
-\node[box,dashed] (host) {Host preprocessing; PS/DDR and AXI DMA build flow unverified};
+\node[box,dashed] (host) {Host preprocessing; Linux PS/DDR and AXI DMA board integration};
 \node[box,below=of host] (control) {AXI-Lite registers, framed AXI streams, typed loader, bank identity/arming};
 \node[box,below=of control] (memory) {Resident constants: three compact model banks; input store and parameter arbiter};
 \node[box,below=of memory] (engine) {Sequencer and profile checker\\Shared tensor engine; vector operators; online attention; selector and RTS};
@@ -546,7 +547,7 @@ structure in one combinational cycle.
 implemented RTL functions; the dashed host/system box identifies the integration
 boundary. The arrows summarize functional transfers, not a claimed fully
 parallel physical interconnect.}
-\Description{A vertical block diagram links the unverified host and PS DMA system
+\Description{A vertical block diagram links the host and PS DMA system
 to implemented control and loading, resident model memory, shared compute and
 adaptive control, activation state banks, and serialized logits and counters.}
 \label{fig:architecture}
@@ -579,7 +580,7 @@ changing it requires renewed trace-level comparisons.
 \subsection{Storage Organization and Collisions}
 Resident constants occupy a compact physical space across three banks. The
 model store maps to 60 UltraRAM blocks and 48 RAMB36 equivalents in isolated
-reports; the latest integrated design uses 89 RAMB36 equivalents overall.
+reports; the historical integrated design uses 89 RAMB36 equivalents overall.
 Raw, QKV, activation, normalization, attention-result and FFN storage are
 explicit lane banks rather than resettable multi-dimensional register arrays.
 There are eight lanes with 24-bit state; production depths are 320 for raw
@@ -663,10 +664,10 @@ simulation takes 12,535,588 cycles and Energy-Saver 5,269,240, approximately
 and must not be pooled. These discrepancies fail the controlling plan's
 approximate 10--15\% prediction tolerance by a wide margin.
 
-The latest Quality core count rises further to 13,439,392 following pipeline
-changes. A shorter combinational path and a larger cycle count can coexist.
-Without achieved clock and board transfer measurements, neither count can be
-converted into a measured inference time. Diagnostic wait counters overlap,
+The historical combined timing-fix checkpoint takes 13,439,392 Quality core
+cycles after the pipeline changes. A shorter combinational path and a larger cycle count can coexist.
+These historical core counts cannot be paired with a different revision	extquotesingle s
+board clock to infer measured full-system latency. Diagnostic wait counters overlap,
 so their sum is not a valid decomposition of total cycles.
 
 \paragraph{Update: loaded-peripheral counts after the timing fixes (11 December).}
@@ -722,7 +723,7 @@ exception is introduced to hide the current failing paths.
 % BEGIN EVIDENCE TABLE synthesis_resources.tex
 % Generated by scripts/refresh_evidence.py from hashed snapshots.
 \begin{table}
-\caption{Latest integrated OOC synthesis at requested 5 ns, RTL revision \texttt{bda8b00}, Vivado 2025.2.1. LUTs as logic and memory are subsets of total LUTs. These are synthesis estimates, not routed or board results.}
+\caption{Historical 9 December OOC synthesis at requested 5 ns, RTL revision \texttt{bda8b00}, Vivado 2025.2.1. LUTs as logic and memory are subsets of total LUTs. These are synthesis estimates, not routed or board results.}
 \label{tab:resources}
 \centering
 \begin{tabular}{lrrr}
@@ -741,7 +742,7 @@ DSP blocks & 93 & 1,248 & 7.45 \\
 \end{table}
 % END EVIDENCE TABLE synthesis_resources.tex
 
-Table~\ref{tab:resources} reports the latest complete integrated synthesis at
+Table~\ref{tab:resources} reports the historical 9 December integrated synthesis at
 RTL revision \texttt{bda8b00}. The report archive at \texttt{edcdca8} also
 records identical RTL fingerprints at \texttt{a5ae73c}. Total LUT use is
 65,656, including 10,896 LUTs as memory. UltraRAM is the tightest reported
@@ -753,7 +754,7 @@ routability.
 % BEGIN EVIDENCE TABLE synthesis_progress.tex
 % Generated by scripts/refresh_evidence.py from hashed snapshots.
 \begin{table}
-\caption{Integrated synthesis progression, all requesting 5 ns. Negative setup slack persists. Revisions change architecture and cycle counts; this is an engineering history, not a controlled mechanism ablation.}
+\caption{Historical synthesis progression through 9 December, all requesting 5 ns. These runs failed setup timing. Revisions change architecture and cycle counts; this is an engineering history, not a controlled mechanism ablation.}
 \label{tab:synthesis-progress}
 \centering
 \begin{tabular}{lrrrr}
@@ -777,15 +778,15 @@ completed run exceeded logic LUT capacity; subsequent runs fit the reported
 resource counts. This history is not a controlled ablation, because several
 changes alter scheduling and storage simultaneously.
 
-The latest run takes about 5 min 49 s overall and records no Vivado errors or
+The historical 9 December run takes about 5 min 49 s overall and records no Vivado errors or
 critical warnings. Its minimum sampled available physical memory is 14,010 MiB.
 The monitored flow retains a 6 GiB low-memory stop, one-second sampling and a
 60-minute wrapper timeout. Absence of a tool error is not a timing acceptance
 criterion: worst setup slack is $-3.268$ ns, total negative slack is
 $-818.592$ ns and 1,220 setup endpoints fail. Synthesis minimum hold slack is
-$+0.027$ ns; routed hold remains unverified.
+$+0.027$ ns; routed hold for that OOC boundary was not measured.
 
-The worst remaining group is sequencer-to-tensor dimension/control logic
+At that checkpoint the worst group is sequencer-to-tensor dimension/control logic
 ($-3.268$ ns). Other groups include attention-result storage to tensor input
 ($-1.770$ ns), resident-memory counts and region-limit bookkeeping ($-1.398$ ns),
 QKV response logic ($-0.811$ ns), and smaller sequencer-to-storage paths.
@@ -795,8 +796,9 @@ change is not part of this measured revision.
 
 Earlier isolated attention and compactor routes had nonnegative internal slack
 at 5 ns. Their OOC boundary and absent board I/O delays preclude treating them
-as full-platform or board timing closure. No integrated routed checkpoint,
-bitstream, deployed host driver or achieved board clock is claimed.
+as full-platform or board timing closure. The current full-system results below separately establish routed timing
+and physical operation at 100 MHz. OOC synthesis alone does not establish
+a routed 200 MHz system.
 
 \subsection{Board Integration Build Flow}
 A subsequent source addition (\texttt{ed09653}) provides a VHDL-93 interface
@@ -815,89 +817,228 @@ producing a bitstream and exports hardware handoff and timing/utilization
 reports. A run using the optional timing-failure override cannot establish
 timing closure.
 
-\paragraph{Update: first routed board build (9 December).}
-After the snapshot described above, a team member ran this build flow in Vivado
-2025.2 for \texttt{xck26-sfvc784-2LV-c}. It used board-design source
-\texttt{ed09653}, whose accelerator RTL is the timing-fix revision synthesized
-in Table~\ref{tab:resources}, together with a small patch to the script's KV260
-carrier board-file lookup. The build record (commit \texttt{395aaba},
-branch \texttt{windows/kv260-build-evidence}, not yet merged) reports that the
-complete PS, DMA and accelerator design routed all 128,567 routable nets with
-no routing errors. At the 100 MHz request, worst setup slack is $+0.317$ ns and
-worst hold slack is $+0.010$ ns, with no failing endpoints and no DRC errors
-during bitstream generation. The exported hardware handoff records a PL clock of
-99.999 MHz. The bitstream and hardware handoff are archived with SHA-256
-identities beginning \texttt{7d908ca0} and \texttt{e84e7bd9}, respectively.
-The routed timing, utilization, and route-status reports are archived in
-\texttt{board/kv260/hardware-smoke}. The 100 MHz board build met routed
-setup and hold timing, with a 0.010 ns hold margin. The 5 ns OOC timing
-target remains open.
+\subsection{Current Implementation Evidence}
+The older \texttt{395aaba} board build uses source \texttt{ed09653} with a
+carrier-board lookup patch. It routes the full PS/DMA system at 100 MHz with
+setup slack $+0.317$ ns and hold slack $+0.010$ ns. Its six-case regression
+contains three repeats of one seed-17 input per workload/mode, totaling 369
+exact score comparisons. This build supplies the SOM-rail experiment below.
 
-\paragraph{Update: on-board inference smoke test (15 December).}
-We loaded the archived 100 MHz build (\texttt{395aaba}) through Linux on a
-KV260 running Ubuntu 22.04.4. The host loaded the model and input over AXI DMA
-and collected six logits for the \texttt{har\_quality\_seed17} reference
-vector. Two recorded runs each matched all six integer reference logits
-exactly and reported 28{,}303{,}677 kernel cycles. The Linux clock framework
-reported 99{,}999{,}999 Hz for the fabric clock, corresponding to approximately
-283.04 ms of kernel execution. The reproduction files and console results are
-in \texttt{board/kv260/hardware-smoke}. Full-partition HAR board accuracy is reported below. End-to-end
-host latency and whole-board energy remain pending.
+The later source \texttt{0420fff} build includes the subsequent accelerator
+timing changes and passes the same six-case regression. Vivado 2025.2 routes
+all 129,032 routable nets without routing errors. Setup slack is $+0.856$ ns
+and hold slack is $+0.010$ ns, with zero failing endpoints. Its archived
+bitstream and handoff hashes begin \texttt{51e1cc82} and \texttt{3105f6b1}.
+The Linux-reported fabric clock for the measurements is 99,999,999 Hz.
 
-\paragraph{Update: later timing-closure build (15 December).}
-The subsequent source revision \texttt{0420fff} also routed at a requested
-100 MHz, with $+0.856$ ns worst setup slack, $+0.010$ ns worst hold slack,
-and zero failing endpoints. Vivado fully routed all 129{,}032 routable
-nets. The bitstream and reports are in
-\texttt{board/kv260/build-evidence/0420fff}. The newer image also passed
-three rounds of the same six reference vectors, matching 369 logits exactly.
-The six kernel times ranged from 122.39 to 286.60 ms at the observed
-100 MHz clock. The archived \texttt{395aaba} results below are reported
-for their own revision.
+The separate Vivado 2025.2.1 OOC synthesis at \texttt{b5c6743} requests 5 ns
+and records setup WNS $+0.016$ ns, TNS zero, zero failing setup endpoints and
+hold slack $+0.025$ ns. All 56 recorded source hashes match. It fits the device,
+but a routed 200 MHz PS/DMA build and physical measurements at that clock
+remain outstanding. Table~\ref{tab:current-implementation} preserves the two
+implementation boundaries rather than treating synthesis as achieved Fmax.
 
-\paragraph{Update: six-case board regression (15 December).}
-On the same archived build and at the same PL clock, we exercised one
-seed-17 reference vector for each HAR and Speech workload in Quality,
-Balanced, and Energy-Saver modes. Three rounds yielded 18 successful
-inferences and 369 exact logit comparisons. All three rounds reproduced
-the kernel cycle counts. Approximate HAR kernel times were 283.04,
-266.42, and 121.99 ms, respectively. The corresponding Speech times
-were 285.61, 269.02, and 124.58 ms. The run-level results and host-side
-timing intervals are archived in \texttt{board/kv260/hardware-smoke/matrix}.
+The December 15 Windows regression records 51 entities and five packages
+analyzed/elaborated, all 14 selected functional suites passed, 13 primitive
+and eight integration GHDL synthesis-front-end checks passed, and 46 Python
+tests plus two subtests passed with the compiled native reference kernel.
+The accelerator source inventory matches the board revision. These regressions
+support functional portability and complement the physical tests; they are
+not additional board accuracy or performance observations.
 
-\paragraph{Full HAR held-out partition on the KV260.}
-The \texttt{0420fff} image ran all 2{,}947 official HAR test windows
-in each seed-17 mode, reusing the model after one load per mode.
-The 8{,}841 inferences yielded 53{,}046 integer logits and matched
-the frozen reference exactly. Quality, Balanced, and Energy-Saver
-correctly classified 2{,}755, 2{,}761, and 2{,}758 windows, respectively
-(93.48\%, 93.69\%, and 93.59\%). The median host input-to-logit
-times were 285.00, 267.74, and 123.20 ms, with p95 times of
-285.20, 267.93, and 123.27 ms, respectively.
+% BEGIN EVIDENCE TABLE current_implementation.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Separate implementation boundaries: routed full PS/DMA system \texttt{0420fff} at 10 ns in Vivado 2025.2, and accelerator-wrapper OOC synthesis \texttt{b5c6743} at 5 ns in Vivado 2025.2.1. The latter excludes PS/DMA infrastructure and does not establish routed 200 MHz operation.}
+\label{tab:current-implementation}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Metric & Routed system (10 ns) & OOC synthesis (5 ns) \\
+\midrule
+LUTs & 68,415 (58.41\%) & 65,521 (55.94\%) \\
+Registers & 51,784 (22.11\%) & 46,241 (19.74\%) \\
+BRAM tiles & 94 (65.28\%) & 89 (61.81\%) \\
+UltraRAM & 60 (93.75\%) & 60 (93.75\%) \\
+DSPs & 93 (7.45\%) & 93 (7.45\%) \\
+Setup WNS & $+0.856$ ns & $+0.016$ ns \\
+Hold WHS & $+0.010$ ns & $+0.025$ ns \\
+Failing setup endpoints & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE current_implementation.tex
 
-\paragraph{Full Speech held-out partition on the KV260.}
-Each seed-17 mode processed all 11{,}005 official Speech Commands v0.02
-test clips. The FPGA matched all 1{,}155{,}525 logits from a new integer
-reference computed from the exact prepared int8 inputs sent to the
-board. Quality, Balanced, and Energy-Saver board accuracy was
-92.41\%, 91.14\%, and 91.11\%, respectively.
-The archived study's frozen logits differ on a subset of clips.
-The comparison logs and fresh reference audit are preserved in
-\path{board/kv260/build-evidence/0420fff/report/speech}.
+UltraRAM uses 60 of 64 blocks in both reports. The small routed hold margin
+and limited memory capacity deserve attention in subsequent clock and design
+changes. Resource differences include PS/DMA infrastructure and physical
+implementation effects; they are not isolated costs of one mechanism.
 
-\paragraph{Arm and SOM measurements.}
-The single-core Cortex-A53 Python/NumPy integer reference used the native
-C dot-product kernel and reproduced all 6{,}150 logits in 300 timed
-predictions. Each case repeated one prepared fixture 50 times. Across
-the six cases the Arm median ranged from 156.49 to 362.97 ms; the
-corresponding FPGA host medians ranged from 123.24 to 287.16 ms in the
-three-pass smoke regression. The timed regions start at prepared inputs
-with models already resident. The archived \texttt{395aaba} build also
-completed 30 measurement windows spanning 600 exact fixture inferences.
-The onboard INA260 reported roughly 3.18 W on the VCC\_SOM rail across
-the six cases. The rail totals include idle draw within each window.
-Whole-board input energy requires an external meter. Raw records and
-per-case medians are in \path{board/kv260/build-evidence/0420fff/report}.
+\subsection{Full-Partition Board Accuracy and Latency}
+\label{sec:board-full}
+The \texttt{0420fff} image executes all 2,947 official HAR test windows and
+all 11,005 official Speech Commands v0.02 test clips in each mode at seed 17.
+A model is loaded once per mode and reused over its partition. These 41,856
+inferences are distinct from the repeated-input smoke tests. HAR yields 53,046
+exact frozen-reference logits. The full same-input Speech audit reports
+1,155,525 exact logits. Accuracy measures agreement with dataset labels;
+integer agreement measures reproduction of the model calculation. A
+misclassified example can still agree numerically with the reference.
+
+Kernel time is the hardware cycle count divided by the reported fabric clock.
+Host input-to-logits time starts before input DMA and ends after output
+readback, including completion checks and synchronization. It excludes sensor
+acquisition, speech preprocessing, model loading and presentation. Median and
+nearest-rank p95 times in Table~\ref{tab:board-full-test} describe the recorded
+batch-one run, not a complete acquisition-to-decision application.
+
+% BEGIN EVIDENCE TABLE board_full_test.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Physical KV260 full official test partitions, seed 17, source \texttt{0420fff}, 99,999,999 Hz. Accuracy is against dataset labels. Kernel and host median/p95 times are milliseconds. Host spans prepared-input DMA through score readback and excludes preprocessing and model loading.}
+\label{tab:board-full-test}
+\centering
+\begin{tabular}{llrrrrr}
+\toprule
+Workload & Mode & Correct/total & Acc. (\%) & Kernel & Host & Host p95 \\
+\midrule
+HAR & Quality & 2,755/2,947 & 93.48 & 284.016 & 285.001 & 285.199 \\
+HAR & Balanced & 2,761/2,947 & 93.69 & 267.263 & 267.737 & 267.928 \\
+HAR & Energy-Saver & 2,758/2,947 & 93.59 & 122.378 & 123.197 & 123.273 \\
+Speech & Quality & 10,170/11,005 & 92.41 & 286.599 & 287.173 & 287.373 \\
+Speech & Balanced & 10,030/11,005 & 91.14 & 269.854 & 270.990 & 271.121 \\
+Speech & Energy-Saver & 10,027/11,005 & 91.11 & 124.974 & 125.384 & 125.460 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE board_full_test.tex
+
+Energy-Saver reduces median kernel time relative to Quality by 56.91\% for
+HAR and 56.39\% for Speech, equivalent to speedups of approximately $2.32\times$ and
+$2.29\times$. Balanced reduces it by 5.90\% and
+5.84\%, respectively. The timing benefit therefore comes predominantly from
+the more aggressive Energy-Saver configuration. It combines lower precision,
+fewer later tokens and an earlier exit, so these runs do not isolate the
+benefit of each mechanism. No measured sustained-throughput claim follows
+from reciprocals of kernel latency alone.
+
+HAR accuracies are close: Balanced classifies six more windows correctly than
+Quality and Energy-Saver three more. This single-seed difference does not
+establish a general mode ranking. Speech Energy-Saver classifies 143 fewer
+clips correctly than Quality, a 1.299 percentage-point accuracy cost. Its
+accuracy is only 0.027 points below Balanced while its kernel time is much
+lower, making it an informative operating point for this trained family.
+These single-seed board values must remain separate from the three-seed
+software means in Table~\ref{tab:software-accuracy}.
+
+The p95 host times are close to the medians across both tasks, consistent
+with stable execution during the archived runs. They do not establish
+worst-case latency under other host loads, environmental conditions or
+software configurations. Prepared-input transfer and control add relatively
+little to these compute-dominated observations, but preprocessing remains
+outside the measured interval.
+
+\paragraph{Speech input-provenance discrepancy.}
+Comparison with the original frozen study finds 3,250, 3,210 and 3,214
+differing logits for Quality, Balanced and Energy-Saver, respectively. Each
+mode differs on 93 of the 11,005 clips. Replaying the exact prepared int8
+bytes supplied to the board through the integer reference gives zero score
+differences on those clips. The subsequently archived full same-input audit
+reports zero differences over all 1,155,525 Speech logits. This supports
+correct FPGA arithmetic for the supplied inputs and points toward an upstream
+input-preparation difference rather than an accelerator arithmetic failure.
+The precise preprocessing cause remains unresolved. The frozen study outputs,
+original mismatch counts, input hashes and replay audit are preserved together.
+The paper snapshots include the reported full audit and original raw board
+logs' hashes; they do not contain the complete replay input/reference arrays.
+Those arrays and their generation procedure should accompany the final
+artifact to support independent replay of every exact-input comparison.
+
+\subsection{Same-Board Arm Fixture Comparison}
+The Cortex-A53 runs the Python/NumPy integer reference with its native Arm C
+dot-product kernel, pinned to one core and one numerical-library thread.
+Each of the six cases uses three warmups and five windows of ten predictions
+of one prepared fixture. All 300 timed predictions match all 6,150 reference
+logits. Timing excludes model construction and input preprocessing. The FPGA
+comparison uses three smoke passes on \texttt{0420fff}, with the model already
+resident and host input-to-logits timing including transfers.
+
+% BEGIN EVIDENCE TABLE arm_comparison.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Prepared-fixture comparison on the same KV260. Single-core Arm reference: 50 timed repeats per case after three warmups. FPGA: median host input-to-logits time from three smoke passes on \texttt{0420fff}. All times are milliseconds; speedup is CPU median divided by FPGA median. Neither interval includes preprocessing or model setup.}
+\label{tab:arm-comparison}
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+Workload & Mode & Arm median & Arm p95 & FPGA host & Speedup \\
+\midrule
+HAR & Quality & 362.970 & 366.070 & 285.084 & 1.273 \\
+HAR & Balanced & 330.075 & 332.842 & 267.772 & 1.233 \\
+HAR & Energy-Saver & 158.766 & 161.272 & 123.242 & 1.288 \\
+Speech & Quality & 346.151 & 350.784 & 287.160 & 1.205 \\
+Speech & Balanced & 322.483 & 325.677 & 270.904 & 1.190 \\
+Speech & Energy-Saver & 156.494 & 157.427 & 125.363 & 1.248 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE arm_comparison.tex
+
+The FPGA host interval is $1.19$--$1.29\times$ faster than this single-core
+reference, a modest measured improvement. This comparison does not establish
+superiority over optimized SIMD or multicore inference libraries. It also
+uses different repetition counts and selected fixtures rather than a
+full-dataset CPU timing run. Model initialization, frontend processing and
+whole-application costs must be aligned in a final baseline comparison.
+
+\subsection{SOM-Rail Energy on the Older Build}
+On \texttt{395aaba}, the INA260 U14 telemetry observes the VCC\_SOM supply
+rail, not the complete carrier-board input. Each workload/mode repeats its
+saved reference fixture for five windows of 20 inferences, totaling 600 exact
+fixture inferences. Timestamped rail readings bracket each window. The
+archived summarizer linearly interpolates endpoint readings, integrates power
+with the trapezoidal rule and divides by completed inferences. The reported
+energy is the median over five windows and includes idle draw during each
+window. Table~\ref{tab:som-energy} reports these rail measurements separately
+from the full-test build's accuracy and latency.
+
+% BEGIN EVIDENCE TABLE som_energy.tex
+% Generated by scripts/refresh_evidence.py from hashed snapshots.
+\begin{table}
+\caption{Older build \texttt{395aaba}: VCC\_SOM rail telemetry at INA260 U14, five windows of 20 repeated fixture inferences per case. Power is the mean of window-average watts; energy is median window-integrated millijoules per inference, including idle draw. Reduction compares each mode with its workload\textquotesingle s Quality mode. Whole-board input energy is unmeasured.}
+\label{tab:som-energy}
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Workload & Mode & Mean W & Median mJ & Reduction (\%) \\
+\midrule
+HAR & Quality & 3.1837 & 904.45 & 0.00 \\
+HAR & Balanced & 3.1829 & 850.24 & 5.99 \\
+HAR & Energy-Saver & 3.1810 & 391.72 & 56.69 \\
+Speech & Quality & 3.1831 & 910.66 & 0.00 \\
+Speech & Balanced & 3.1817 & 859.17 & 5.65 \\
+Speech & Energy-Saver & 3.1816 & 399.14 & 56.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% END EVIDENCE TABLE som_energy.tex
+
+Mean window power remains near 3.18 W across modes. Median rail energy per
+inference falls by 56.69\% for HAR and 56.17\% for Speech in Energy-Saver
+relative to Quality. The observed benefit is primarily shorter execution at
+similar measured rail power, not evidence of a large drop in instantaneous
+watts. Balanced yields smaller reductions of 5.99\% and 5.65\%. These are
+within-build comparisons of repeated fixtures, with five measurement windows
+per case rather than 100 independent energy observations.
+
+The measurements are encouraging evidence for the restricted module-rail
+boundary. Sensor calibration, resolution and an external whole-board input
+measurement are still needed for the primary protocol. Carrier peripherals
+and other input losses lie outside this rail. Because power uses an older
+build and repeated fixtures, these numbers cannot be combined with the newer
+full-test accuracies into a measured single-build accuracy--energy Pareto
+curve. Neither watts nor joules for the full-test \texttt{0420fff} build have
+been established by this experiment.
 
 \begin{table}
 \caption{Evidence readiness through the 15--16 December board measurements. Source availability,
@@ -909,11 +1050,11 @@ Milestone & Current evidence \\\midrule
 Software training/test & Frozen three-seed HAR and speech results; independent and shared families. \\
 Integer agreement & Recorded trace/logit agreement; test partitions already observed. \\
 Functional RTL & Selected core and loaded-peripheral checks at explicitly separated revisions. \\
-K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
+K26 OOC synthesis & Latest archived source meets 5 ns in synthesis only; routed 200 MHz remains open. \\
 Board integration & PS/DMA board build routed and loaded through Linux at 100 MHz. \\
-Routed timing & Archived 100 MHz bitstream met routed setup and hold timing. \\
+Routed timing & Newer full-system build meets 100 MHz setup and hold; older energy build tracked separately. \\
 Board correctness & Full HAR and Speech test partitions pass same-input integer comparison in all seed-17 modes. \\
-Measured benefit & Full HAR timing, six-case Arm reference and SOM rail telemetry; whole-board energy and controlled baselines pending. \\
+Measured benefit & Full HAR/Speech latency, six-case Arm reference and older-build SOM energy; whole-board energy and controlled baselines pending. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1068,8 +1209,8 @@ Speech & Energy-Saver & $90.638 \pm 0.614$ & $90.616 \pm 0.575$ \\
 Table~\ref{tab:legacy-stages} retains the earlier numerical-stage comparison,
 including FP32 controls with the original additional fine-tuning budget. Similar
 accuracy does not establish equal predictions: the legacy and fixed integer
-forwards can disagree even when their aggregate accuracies are close. The
-aligned-family results use their validation-selected checkpoints and must not
+forwards can disagree even when their aggregate accuracies are close. Results
+for the aligned family use their validation-selected checkpoints and must not
 be substituted into the legacy comparison as if weights and arithmetic were
 unchanged. In particular, later speech checkpoint selection changes some values.
 
@@ -1214,13 +1355,13 @@ Speech stress & 1 & 9,838,180 & 35 \\
 % END EVIDENCE TABLE loaded_cycles.tex
 
 
-The latest combined timing-fix RTL passes structural checks for 51 entities
+The historical combined timing-fix RTL (\texttt{bda8b00}) passes structural checks for 51 entities
 and five packages, all 14 functional suites, one full HAR Quality core case,
 and a loaded HAR Energy-Saver case. Quality produces six exact logits,
 17,974,016 tensor products and zero saturations in 13,439,392 core cycles.
 This is about 7.2\% more cycles than the December 3 Quality core run; pipelining
 improves combinational paths at a scheduling cost. Hosted RTL checks passed at
-the same RTL revision associated with the latest archived synthesis. The full
+the same RTL revision associated with the historical synthesis snapshot. The full
 December 3 loaded-cycle matrix has not been remeasured on that source, so
 Table~\ref{tab:loaded-cycles} remains explicitly historical.
 
@@ -1242,8 +1383,8 @@ xmin=-0.6,xmax=2.6,xlabel={RTL revision},ymajorgrids=true]
 \end{tikzpicture}
 % END EVIDENCE FIGURE synthesis_progress
 
-\caption{Three integrated synthesis checkpoints. Total LUT use includes LUTRAM;
-the dashed 100\% line is capacity. Setup slack remains negative against the
+\caption{Three historical integrated synthesis checkpoints through 9 December. Total LUT use includes LUTRAM;
+the dashed 100\% line is capacity. These early runs have negative setup slack against the
 requested 5 ns clock. These multi-change iterations are not mechanism ablations
 or routed performance measurements.}
 \Description{Two panels show total LUT utilization falling from an over-capacity
@@ -1252,50 +1393,67 @@ while remaining negative.}
 \label{fig:synthesis-progress}
 \end{figure}
 Figure~\ref{fig:synthesis-progress} and Tables~\ref{tab:resources}
-and~\ref{tab:synthesis-progress} show that the initial host-memory and logic-fit
-problems have been narrowed to a fitting synthesis candidate with unresolved
-setup paths. UltraRAM utilization remains high. Synthesis is an important
+and~\ref{tab:synthesis-progress} preserve the earlier host-memory, logic-fit
+and timing problems. The later synthesis and routed board evidence in
+Table~\ref{tab:current-implementation} supersedes their timing status while
+retaining the history. UltraRAM utilization remains high. Synthesis is an important
 feasibility step, but neither an achieved Fmax nor a complete implemented
 system. Physical optimization, routing, final system clocks and board execution
 can change the outcome.
 
-\subsection{Required Board Experiments}
-No current table reports measured FPGA latency, watts or joules. The final
-experiment must compare three runtime modes, a separately synthesized dense
-static W8A8 baseline, static W4A8, W4A8 plus dropping, dropping plus RTS, and RTS
-plus early exit. The dense runtime Quality path includes adaptive infrastructure
-and is not interchangeable with a static build. The same-board Cortex-A53 INT8
-baseline is also required.
+\subsection{Remaining Controlled Experiments}
+Full-partition seed-17 board correctness and kernel/host latency are now
+available for both tasks. The remaining primary energy experiment requires
+calibrated whole-board input power on the same build as accuracy and timing.
+It must compare the runtime modes with a separately synthesized dense static
+W8A8 baseline, static W4A8, W4A8 plus dropping, dropping plus RTS, and RTS plus
+early exit. The Quality runtime path includes adaptive infrastructure and
+cannot substitute for the separate dense static build. The current Arm
+reference comparison is a starting point for a fair optimized CPU baseline.
 
-For each configuration, use batch one, declared clocks and a fixed input order;
-record warm-up count and separate accelerator-only, transfer/preprocessing and
-end-to-end timing. Measure median and p95 latency and acquire timestamped
+For each configuration, use batch one, declared clocks and a fixed input
+order. Separate model loading, preprocessing, accelerator computation and
+whole-application time. Record warmups, median and p95 latency, and timestamped
 whole-board power covering complete inference windows. Instrument identity,
-resolution, sampling rate and calibration belong with the raw traces. At least
-five independent windows are needed for repeat-window uncertainty. Primary
-energy per inference is integrated whole-board energy divided by the number
-of completed inferences; idle-subtracted values are secondary and separately
-labeled. Full-test board logits and class predictions must be checked before
-claiming task accuracy or energy benefits.
+resolution, sampling rate and calibration belong with the raw traces. Use at
+least five independent windows for repeat-window uncertainty. Primary energy
+per inference is integrated whole-board energy divided by the number of
+completed inferences; idle-subtracted values are secondary and separately
+labeled. Additional board seeds, archived same-input Speech replay arrays,
+and a calibrated architectural model strengthen reproducibility and generality.
 
-\writingtask{measurement and paper leads}{Complete routed resource/timing and
-full-test board results; populate the controlled hardware ablations, CPU
-baseline, accuracy--energy Pareto and uncertainty analysis. Complete the current
-nearest-work/patent review and fair quantitative comparison. These measurements
-cannot be inferred from the software accuracies or synthesis counts above.}
+\writingtask{measurement and paper leads}{Measure whole-board energy on the
+full-test build; populate controlled hardware ablations, an optimized CPU
+baseline, a same-build accuracy--energy Pareto and uncertainty analysis.
+Trace the Speech preparation difference, archive full replay artifacts and
+complete the current nearest-work/patent review and fair quantitative comparison.}
 
 % =====================================================================
 % Limitations
 % =====================================================================
 \section{Limitations and Discussion}
 \label{sec:limitations}
-The strongest current claims are exact software numerical alignment at the
-recorded trace points, selected functional RTL correctness, and device-specific
-synthesis resource estimates. Setup timing still fails at the requested 5 ns,
-and neither complete routed implementation nor board correctness is established.
-The energy-oriented mode names and lower operation counts are not measurements
-of energy savings. The initial analytical schedule remains far outside the
-required prediction tolerance.
+The current evidence establishes full official test-partition execution on the
+physical KV260 for both workloads at seed 17, with same-input integer
+agreement. It also establishes routed 100 MHz operation and a 5 ns OOC
+synthesis pass. The two timing boundaries do not establish full-system 200 MHz
+operation. Earlier analytical cycle predictions remain outside the required
+tolerance and need calibration against the now-available measurements.
+
+The hardware test results use one initialization. The small HAR accuracy
+ordering between modes may change across seeds. Speech shows a measurable
+accuracy cost as computation decreases, while Balanced offers limited timing
+reduction. Neither aggregate mode comparisons nor earlier software ablations
+isolate the effect of precision, summaries, selection or early exit.
+
+The SOM telemetry establishes a narrower rail-energy comparison on repeated
+fixtures and an older build. It does not measure full-system input energy or
+energy on the newer full-test build. The Arm experiment is a same-board
+single-core reference comparison, with performance limits imposed by the
+existing Python/NumPy/native-kernel implementation. Optimized baselines,
+matched timing boundaries and controlled experiments remain necessary before
+claiming a broad FPGA efficiency advantage. Exact same-input Speech agreement
+does not resolve the origin of differences against the frozen frontend outputs.
 
 The models use short fixed sequences, one device target, and on-chip resident
 weights. A headline claim of reduced external DDR weight traffic is therefore
@@ -1326,21 +1484,24 @@ simulation and OOC synthesis.
 % =====================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-\projectname{} provides a concrete fixed-point and VHDL implementation for
-studying restricted precision, token retention, summaries and depth in compact
-edge Transformers. The frozen software release reports three-seed accuracy
-for both activity and speech tasks and exact alignment with an independent
-integer reference. Selected core and loaded-platform simulations verify logits
-and protocol behavior at documented revisions. Timing-driven storage and
-pipeline changes produce an integrated synthesis candidate within K26 resource
-counts, while setup violations and additional cycles expose remaining costs.
+\projectname{} implements a compact fixed-point Transformer in VHDL with
+finite choices of precision, token retention, summaries and execution depth.
+The physical KV260 at approximately 100 MHz processes both official test
+partitions in all three seed-17 modes, totaling 41,856 inferences and
+1,208,571 reported exact same-input score comparisons. Energy-Saver reduces
+median kernel time by 56.91\% for HAR and 56.39\% for Speech relative to
+Quality. HAR accuracy changes little in this seed, while Speech gives up
+1.30 percentage points. These findings demonstrate a concrete accuracy--latency
+tradeoff on a complete PS/DMA implementation.
 
-The current evidence supports a numerical and implementation feasibility study,
-not a completed energy-efficiency claim. A PS/DMA board-build flow is present
-but still requires validation. The decisive next result is a timed,
-physically integrated board system with full-test correctness and controlled
-latency/energy comparisons. Until those measurements exist, reported accuracy,
-cycle counts and synthesis estimates retain their distinct boundaries.
+A separate older-build experiment measures roughly 56--57\% lower SOM-rail
+energy per inference in Energy-Saver, primarily through shorter execution at
+similar measured power. The FPGA also improves selected-fixture host latency
+by $1.19$--$1.29\times$ over the existing single-core Arm integer reference.
+The results support restricted, measured feasibility and mode benefits. A
+same-build whole-board energy study, optimized baselines and controlled
+mechanism ablations remain the next evidence needed for an attributable
+energy-efficiency claim.
 
 \section*{Ethics and Privacy Statement}
 This study reuses public activity and speech datasets and does not report new

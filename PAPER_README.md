@@ -3,7 +3,7 @@
 **Edit [EAT_FPGA_Lite.tex](EAT_FPGA_Lite.tex) at repository root.** This is the
 canonical manuscript, adapted from the ACM Small Standard Format source supplied
 on 11 December 2026. It replaces the previous modular writing source. All ten
-research-plan sections, the abstract, twelve tables, three figures, and twelve
+research-plan sections, the abstract, results tables, three figures, and twelve
 BibTeX records are in this one file. The bibliography is embedded in a
 `filecontents*` block; figures use TikZ/PGFPlots rather than external images.
 
@@ -68,33 +68,61 @@ calibration, alignment, independent/shared training budgets, historical
 ablations and robustness. Test partitions were already observed earlier;
 these are not fresh untouched-test results.
 
-Selected RTL simulations and cycle counts are separated by revision. The latest
-archived combined timing-fix RTL verifies HAR Quality's six exact logits in
-13,439,392 core cycles, with 17,974,016 tensor MAC products and zero saturations.
-The December 3 loaded-platform matrix remains historical, not reattributed to
-the latest implementation.
+The physical KV260 now processes the full official test partitions in all three
+seed-17 modes: 2,947 HAR windows and 11,005 speech clips per mode, totaling
+41,856 inferences. The reported exact-input comparisons cover 1,208,571 class
+scores. Full-test accuracy and latency use build `0420fff` at approximately
+100 MHz, with routed setup +0.856 ns and hold +0.010 ns.
 
-Latest integrated K26 OOC synthesis (`bda8b00`, Vivado 2025.2.1) uses 65,656 LUTs
-(56.06%), 45,419 registers (19.39%), 89 BRAM equivalents (61.81%), 60 UltraRAM
-blocks (93.75%) and 93 DSPs (7.45%). At requested 5 ns, setup WNS is −3.268 ns,
-TNS −818.592 ns and 1,220 endpoints fail. Resource fit is not timing closure.
-The separate PS/DMA board-build flow (`ed09653`) requests 100 MHz by default
-but is explicitly unrun in Vivado; no achieved board frequency is reported.
+| Mode | HAR board accuracy | Speech board accuracy | HAR kernel median | Speech kernel median |
+| --- | ---: | ---: | ---: | ---: |
+| Quality | 93.48% | 92.41% | 284.016 ms | 286.599 ms |
+| Balanced | 93.69% | 91.14% | 267.263 ms | 269.854 ms |
+| Energy-Saver | 93.59% | 91.11% | 122.378 ms | 124.974 ms |
+
+Energy-Saver reduces median computation time by 56.91% HAR / 56.39% speech
+relative to Quality. HAR differences are small for this seed; speech accuracy
+falls by about 1.30 percentage points. These are separate from the earlier
+three-seed software means.
+
+The original frozen speech comparison differs on 93 clips per mode. Exact-input
+replay removes those differences, and the full audit reports zero score
+mismatches. The preparation root cause remains unresolved. The paper preserves
+both comparisons and identifies the missing full replay arrays for the final
+artifact.
+
+The older `395aaba` image has measured SOM-rail energy on repeated fixtures:
+Energy-Saver reduces median energy by 56.69% HAR / 56.17% speech, with power
+near 3.18 W in each mode. This is not whole-board input energy and does not
+measure energy for the newer full-test image. The same-board single-core Arm
+reference comparison shows 1.19–1.29× lower FPGA host latency on six fixtures,
+not superiority over an optimized multicore inference library.
+
+Latest OOC synthesis (`b5c6743`) meets requested 5 ns with +0.016 ns setup
+slack and zero failing endpoints. It uses 65,521 LUTs, 46,241 registers,
+89 BRAM equivalents, 60 UltraRAM and 93 DSPs. A routed/measured 200 MHz
+full-system operating point remains outstanding.
+
+The [dated physical snapshots](paper/latex/data/physical_2026_12_16/provenance.json)
+preserve original source hashes. `physical_evidence.py` generates the four new
+result tables from those snapshots and parses the implementation reports.
+The older `data/provenance.json` and `data/board_integration.json` retain their
+historical software-only and unrun-flow scope; they are not current project
+status. Refreshing the existing tables does not rewrite this dated physical
+snapshot.
 
 ## Work still required
 
-- Validate the new block design, complete integrated placement/routing and archive
-  setup/hold/resource reports at an explicitly chosen clock.
-- Generate and load a timing-clean bitstream, complete host/DMA bring-up, and check
-  full-test board predictions against the integer reference.
-- Measure batch-one kernel/end-to-end median and p95 latency, whole-board power,
-  energy per inference and uncertainty over independent windows.
-- Evaluate dense static W8A8, static W4A8 and the required dropping/RTS/exit hardware
-  ablations, plus the same-board Cortex-A53 INT8 baseline.
-- Replace the inaccurate initial cycle model with a calibrated model evaluated on
-  held-out configurations; complete fair prior-work comparisons and novelty review.
-- Finalize authors/CCS/rights and other submission reviews. No measured energy or
-  throughput advantage, completed board system or final novelty is asserted.
+- Measure calibrated whole-board input energy on the full-test build, with
+  independent windows and uncertainty analysis.
+- Build controlled dense static W8A8/W4A8 baselines and isolate dropping,
+  summaries and early-exit effects.
+- Complete a fair optimized CPU comparison and full application timing,
+  including preprocessing and model loading separately.
+- Repeat board measurements across additional training seeds and archive
+  full exact-input speech replay arrays and preparation provenance.
+- Calibrate the architectural cycle model, finish fair prior-work comparison,
+  and finalize authors/CCS/rights and submission review.
 
 ## Evidence and tooling
 

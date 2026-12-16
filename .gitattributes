@@ -14,3 +14,6 @@ rtl/validation/** -text
 exports/**/manifest.json -text
 # Preserve manuscript evidence snapshots byte-for-byte, including report spacing.
 paper/latex/data/** -text -whitespace
+
+# Dated physical-board evidence has recorded byte hashes across all hosts.
+board/kv260/build-evidence/** -text -whitespace
