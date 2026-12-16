@@ -1,0 +1,29 @@
+[
+  {
+    "case": "speech_quality_seed17",
+    "clips": 11005,
+    "input_sha256": "734b7846ad83965bde313a09c2074c065c0a05041c7030c85ae64d60e9bd6d96",
+    "same_input_reference_npy_sha256": "e1629cc89b70f1fc34bf4ec1d225f82f5d354679955de8236be3db7a0c174664",
+    "logit_comparisons": 385175,
+    "mismatching_logits": 0,
+    "mismatching_clip_indices": []
+  },
+  {
+    "case": "speech_balanced_seed17",
+    "clips": 11005,
+    "input_sha256": "734b7846ad83965bde313a09c2074c065c0a05041c7030c85ae64d60e9bd6d96",
+    "same_input_reference_npy_sha256": "3dc37bc538451c9b17189189555c4c60dc04cb86033f50d818be83c99a7c38cb",
+    "logit_comparisons": 385175,
+    "mismatching_logits": 0,
+    "mismatching_clip_indices": []
+  },
+  {
+    "case": "speech_energy_saver_seed17",
+    "clips": 11005,
+    "input_sha256": "734b7846ad83965bde313a09c2074c065c0a05041c7030c85ae64d60e9bd6d96",
+    "same_input_reference_npy_sha256": "5d4f3359ea29bcbe93a8c5fb78b1fa04a33c72b2ed54fc7801fd7f94a67c3a36",
+    "logit_comparisons": 385175,
+    "mismatching_logits": 0,
+    "mismatching_clip_indices": []
+  }
+]

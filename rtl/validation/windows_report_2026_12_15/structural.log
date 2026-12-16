@@ -1,0 +1,3 @@
+Numeric boundary audit passed for 27 exports
+Inventory valid: 51 entities, 5 packages; ABI2 implementation inventory
+{"status": "analysis_elaboration_passed", "platform": "Windows-11-10.0.26300-SP0", "entities_analyzed_elaborated": 51, "packages_analyzed": 5, "remaining_stubs": 0, "implementation_guard": "passed_including_negative_in_memory_test", "functional_equivalence": "see separately recorded functional core/system regressions", "target_synthesis": "not_run"}

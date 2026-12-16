@@ -183,8 +183,8 @@ energy benefits require subsequent implementation and controlled experiments.
 \noindent\textbf{Internal working draft, 11 December 2026.}
 Author details and CCS terms require confirmation. Software, selected RTL
 simulations and out-of-context synthesis are documented below. A board build
-flow is now present, but routed implementation and board measurements remain
-pending. The synthesis evidence uses RTL revision \texttt{bda8b00}; the unrun
+flow has produced routed 100 MHz bitstreams. Selected on-board inference
+checks and kernel timings are available for the archived image. The synthesis evidence uses RTL revision \texttt{bda8b00}; the unrun
 board-integration flow was added at \texttt{ed09653}. This document is not a
 submission-ready or accepted article.
 
@@ -682,7 +682,7 @@ rose by 7.2\% over the same changes, so most of the increase lies outside the
 encoder core. Added latency in model-memory parameter reads from the
 registered request and access stages is a plausible cause, but it has not been
 isolated. These results are archived in
-\texttt{rtl/validation/kv260\_loaded\_cycles\_2026\_12\_11}, but they are not
+\path{rtl/validation/kv260_loaded_cycles_2026_12_11}, but they are not
 yet part of the paper's frozen evidence snapshots. Like the earlier counts, they are
 simulated cycles rather than measured latency.
 
@@ -809,15 +809,11 @@ rather than embedded in the bitstream. Accelerator and DMA interrupt outputs
 are connected to the processing system.
 
 The build flow requests 100 MHz by default and provides a block-design-only
-validation mode. This is a proposed board-build clock, distinct from the
-5 ns OOC synthesis constraint above; neither is an achieved board frequency.
-The default build flow checks routed setup and hold timing before producing a
-bitstream and exports hardware handoff and timing/utilization reports. Its
-optional timing-failure override must not be used to establish valid results.
-The repository explicitly records that this flow has not been run through
-Vivado. Thus the addition establishes an integration plan and executable build
-source, not a validated block design, routed design, working bitstream or board
-inference. No board-build reports are available in the current evidence set.
+validation mode. The board-build clock is distinct from the 5 ns OOC synthesis
+constraint above. The default flow checks routed setup and hold timing before
+producing a bitstream and exports hardware handoff and timing/utilization
+reports. A run using the optional timing-failure override cannot establish
+timing closure.
 
 \paragraph{Update: first routed board build (9 December).}
 After the snapshot described above, a team member ran this build flow in Vivado
@@ -832,18 +828,79 @@ worst hold slack is $+0.010$ ns, with no failing endpoints and no DRC errors
 during bitstream generation. The exported hardware handoff records a PL clock of
 99.999 MHz. The bitstream and hardware handoff are archived with SHA-256
 identities beginning \texttt{7d908ca0} and \texttt{e84e7bd9}, respectively.
-These values are taken from the build record. The routed timing and utilization
-reports have not yet been archived as frozen evidence, and they are not in
-Table~\ref{tab:readiness} or the evidence checks. This result establishes that
-the design is routable at the 100 MHz board clock, with a thin hold margin. It does
-not close the 5 ns OOC target above. Board programming, host-driven inference,
-board logits and measured latency or power remain pending.
-\writingtask{board-integration authors}{Archive the routed timing/utilization
-reports as evidence, then reconcile this update with the preceding
-not-yet-run statements and the readiness table.}
+The routed timing, utilization, and route-status reports are archived in
+\texttt{board/kv260/hardware-smoke}. The 100 MHz board build met routed
+setup and hold timing, with a 0.010 ns hold margin. The 5 ns OOC timing
+target remains open.
+
+\paragraph{Update: on-board inference smoke test (15 December).}
+We loaded the archived 100 MHz build (\texttt{395aaba}) through Linux on a
+KV260 running Ubuntu 22.04.4. The host loaded the model and input over AXI DMA
+and collected six logits for the \texttt{har\_quality\_seed17} reference
+vector. Two recorded runs each matched all six integer reference logits
+exactly and reported 28{,}303{,}677 kernel cycles. The Linux clock framework
+reported 99{,}999{,}999 Hz for the fabric clock, corresponding to approximately
+283.04 ms of kernel execution. The reproduction files and console results are
+in \texttt{board/kv260/hardware-smoke}. Full-partition HAR board accuracy is reported below. End-to-end
+host latency and whole-board energy remain pending.
+
+\paragraph{Update: later timing-closure build (15 December).}
+The subsequent source revision \texttt{0420fff} also routed at a requested
+100 MHz, with $+0.856$ ns worst setup slack, $+0.010$ ns worst hold slack,
+and zero failing endpoints. Vivado fully routed all 129{,}032 routable
+nets. The bitstream and reports are in
+\texttt{board/kv260/build-evidence/0420fff}. The newer image also passed
+three rounds of the same six reference vectors, matching 369 logits exactly.
+The six kernel times ranged from 122.39 to 286.60 ms at the observed
+100 MHz clock. The archived \texttt{395aaba} results below are reported
+for their own revision.
+
+\paragraph{Update: six-case board regression (15 December).}
+On the same archived build and at the same PL clock, we exercised one
+seed-17 reference vector for each HAR and Speech workload in Quality,
+Balanced, and Energy-Saver modes. Three rounds yielded 18 successful
+inferences and 369 exact logit comparisons. All three rounds reproduced
+the kernel cycle counts. Approximate HAR kernel times were 283.04,
+266.42, and 121.99 ms, respectively. The corresponding Speech times
+were 285.61, 269.02, and 124.58 ms. The run-level results and host-side
+timing intervals are archived in \texttt{board/kv260/hardware-smoke/matrix}.
+
+\paragraph{Full HAR held-out partition on the KV260.}
+The \texttt{0420fff} image ran all 2{,}947 official HAR test windows
+in each seed-17 mode, reusing the model after one load per mode.
+The 8{,}841 inferences yielded 53{,}046 integer logits and matched
+the frozen reference exactly. Quality, Balanced, and Energy-Saver
+correctly classified 2{,}755, 2{,}761, and 2{,}758 windows, respectively
+(93.48\%, 93.69\%, and 93.59\%). The median host input-to-logit
+times were 285.00, 267.74, and 123.20 ms, with p95 times of
+285.20, 267.93, and 123.27 ms, respectively.
+
+\paragraph{Full Speech held-out partition on the KV260.}
+Each seed-17 mode processed all 11{,}005 official Speech Commands v0.02
+test clips. The FPGA matched all 1{,}155{,}525 logits from a new integer
+reference computed from the exact prepared int8 inputs sent to the
+board. Quality, Balanced, and Energy-Saver board accuracy was
+92.41\%, 91.14\%, and 91.11\%, respectively.
+The archived study's frozen logits differ on a subset of clips.
+The comparison logs and fresh reference audit are preserved in
+\path{board/kv260/build-evidence/0420fff/report/speech}.
+
+\paragraph{Arm and SOM measurements.}
+The single-core Cortex-A53 Python/NumPy integer reference used the native
+C dot-product kernel and reproduced all 6{,}150 logits in 300 timed
+predictions. Each case repeated one prepared fixture 50 times. Across
+the six cases the Arm median ranged from 156.49 to 362.97 ms; the
+corresponding FPGA host medians ranged from 123.24 to 287.16 ms in the
+three-pass smoke regression. The timed regions start at prepared inputs
+with models already resident. The archived \texttt{395aaba} build also
+completed 30 measurement windows spanning 600 exact fixture inferences.
+The onboard INA260 reported roughly 3.18 W on the VCC\_SOM rail across
+the six cases. The rail totals include idle draw within each window.
+Whole-board input energy requires an external meter. Raw records and
+per-case medians are in \path{board/kv260/build-evidence/0420fff/report}.
 
 \begin{table}
-\caption{Evidence readiness at the 11 December writing snapshot. Source availability,
+\caption{Evidence readiness through the 15--16 December board measurements. Source availability,
 functional verification and physical measurement are separate milestones.}
 \label{tab:readiness}\centering
 \begin{tabular}{p{.25\linewidth}p{.66\linewidth}}
@@ -853,10 +910,10 @@ Software training/test & Frozen three-seed HAR and speech results; independent a
 Integer agreement & Recorded trace/logit agreement; test partitions already observed. \\
 Functional RTL & Selected core and loaded-peripheral checks at explicitly separated revisions. \\
 K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
-Board integration & PS/DMA build source added; not yet validated in Vivado. \\
-Physical implementation & Integrated routed timing and working bitstream pending. \\
-Board correctness & Full-test logits and task accuracy pending. \\
-Measured benefit & Latency, whole-board power/energy, CPU/static RTL baselines and hardware ablations pending. \\
+Board integration & PS/DMA board build routed and loaded through Linux at 100 MHz. \\
+Routed timing & Archived 100 MHz bitstream met routed setup and hold timing. \\
+Board correctness & Full HAR and Speech test partitions pass same-input integer comparison in all seed-17 modes. \\
+Measured benefit & Full HAR timing, six-case Arm reference and SOM rail telemetry; whole-board energy and controlled baselines pending. \\
 \bottomrule
 \end{tabular}
 \end{table}

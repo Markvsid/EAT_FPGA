@@ -1,0 +1,236 @@
+[
+  {
+    "case": "har_quality_seed17",
+    "sensor": "/sys/class/hwmon/hwmon2/power1_input",
+    "boundary": "VCC_SOM at INA260 U14; not whole-board input",
+    "mean_watts": 3.183660299766265,
+    "median_millijoules_per_inference": 904.4494008941736,
+    "windows": [
+      {
+        "samples": 280,
+        "seconds": 5.682081989,
+        "average_watts": 3.184684485171374,
+        "millijoules_per_inference": 904.781917692
+      },
+      {
+        "samples": 280,
+        "seconds": 5.68113307,
+        "average_watts": 3.183937881780216,
+        "millijoules_per_inference": 904.4187396503669
+      },
+      {
+        "samples": 280,
+        "seconds": 5.68212757,
+        "average_watts": 3.1839614519031647,
+        "millijoules_per_inference": 904.58375738381
+      },
+      {
+        "samples": 279,
+        "seconds": 5.681652705,
+        "average_watts": 3.183754614562185,
+        "millijoules_per_inference": 904.4494008941736
+      },
+      {
+        "samples": 280,
+        "seconds": 5.682646585,
+        "average_watts": 3.1819630654143842,
+        "millijoules_per_inference": 904.098577363659
+      }
+    ]
+  },
+  {
+    "case": "har_balanced_seed17",
+    "sensor": "/sys/class/hwmon/hwmon2/power1_input",
+    "boundary": "VCC_SOM at INA260 U14; not whole-board input",
+    "mean_watts": 3.182869075873997,
+    "median_millijoules_per_inference": 850.2405641109856,
+    "windows": [
+      {
+        "samples": 263,
+        "seconds": 5.338395582,
+        "average_watts": 3.181035909677507,
+        "millijoules_per_inference": 849.0814023202878
+      },
+      {
+        "samples": 263,
+        "seconds": 5.337399943,
+        "average_watts": 3.180991809461051,
+        "millijoules_per_inference": 848.9112751250443
+      },
+      {
+        "samples": 263,
+        "seconds": 5.338674885,
+        "average_watts": 3.185860108616451,
+        "millijoules_per_inference": 850.4135674497008
+      },
+      {
+        "samples": 263,
+        "seconds": 5.341931367,
+        "average_watts": 3.1832702657446386,
+        "millijoules_per_inference": 850.2405641109856
+      },
+      {
+        "samples": 263,
+        "seconds": 5.342347581,
+        "average_watts": 3.1831872858703383,
+        "millijoules_per_inference": 850.284644826968
+      }
+    ]
+  },
+  {
+    "case": "har_energy_saver_seed17",
+    "sensor": "/sys/class/hwmon/hwmon2/power1_input",
+    "boundary": "VCC_SOM at INA260 U14; not whole-board input",
+    "mean_watts": 3.181035391044543,
+    "median_millijoules_per_inference": 391.7218680006241,
+    "windows": [
+      {
+        "samples": 123,
+        "seconds": 2.463433969,
+        "average_watts": 3.1802911945688455,
+        "millijoules_per_inference": 391.7218680006241
+      },
+      {
+        "samples": 123,
+        "seconds": 2.463031894,
+        "average_watts": 3.1803517865881683,
+        "millijoules_per_inference": 391.665394225327
+      },
+      {
+        "samples": 123,
+        "seconds": 2.464002004,
+        "average_watts": 3.18328433798782,
+        "millijoules_per_inference": 392.1809494051901
+      },
+      {
+        "samples": 123,
+        "seconds": 2.462905873,
+        "average_watts": 3.1812093915310475,
+        "millijoules_per_inference": 391.7509646822287
+      },
+      {
+        "samples": 122,
+        "seconds": 2.462497648,
+        "average_watts": 3.1800402445468343,
+        "millijoules_per_inference": 391.5420811370962
+      }
+    ]
+  },
+  {
+    "case": "speech_quality_seed17",
+    "sensor": "/sys/class/hwmon/hwmon2/power1_input",
+    "boundary": "VCC_SOM at INA260 U14; not whole-board input",
+    "mean_watts": 3.1831368929458708,
+    "median_millijoules_per_inference": 910.6648997495,
+    "windows": [
+      {
+        "samples": 282,
+        "seconds": 5.724604245,
+        "average_watts": 3.1810848055265697,
+        "millijoules_per_inference": 910.5225790711199
+      },
+      {
+        "samples": 282,
+        "seconds": 5.723699056,
+        "average_watts": 3.1820851894540976,
+        "millijoules_per_inference": 910.6648997495
+      },
+      {
+        "samples": 282,
+        "seconds": 5.723457803,
+        "average_watts": 3.1817798600532616,
+        "millijoules_per_inference": 910.5391383725043
+      },
+      {
+        "samples": 282,
+        "seconds": 5.724831708,
+        "average_watts": 3.186107417868231,
+        "millijoules_per_inference": 911.9964385453028
+      },
+      {
+        "samples": 282,
+        "seconds": 5.725345642,
+        "average_watts": 3.184627191827195,
+        "millijoules_per_inference": 911.6545707061263
+      }
+    ]
+  },
+  {
+    "case": "speech_balanced_seed17",
+    "sensor": "/sys/class/hwmon/hwmon2/power1_input",
+    "boundary": "VCC_SOM at INA260 U14; not whole-board input",
+    "mean_watts": 3.181702655619487,
+    "median_millijoules_per_inference": 859.1731898161822,
+    "windows": [
+      {
+        "samples": 266,
+        "seconds": 5.400828136,
+        "average_watts": 3.1833628187416743,
+        "millijoules_per_inference": 859.6397739278151
+      },
+      {
+        "samples": 266,
+        "seconds": 5.399725986,
+        "average_watts": 3.1816078650306725,
+        "millijoules_per_inference": 858.9905333034052
+      },
+      {
+        "samples": 266,
+        "seconds": 5.400849967,
+        "average_watts": 3.183118473519291,
+        "millijoules_per_inference": 859.5772651331876
+      },
+      {
+        "samples": 266,
+        "seconds": 5.400820606,
+        "average_watts": 3.181639430355048,
+        "millijoules_per_inference": 859.1731898161822
+      },
+      {
+        "samples": 266,
+        "seconds": 5.401375612,
+        "average_watts": 3.1787846904507497,
+        "millijoules_per_inference": 858.4905051399825
+      }
+    ]
+  },
+  {
+    "case": "speech_energy_saver_seed17",
+    "sensor": "/sys/class/hwmon/hwmon2/power1_input",
+    "boundary": "VCC_SOM at INA260 U14; not whole-board input",
+    "mean_watts": 3.181576413249126,
+    "median_millijoules_per_inference": 399.13791096934426,
+    "windows": [
+      {
+        "samples": 125,
+        "seconds": 2.509484529,
+        "average_watts": 3.1810350401195424,
+        "millijoules_per_inference": 399.13791096934426
+      },
+      {
+        "samples": 125,
+        "seconds": 2.508948654,
+        "average_watts": 3.180152087290505,
+        "millijoules_per_inference": 398.9419149461402
+      },
+      {
+        "samples": 125,
+        "seconds": 2.508990423,
+        "average_watts": 3.1788279702820756,
+        "millijoules_per_inference": 398.78244669011286
+      },
+      {
+        "samples": 125,
+        "seconds": 2.509421508,
+        "average_watts": 3.183380154363548,
+        "millijoules_per_inference": 399.4221313750123
+      },
+      {
+        "samples": 125,
+        "seconds": 2.509033134,
+        "average_watts": 3.1844868141899605,
+        "millijoules_per_inference": 399.49914657943566
+      }
+    ]
+  }
+]

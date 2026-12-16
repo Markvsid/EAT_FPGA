@@ -1,0 +1,9 @@
+Vivado: 2025.2
+Part: xck26-sfvc784-2LV-c
+Board: xilinx.com:kv260_som:part0:1.4 / xilinx.com:kv260_carrier:som240_1_connector:*
+pl_clk0 requested: 100 MHz
+pl_clk0 actual: 99.999001 MHz
+Routed WNS: 0.856 ns
+Routed WHS: 0.01 ns
+Accelerator registers: 0xA0000000 (64 KiB)
+AXI DMA registers: 0xA0010000 (64 KiB)

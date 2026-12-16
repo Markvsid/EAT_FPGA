@@ -64,5 +64,11 @@ logits.
   paths in `rtl/docs/handoffs/KV260_TIMING_HANDOFF_2026-12-09.md` are fixed.
 - The wrapper already uses 60 of 64 URAM blocks. The DMA and interconnect
   use BRAM and LUTs, not URAM, but placement is tighter.
-- This has not been run through Vivado yet. The first run may need fixes to
-  IP parameter names for your Vivado release.
+- The archived 100 MHz build used Vivado 2025.2 and a carrier board-file
+  lookup patch. The hardware results below identify the tested revision.
+
+## Verified Linux hardware smoke test
+
+See the [reproduction instructions](hardware-smoke/README.md) and
+[hardware results](hardware-smoke/RESULTS.md) for the two on-board HAR Quality
+runs on the archived 100 MHz bitstream.
