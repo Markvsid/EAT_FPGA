@@ -38,6 +38,10 @@ def main():
         errors = correct = reference_correct = 0
         latency = []
         device_time = []
+        active_macs = []
+        expected_tokens = next((pair for mode, pair in {
+            "quality": (32, 0), "balanced": (24, 2), "energy_saver": (16, 4)
+        }.items() if f"_{mode}_" in case), None)
         for index, (row, gold, label) in enumerate(zip(rows, reference, labels)):
             assert row["index"] == index and row["label"] == label
             actual = row["logits"]
@@ -45,12 +49,21 @@ def main():
             errors += sum(a != b for a, b in zip(actual, gold))
             correct += max(range(classes), key=actual.__getitem__) == label
             reference_correct += max(range(classes), key=gold.__getitem__) == label
+            counters = row["counters"]
+            assert len(counters) == 11 and counters[0] == row["kernel_cycles"] and counters[1] == 1
+            assert counters[2] > 0
+            assert counters[7:9] == [manifest["frame_bytes"], classes * 4]
+            assert expected_tokens is None or tuple(counters[9:11]) == expected_tokens
+            active_macs.append(counters[2])
             latency.append(1000 * row["host_input_to_logits_seconds"])
             device_time.append(1000 * row["kernel_cycles"] / args.clock_hz)
         summary = {
             "case": case, "frames": count, "logit_comparisons": count * classes,
             "mismatching_logits": errors, "board_correct": correct,
             "board_accuracy": correct / count, "reference_correct": reference_correct,
+            "active_mac_products_min": min(active_macs),
+            "active_mac_products_max": max(active_macs),
+            "retained_and_summary_tokens": expected_tokens,
             "kernel_median_ms": statistics.median(device_time),
             "kernel_p95_ms": nearest_rank(device_time, 0.95),
             "host_input_to_logits_median_ms": statistics.median(latency),
