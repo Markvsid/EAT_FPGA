@@ -1,1 +1,4 @@
 .build/
+
+# Temporary embedded chart workbook staging from the finalizer.
+.chart-data-*/

@@ -1,5 +1,20 @@
 # KV260 results presentation
 
+## Presentation for a first-time audience
+
+Open [the introductory deck](introduction-2026-12-16/EAT_FPGA_Introduction_and_Results_2026-12-16.pptx).
+It introduces the problem, the two classification tasks, how a Transformer works,
+and the role of the FPGA before presenting measurements. It contains 14 main
+slides and three appendix slides. Technical details and source links are in the
+[speaker notes](introduction-2026-12-16/speaker_notes.md).
+
+The numerical evidence is the same December 16 snapshot as the original deck.
+Run `build_introduction.mjs` with the runtime variables below to regenerate it,
+using a new `RESULTS_PPTX_NAME`. Its previews and validation records are under
+`.build/introduction-2026-12-16/`.
+
+## Original results-focused deck
+
 Open [the editable PowerPoint](results-2026-12-16/EAT_FPGA_KV260_Results_2026-12-16.pptx).
 The 13-slide deck presents the results through 16 December 2026 from main
 revision `da1fcca`, with source links and explanations in every slide's notes.
