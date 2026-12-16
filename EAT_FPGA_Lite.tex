@@ -844,6 +844,16 @@ reported 99{,}999{,}999 Hz for the fabric clock, corresponding to approximately
 in \texttt{board/kv260/hardware-smoke}. Full-dataset board accuracy, end-to-end
 host latency, and board power or energy remain pending.
 
+\paragraph{Update: six-case board regression (15 December).}
+On the same archived build and at the same PL clock, we exercised one
+seed-17 reference vector for each HAR and Speech workload in Quality,
+Balanced, and Energy-Saver modes. Three rounds yielded 18 successful
+inferences and 369 exact logit comparisons. All three rounds reproduced
+the kernel cycle counts. Approximate HAR kernel times were 283.04,
+266.42, and 121.99 ms, respectively. The corresponding Speech times
+were 285.61, 269.02, and 124.58 ms. The run-level results and host-side
+timing intervals are archived in \texttt{board/kv260/hardware-smoke/matrix}.
+
 \begin{table}
 \caption{Evidence readiness through the 15 December board smoke test. Source availability,
 functional verification and physical measurement are separate milestones.}
@@ -857,8 +867,8 @@ Functional RTL & Selected core and loaded-peripheral checks at explicitly separa
 K26 OOC synthesis & Resource fit; setup timing fails at requested 5 ns. \\
 Board integration & PS/DMA board build routed and loaded through Linux at 100 MHz. \\
 Physical implementation & Archived 100 MHz bitstream met routed setup and hold timing. \\
-Board correctness & Six exact logits on one HAR Quality vector in two board runs; full-test accuracy pending. \\
-Measured benefit & Kernel cycles recorded for one vector; end-to-end latency, power/energy and comparative measurements pending. \\
+Board correctness & Six HAR/Speech mode cases passed in three board rounds; full-test accuracy pending. \\
+Measured benefit & Kernel counts and host input-to-logits intervals for six smoke cases; full benchmarks and power/energy pending. \\
 \bottomrule
 \end{tabular}
 \end{table}

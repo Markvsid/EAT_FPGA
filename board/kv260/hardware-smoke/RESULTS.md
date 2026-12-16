@@ -34,3 +34,6 @@ The matching Vivado reports are [routed timing](routed_timing.rpt),
 [routed utilization](routed_utilization.rpt), and [route status](route_status.rpt).
 The report headers omit the build hostname and absolute workspace path.
 Report trailing whitespace has been normalized.
+
+The [six-case regression](matrix/README.md) expands this result to all three
+modes for both workloads, with run-level results for three rounds.
