@@ -51,6 +51,10 @@ def check_physical_snapshots():
         original = REPOSITORY / name
         if original.exists():
             assert hashlib.sha256(original.read_bytes()).hexdigest() == expected, name
+    archives = [REPOSITORY / n for n in provenance['additional_source_sha256'] if n.endswith('.tar.gz')]
+    if all(path.exists() for path in archives):
+        from board_diagnostics import summarize
+        assert summarize() == load('diagnostics.json')
     har, speech, audit = load('har.json')['results'], load('speech.json')['results'], load('speech_audit.json')
     modes = ['quality', 'balanced', 'energy_saver']
     expected = [f'{workload}_{mode}_seed17' for workload in ['har', 'speech'] for mode in modes]
@@ -83,19 +87,35 @@ def tables(make_table):
         'Host spans prepared-input DMA through score readback and excludes preprocessing and model loading.',
         'tab:board-full-test', 'llrrrrr',
         r'Workload & Mode & Correct/total & Acc. (\%) & Kernel & Host & Host p95', rows)
+    rows = []
+    for i, item in enumerate(load('diagnostics.json')):
+        case = (har + speech)[i]
+        cycles, count, macs, bubble, memory, nonlinear = item['totals']
+        assert item['case'] == case['case'] and count == case['frames']
+        assert item['gained'] - item['lost'] == case['board_correct'] - (har + speech)[i-i%3]['board_correct']
+        paired = f"{item['gained']}/{item['lost']}" if i%3 else '--'
+        rows.append(f"{'HAR' if i < 3 else 'Speech'} & {modes[i%3]} & {item['cycles']/1e6:.3f} & "
+                    f"{macs/cycles:.3f} & {100*bubble/cycles:.1f} & {100*memory/cycles:.1f} & "
+                    f"{100*nonlinear/cycles:.1f} & {paired}")
+    result['diagnostics.tex'] = make_table(
+        'Full board logs at seed 17. Cycles are medians in millions. Products per cycle and '
+        'diagnostic event percentages use totals over the partition. Event columns overlap. '
+        'Gains/losses count examples corrected or newly misclassified relative to Quality.',
+        'tab:diagnostics', 'llrrrrrr', r'Task & Mode & Cycles & MAC/cycle & Bubble & Mem. & Nonlin. & $+/-$', rows)
     power = load('power.json')
     rows = []
     for workload, records in [('HAR', power[:3]), ('Speech', power[3:])]:
         quality = records[0]['median_millijoules_per_inference']
         for mode, r in zip(modes, records):
             energy = r['median_millijoules_per_inference']
-            rows.append(f"{workload} & {mode} & {r['mean_watts']:.4f} & {energy:.2f} & {100*(1-energy/quality):.2f}")
+            samples = [w['millijoules_per_inference'] for w in r['windows']]
+            rows.append(f"{workload} & {mode} & {r['mean_watts']:.4f} & {energy:.2f} & {min(samples):.2f}--{max(samples):.2f} & {100*(1-energy/quality):.2f}")
     result['som_energy.tex'] = make_table(
         'Older build \\texttt{395aaba}: VCC\\_SOM rail telemetry at INA260 U14, '
         'five windows of 20 repeated fixture inferences per case. Power is the mean of window-average '
         'watts; energy is median window-integrated millijoules per inference, including idle draw. '
         'Reduction compares each mode with its workload\\textquotesingle s Quality mode. Whole-board input energy is unmeasured.',
-        'tab:som-energy', 'llrrr', r'Workload & Mode & Mean W & Median mJ & Reduction (\%)', rows)
+        'tab:som-energy', 'llrrrr', r'Task & Mode & Mean W & Median mJ & Range (mJ) & Saving (\%)', rows)
     rows = []
     for i, r in enumerate(load('arm.json')['fixture_comparison']):
         fpga = r['fpga_smoke_median_host_input_to_logits_ms']

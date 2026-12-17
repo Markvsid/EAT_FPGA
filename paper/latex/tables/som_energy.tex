@@ -3,16 +3,16 @@
 \caption{Older build \texttt{395aaba}: VCC\_SOM rail telemetry at INA260 U14, five windows of 20 repeated fixture inferences per case. Power is the mean of window-average watts; energy is median window-integrated millijoules per inference, including idle draw. Reduction compares each mode with its workload\textquotesingle s Quality mode. Whole-board input energy is unmeasured.}
 \label{tab:som-energy}
 \centering
-\begin{tabular}{llrrr}
+\begin{tabular}{llrrrr}
 \toprule
-Workload & Mode & Mean W & Median mJ & Reduction (\%) \\
+Task & Mode & Mean W & Median mJ & Range (mJ) & Saving (\%) \\
 \midrule
-HAR & Quality & 3.1837 & 904.45 & 0.00 \\
-HAR & Balanced & 3.1829 & 850.24 & 5.99 \\
-HAR & Energy-Saver & 3.1810 & 391.72 & 56.69 \\
-Speech & Quality & 3.1831 & 910.66 & 0.00 \\
-Speech & Balanced & 3.1817 & 859.17 & 5.65 \\
-Speech & Energy-Saver & 3.1816 & 399.14 & 56.17 \\
+HAR & Quality & 3.1837 & 904.45 & 904.10--904.78 & 0.00 \\
+HAR & Balanced & 3.1829 & 850.24 & 848.91--850.41 & 5.99 \\
+HAR & Energy-Saver & 3.1810 & 391.72 & 391.54--392.18 & 56.69 \\
+Speech & Quality & 3.1831 & 910.66 & 910.52--912.00 & 0.00 \\
+Speech & Balanced & 3.1817 & 859.17 & 858.49--859.64 & 5.65 \\
+Speech & Energy-Saver & 3.1816 & 399.14 & 398.78--399.50 & 56.17 \\
 \bottomrule
 \end{tabular}
 \end{table}

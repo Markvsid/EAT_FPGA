@@ -139,6 +139,16 @@ and review the source/evidence diff. Refreshing does not train models or conduct
 new experiments. CI compiles the root manuscript and packages the exact same
 source as Overleaf `main.tex`.
 
+## December 17 analysis of archived measurements
+
+The Evaluation section pairs each mode with Quality by input hash, index and
+label. Run `python3 paper/latex/scripts/board_diagnostics.py` to verify the
+derived snapshot against the six archived JSONL files. The project checker
+also performs this comparison when both raw archives are present. Counter
+percentages overlap. The energy ranges show five window means per case on
+the earlier build. The two-block comparison is an arithmetic estimate only.
+Historical synthesis and simulation details are in the appendix.
+
 ## Validation of the December 11 draft
 
 The source/evidence checks pass, including the 189-word abstract, twelve citation
